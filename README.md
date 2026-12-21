@@ -1,3 +1,5 @@
+<img src="logo.webp" alt="Blue Pocket logo" width="240">
+
 # Blue Pocket
 
 Small purse. Hard limit.
