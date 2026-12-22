@@ -1,10 +1,10 @@
-<img src="logo.webp" alt="Blue Pocket logo" width="240">
+<p align="center"><img src="logo.png" alt="Blue Pocket logo" width="240"></p>
 
 # Blue Pocket
 
 Small purse. Hard limit.
 
-Blue Pocket gives an AI agent a small purse with a hard $1/day limit on
+Blue Pocket gives an AI agent a small purse with a hard daily limit on
 Base, so the agent can pay for tiny things without risking the whole wallet.
 
 ## Status
@@ -18,9 +18,21 @@ Testnet first. Proof in public.
 - No token launched. No official contract address. Anyone selling a
   Blue Pocket token is not Blue Pocket.
 
+## Why x402
+
+In the 30 days to Dec 2026, x402 marketplaces recorded 8.29M paid calls
+and $1.79M in volume; Base carried 8.07M of those calls. Agents already
+pay tiny amounts, again and again. The shops exist — the small purse
+with a hard limit is Blue Pocket.
+
+Our local example in `x402-simulation/` sells data for $0.02 per call.
+The buyer agent pays call by call, warns as its purse runs low, and the
+call that would pass its hard limit is refused before paying. Local
+simulation, clearly labeled — not onchain, no real money.
+
 ## How it works
 
-1. The owner sets a hard daily limit, for example $1/day.
+1. The owner sets a hard daily limit, as a small daily cap.
 2. The agent spends from the small purse only, never the main wallet.
 3. A spend that would pass the limit is rejected before it is sent.
 4. The owner can revoke the permission at any time.
@@ -36,6 +48,8 @@ Testnet first. Proof in public.
 
 - `docs/how-it-works.md` — plain-language explanation
 - `docs/safety.md` — safety rules
+- `ROADMAP.md` — dated roadmap
+- `x402-simulation/` — local x402 example shop and buyer agent
 
 ## License
 
