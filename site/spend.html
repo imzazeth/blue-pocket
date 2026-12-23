@@ -1,0 +1,2100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Try Blue Pocket — testnet, play money only</title>
+<meta name="description" content="Try the Blue Pocket hard limit in four simple steps on Base Sepolia testnet. Play money only, no mainnet, no seed phrase.">
+<link rel="icon" type="image/png" sizes="180x180" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta name="theme-color" content="#04103a">
+<style>
+:root{--blue:#0052ff;--blue2:#0043d1;--navy:#04103a;--navy2:#071a52;--lime:#b8f135;--ink:#0a1230;--mut:#5a6a96;--line:#dbe4ff;--amber:#ffb020;--bad:#c0392b;--ok:#1e7d32}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#f7faff;line-height:1.55;overflow-x:clip}
+img{max-width:100%}
+a{color:var(--blue)}
+header{position:sticky;top:0;z-index:50;background:rgba(4,16,58,.94);color:#fff}
+.hbar{display:flex;align-items:center;gap:14px;max-width:1080px;margin:0 auto;padding:12px 20px;flex-wrap:wrap}
+.hbar img{width:40px;height:40px;border-radius:12px;object-fit:cover}
+.brand{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;text-decoration:none;color:#fff;margin-right:auto}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+nav a:hover{color:var(--lime)}
+nav a[aria-current="page"]{color:var(--lime)}
+.connectWallet{display:inline-flex;align-items:center;gap:9px;background:var(--blue);color:#fff;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:16px;line-height:1;border-radius:12px;padding:14px 20px;box-shadow:0 8px 22px rgba(0,82,255,.35);white-space:nowrap}
+.connectWallet:hover{background:var(--blue2)}
+.connectWallet:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.connectWallet.connected{background:var(--ok)}
+.connectWallet.wrong{background:var(--bad)}
+.hero{background:var(--navy);color:#fff;padding:26px 20px 30px;text-align:center}
+.hero img.logo{display:none}
+.eyebrow{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:800;margin-top:22px}
+h1{font-size:clamp(30px,7vw,44px);font-weight:900;letter-spacing:-.02em;line-height:1.04;text-transform:lowercase;margin-top:10px}
+h1 span{color:var(--lime)}
+.hero p.lead{font-size:clamp(16px,2.6vw,20px);color:#e6eeff;margin:16px auto 0;max-width:34em;padding:0 20px}
+.testbadge{display:inline-block;margin-top:20px;background:var(--amber);color:#3a2700;font-weight:900;border-radius:999px;padding:10px 20px;font-size:15px}
+main{max-width:760px;margin:0 auto;padding:18px 16px 44px}
+.banner{position:sticky;top:64px;z-index:40;background:var(--navy);color:#fff;border-radius:16px;padding:16px 20px;font-size:17px;font-weight:700;box-shadow:0 14px 34px rgba(4,16,58,.25);white-space:pre-wrap;overflow-wrap:anywhere}
+.banner.ok{background:var(--ok)}
+.banner.bad{background:var(--bad)}
+.dots{display:flex;justify-content:center;gap:10px;margin:26px 0 8px}
+.dot{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;background:#fff;border:2px solid var(--line);color:var(--mut)}
+.dot.active{background:var(--blue);border-color:var(--blue);color:#fff;transform:scale(1.12)}
+.dot.done{background:var(--lime);border-color:var(--lime);color:#10240a}
+.dotline{align-self:center;width:34px;height:3px;background:var(--line);border-radius:2px}
+.wiz{background:#fff;border:2px solid var(--line);border-radius:24px;padding:28px;margin-top:22px;transition:opacity .2s,border-color .2s}
+.wiz.active{border-color:var(--blue);box-shadow:0 18px 44px rgba(0,82,255,.14)}
+.wiz.done{border-color:var(--lime)}
+.wiz.locked{opacity:.55}
+.wiz h2{font-size:clamp(24px,5vw,32px);font-weight:900;text-transform:lowercase;letter-spacing:-.01em;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.badge{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;background:#eef2ff;color:var(--blue);border-radius:999px;padding:5px 12px}
+.wiz.done .badge{background:var(--lime);color:#10240a}
+.wiz p{color:var(--mut);margin-top:12px;font-size:17px}
+.wiz p b{color:var(--ink)}
+.big{display:block;width:100%;border:0;cursor:pointer;text-decoration:none;text-align:center;font-weight:900;font-size:20px;border-radius:999px;padding:18px 26px;margin-top:20px;background:var(--lime);color:#10240a;transition:transform .15s}
+.big:hover{transform:translateY(-2px)}
+.big.blue{background:var(--blue);color:#fff}
+.big:disabled{background:#c9d4ef;color:#5a6a96;cursor:not-allowed;transform:none}
+.ghost{display:inline-block;border:0;cursor:pointer;font-weight:800;font-size:16px;border-radius:999px;padding:13px 22px;margin-top:14px;background:#eef2ff;color:var(--navy)}
+.spendrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.spendBtn{border:0;cursor:pointer;font-weight:900;font-size:18px;border-radius:18px;padding:18px 12px;background:var(--blue);color:#fff}
+.spendBtn.fail{background:#fff;color:var(--bad);box-shadow:inset 0 0 0 3px var(--bad)}
+.spendBtn:disabled{background:#c9d4ef;color:#5a6a96;box-shadow:none;cursor:not-allowed}
+.spendBtn.notReady{background:#dbe4ff;color:var(--navy)}
+.spendBtn.fail.notReady{background:#fff;color:var(--mut);box-shadow:inset 0 0 0 3px var(--line)}
+.big.notReady{background:#dbe4ff;color:var(--navy)}
+.payGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.payOpt{border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font:inherit;font-weight:900;font-size:19px;border-radius:16px;padding:14px 6px}
+.payOpt small{display:block;font-size:12px;color:var(--mut);font-weight:700;margin-top:2px}
+.payOpt:hover{border-color:var(--blue)}
+.payOpt:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.payOpt.selected{border-color:var(--blue);background:#eef2ff;box-shadow:inset 0 0 0 2px var(--blue)}
+.payOpt:disabled{opacity:.55;cursor:not-allowed}
+.payCustom{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+.payCustom label{font-weight:800}
+.payCustom input{font:inherit;font-size:17px;font-weight:800;width:150px;padding:12px 14px;border:2px solid var(--line);border-radius:14px}
+.payCustom input:focus{outline:3px solid var(--lime);border-color:var(--blue)}
+.payCustom input:disabled{opacity:.55;cursor:not-allowed}
+.payCustom span{color:var(--mut)}
+.payStatus{margin-top:14px;background:#f2f6ff;border:2px solid var(--line);border-radius:16px;padding:14px 16px;font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+.payStatus.bad{background:#fff7e0;border-color:var(--amber);color:#5c4a12}
+.payStatus.ok{background:#eef7e6;border-color:var(--lime);color:#23400f}
+.barwrap{background:#eef2ff;border-radius:999px;height:20px;margin-top:20px;overflow:hidden}
+#spentBar{background:linear-gradient(90deg,var(--blue),var(--lime));height:100%;width:0%;transition:width .4s}
+#spentLabel{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;color:var(--mut);margin-top:8px}
+.row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed var(--line);overflow-wrap:anywhere}
+.row:last-child{border-bottom:0}
+.row span:first-child{color:var(--mut);flex:0 0 170px}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px}
+.msg{margin-top:14px;min-height:1.4em;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:600}
+.msg.bad{color:var(--bad)} .msg.ok{color:var(--ok)}
+label.check{display:flex;gap:12px;align-items:flex-start;margin:18px 0 4px;cursor:pointer;font-size:16px;background:#fff7e0;border:2px solid var(--amber);border-radius:16px;padding:16px}
+label.check input{width:24px;height:24px;margin-top:1px;flex:0 0 auto}
+details{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 24px;margin-top:22px}
+summary{font-weight:900;font-size:18px;cursor:pointer;text-transform:lowercase}
+details p,details li{color:var(--mut);margin-top:10px}
+details ul{padding-left:20px}
+pre{background:var(--navy);color:#dbe4f5;border-radius:12px;padding:12px;overflow:auto;font-size:12px;max-height:200px;margin-top:12px}
+.warn{background:#fff7e0;border:2px solid var(--amber);border-radius:20px;padding:20px 24px;margin-top:22px}
+.warn p{color:#5c4a12;margin-top:8px}
+footer{background:var(--navy);color:#fff;padding:24px 20px;text-align:center}
+footer h2{font-size:24px;font-weight:900;text-transform:lowercase}
+footer a{color:var(--lime);font-weight:800}
+.disc{margin:22px auto 0;max-width:680px;color:#cfe0ff;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.07em}
+
+.walletModal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(4,16,58,.62)}
+.walletModal[hidden]{display:none}
+.walletCard{background:#fff;color:var(--ink);width:min(460px,100%);max-height:92vh;overflow:auto;border-radius:24px;padding:26px;box-shadow:0 28px 70px rgba(0,0,0,.35)}
+.walletCard h2{font-size:28px;font-weight:900;text-transform:lowercase}
+.walletCard p{color:var(--mut);margin-top:8px}
+.walletOpt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:18px;padding:16px;margin-top:12px;cursor:pointer;font:inherit}
+.walletOpt:hover{border-color:var(--blue);background:#f7faff}
+.walletOpt:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.walletIcon{flex:0 0 46px;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;background:var(--blue);font-size:20px;overflow:hidden}
+.walletIcon img,.walletIcon svg{width:100%;height:100%;object-fit:cover;display:block;background:#fff}
+.walletIcon.hasLogo{background:#fff}
+.walletIcon.mm{background:#e2761b}.walletIcon.okx{background:#111}.walletIcon.rabby{background:#7084ff}.walletIcon.cb{background:#0052ff}
+.walletOpt b{display:block;font-size:17px}.walletOpt small{display:block;color:var(--mut);margin-top:2px;line-height:1.35}
+.walletClose{float:right;border:0;background:#eef2ff;color:var(--navy);width:40px;height:40px;border-radius:50%;font-size:20px;font-weight:900;cursor:pointer}
+.walletNote{background:#fff7e0;border:2px solid var(--amber);border-radius:16px;padding:14px;margin-top:16px;color:#5c4a12;font-size:14px}
+
+.walletCard{position:relative}
+.walletLogo{width:64px;height:64px;border-radius:50%;object-fit:cover;display:block;margin:2px auto 12px}
+.walletCard h2,.walletCard>p{text-align:center}
+.walletOpt .chev{margin-left:auto;color:var(--mut);font-size:22px;font-weight:900;flex:0 0 auto}
+.walletOpt .detected{flex:0 0 auto;width:11px;height:11px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px #dcfce7}
+.walletOpt .detected[hidden]{display:none}
+.walletBack{float:left;border:0;background:#eef2ff;color:var(--navy);width:40px;height:40px;border-radius:50%;font-size:20px;font-weight:900;cursor:pointer}
+.walletSearch{width:100%;font:inherit;font-size:16px;padding:14px 16px;border:2px solid var(--line);border-radius:14px;margin-top:16px}
+.walletSearch:focus{outline:3px solid var(--lime);border-color:var(--blue)}
+.walletFoot{text-align:center;color:var(--mut);font-size:13px;margin-top:18px}
+.walletEmpty{color:var(--mut);text-align:center;margin-top:16px}
+.walletEmpty[hidden]{display:none}
+
+.walletWrap{position:relative;display:flex;align-items:center;gap:8px}
+.connectWallet.connected{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+.connectWallet.connected:hover{background:rgba(255,255,255,.12)}
+.connectWallet.wrong{background:transparent;box-shadow:inset 0 0 0 1.5px #ff8a7a;color:#ffb3ab}
+.headerDot{width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px rgba(184,241,53,.25);flex:0 0 auto}
+.connectWallet.wrong .headerDot{background:#ff8a7a;box-shadow:0 0 0 3px rgba(255,138,122,.25)}
+.signOutBtn{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border:0;border-radius:12px;background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55);color:#fff;cursor:pointer}
+.signOutBtn:hover{background:rgba(255,255,255,.12)}
+.signOutBtn:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.walletDropdown{position:absolute;right:0;top:calc(100% + 10px);width:min(300px,88vw);background:#fff;color:var(--ink);border-radius:18px;padding:10px;box-shadow:0 24px 60px rgba(0,0,0,.35);z-index:60}
+.ddAddr{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;font-weight:800;padding:10px 12px 2px;overflow-wrap:anywhere}
+.ddMeta{padding:2px 12px 10px;color:var(--mut);font-size:13px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.ddItem{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:#fff;color:var(--ink);cursor:pointer;font:inherit;font-weight:700;font-size:15px;padding:12px;border-radius:12px}
+.ddItem:hover{background:#f2f6ff}
+.ddItem:focus-visible{outline:3px solid var(--lime);outline-offset:1px}
+.ddItem.danger{color:#c0392b}
+@media(max-width:640px){.hbar{gap:10px}nav{order:3;flex-basis:100%}.connectWallet{padding:12px 16px;font-size:15px}main{padding:24px 14px 56px}.wiz{padding:22px 18px}.banner{top:58px}.row{flex-direction:column;gap:2px}.spendrow{grid-template-columns:1fr}.payGrid{grid-template-columns:1fr 1fr}.dot{width:38px;height:38px}.dotline{width:16px}}
+
+/* layout seragam 23des: header opak penuh, menu HP satu baris geser, target sentuh >=44px, jarak section/tombol/footer seragam */
+html{scroll-padding-top:120px}
+header{background:#04103a!important;backdrop-filter:none!important;opacity:1}
+.hbar img,.logo,.hero-logo,.walletLogo{aspect-ratio:1/1;object-fit:cover}
+.brand{min-height:44px;display:inline-flex;align-items:center}
+nav a{min-height:44px;display:inline-flex;align-items:center}
+.btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center}
+section{padding:56px 0}
+footer{padding:56px 0!important}
+.honestBanner{background:#fff7d6;color:#4a3800;border:2px solid #e5b800;border-radius:14px;padding:16px 18px;font-size:17px;line-height:1.55;font-weight:700;margin:0 auto 24px;max-width:960px;text-align:left}
+.msg,.payStatus,.status{font-size:17px;line-height:1.55;font-weight:700;padding:16px 18px;border-radius:14px;border-left:6px solid #0052ff;background:#f2f6ff;margin-top:16px}
+.big,.spendBtn{min-height:60px}
+#headerConnectBtn{min-height:48px;font-size:17px;padding:14px 22px}
+@media(max-width:640px){
+ .hbar{padding:8px 12px!important;gap:8px!important;flex-wrap:wrap}
+ .hbar nav,header nav{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;gap:4px!important;order:3;flex-basis:100%;max-width:100%;-webkit-overflow-scrolling:touch}
+ .hbar nav::-webkit-scrollbar{display:none}
+ .hbar nav a,header nav a{min-height:44px!important;padding:8px 10px!important;white-space:nowrap!important;font-size:14px!important}
+ .connectWallet{min-height:44px!important}
+ section{padding:40px 0}
+ .hero{padding:32px 0 40px!important}
+ .hero h1{font-size:42px!important;line-height:1.02!important;margin:10px 0!important}
+ .hero p,.hero p.lead,.hero p.sub{font-size:17px!important;line-height:1.55!important}
+ .wrap{padding-left:16px!important;padding-right:16px!important}
+ .wiz,.step,.warn,.preview,.card,.how-step,.word,.example{padding:18px 16px!important;margin-top:14px!important;border-radius:18px!important}
+ .wiz p,.step p,.warn p{font-size:16px!important;line-height:1.6!important}
+ .wiz h2,.step h3{font-size:26px!important;line-height:1.15!important}
+ .msg,.payStatus,.status{font-size:16px!important;padding:14px 16px!important;margin:14px 0!important}
+ .honestBanner{font-size:16px;margin:0 16px 18px;padding:14px 16px}
+ button{min-height:48px}
+ .btn{flex:1 1 100%}
+ .payGrid button{min-height:68px!important;font-size:20px!important}
+ input[type=number],input[type=text],input:not([type]){min-height:52px!important;font-size:17px!important}
+ label{font-size:16px!important;line-height:1.55!important}
+ input[type=checkbox]{width:26px!important;height:26px!important;flex:0 0 auto}
+ .mono{word-break:break-all!important;font-size:13px!important;line-height:1.45!important}
+ .walletCard{max-height:92dvh!important;overflow:auto!important}
+ .walletOpt{min-height:72px!important}
+ .walletOpt small{font-size:14px!important;line-height:1.45!important}
+}
+.hero .logo{display:block;width:150px;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:50%;margin:0 auto 18px}
+</style>
+</head>
+<body>
+<header><div class="hbar">
+<img src="logo.png" alt="Blue Pocket logo" width="40" height="40">
+<a class="brand" href="index.html" target="_blank" rel="noopener">blue pocket</a>
+<nav><a href="try.html" target="_blank" rel="noopener">try testnet</a><a href="spend.html" aria-current="page">hard limit test</a><a href="x402.html" target="_blank" rel="noopener">x402 demo</a><a href="explain.html" target="_blank" rel="noopener">plain words</a><a href="https://github.com/imzazeth/blue-pocket" target="_blank" rel="noopener">github ↗</a></nav>
+<div class="walletWrap">
+<button class="connectWallet" id="headerConnectBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Connect wallet on Base Sepolia testnet"><svg id="headerWalletIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h12A2.5 2.5 0 0 1 20 7.5v9A2.5 2.5 0 0 1 17.5 19h-12A2.5 2.5 0 0 1 3 16.5v-9Z" stroke="currentColor" stroke-width="2"/><path d="M3 8h14.5A2.5 2.5 0 0 1 20 10.5v3a2.5 2.5 0 0 1-2.5 2.5H3" stroke="currentColor" stroke-width="2"/><circle cx="16.5" cy="13.5" r="1.4" fill="currentColor"/></svg><span class="headerDot" id="headerDot" hidden></span><span id="headerConnectText">Connect wallet</span></button>
+<button class="signOutBtn" id="signOutBtn" type="button" hidden aria-label="Sign out" title="Sign out"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 17l5-5-5-5M21 12H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="walletDropdown" id="walletDropdown" hidden role="menu" aria-label="Wallet account">
+<div class="ddAddr" id="ddAddress">—</div>
+<div class="ddMeta" id="ddMeta">Base Sepolia · 84532</div>
+<button class="ddItem" id="ddCopyBtn" type="button" role="menuitem">⧉ copy address</button>
+<button class="ddItem danger" id="ddDisconnectBtn" type="button" role="menuitem">disconnect</button>
+</div>
+</div>
+</div></header>
+
+<section class="hero"><div class="honestBanner" role="note">Testnet only · play money · hard limit. You approve each step yourself in your own wallet — no operator spends for you. This testnet demo is not mainnet proof.</div>
+<img class="logo" src="logo.png" alt="Blue Pocket robot purse" width="190" height="190">
+<h1>try the <span>hard limit.</span></h1>
+<span class="testbadge">⚠ testnet only · play money · no real money</span>
+</section>
+
+<main>
+<div class="dots" aria-hidden="true">
+<span class="dot" data-step="1">1</span><span class="dotline"></span>
+<span class="dot" data-step="2">2</span><span class="dotline"></span>
+<span class="dot" data-step="3">3</span><span class="dotline"></span>
+<span class="dot" data-step="4">4</span>
+</div>
+
+<section class="wiz" data-step="1">
+<h2>1 · connect <span class="badge">you are here</span></h2>
+<p>Use <b>Connect wallet</b> at the top — that is the only connect button, and one wallet at a time. Every wallet here works the same simple way: <b>Base Account, MetaMask, Rabby, OKX</b> and other wallets set an exact test-USDC limit in step 2, then pay from that same connected wallet in step 3 — <b>no account switching, ever</b>. You can pick a pay amount in step 2 first; your <b>Base Sepolia (84532)</b> balance only needs to cover that amount. Free play money: <a href="https://faucet.circle.com" target="_blank" rel="noopener">faucet.circle.com</a> (USDC + Base Sepolia).</p>
+<button class="ghost" id="switchBtn" type="button" hidden>Switch to Base Sepolia</button>
+<button class="ghost" id="recheckBtn" type="button" hidden>re-check balance</button>
+<div class="msg" id="connectMsg">Not connected yet. Use Connect wallet at the top.</div>
+<div id="accountBox" hidden>
+<div class="row"><span>Your account</span><span class="mono" id="addr">—</span></div>
+<div class="row"><span>Network</span><span id="net">—</span></div>
+<div class="row"><span>Base Sepolia ETH</span><span id="balEth">—</span></div>
+<div class="row"><span>test USDC</span><span id="bal">—</span></div>
+</div>
+</section>
+
+<section class="wiz" data-step="2">
+<h2>2 · choose pay amount, set the limit <span class="badge">next</span></h2>
+<p>Choose how much the pocket may pay, in <b>Base Sepolia test USDC</b>. A smaller amount needs a smaller balance. Everything else is fixed. <b>No test USDC moves when you set the limit</b> — your wallet approves exactly that amount to your own pocket limit (one small approve transaction, paid in test ETH gas), never unlimited.</p>
+<div class="payGrid" role="group" aria-label="Pay amount options in Base Sepolia test USDC">
+<button class="payOpt selected" data-pay-amount="100000" type="button" aria-pressed="true">0.10<small>test USDC</small></button>
+<button class="payOpt" data-pay-amount="400000" type="button" aria-pressed="false">0.40<small>test USDC</small></button>
+<button class="payOpt" data-pay-amount="500000" type="button" aria-pressed="false">0.50<small>test USDC</small></button>
+<button class="payOpt" data-pay-amount="1000000" type="button" aria-pressed="false">1.00<small>test USDC</small></button>
+</div>
+<div class="payCustom">
+<label for="customPay">Custom small amount</label>
+<input id="customPay" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 0.25" aria-label="Custom pay amount in Base Sepolia test USDC, from 0.01 to 1.00">
+<span>test USDC · 0.01 to 1.00</span>
+</div>
+<div class="payStatus" id="payStatus" aria-live="polite">Choose an amount now — options work before connecting. Execution needs any wallet (Connect wallet at the top, one wallet) with at least 0.10 test USDC on Base Sepolia.</div>
+<div class="row"><span>Network</span><span>Base Sepolia · chain 84532 (testnet)</span></div>
+<div class="row"><span>Your account</span><span class="mono" id="pvFrom">connect first</span></div>
+<div class="row"><span>The pocket (receives the pay)</span><span class="mono">0x8EF0A66112110c1E17d1fa79F280Bc005Bc553B7</span></div>
+<div class="row"><span>Play money</span><span class="mono">test USDC · 0x036CbD53842c5426634e7929541eC2318f3dCF7e</span></div>
+<div class="row"><span>Hard limit</span><span id="pvLimit">0.10 test USDC total</span></div>
+<div class="row"><span>Limit ends</span><span id="pvPeriod">when the amount is paid, or when you revoke in step 4 — no daily reset</span></div>
+<p>Your wallet shows the same list before you sign. Different? Reject.</p>
+<label class="check"><input type="checkbox" id="confirmBox">
+<span id="confirmText">I checked: Base Sepolia 84532, test USDC 0x036C…dCF7e, exact limit 0.10 test USDC approved from my connected wallet for this page's pay path to the pocket 0x8EF0…53B7. Never unlimited, no daily reset.</span></label>
+<button class="big blue" id="createBtn" type="button">✍ sign 0.10 test USDC limit</button>
+<div class="msg" id="createMsg">The sign button stays tappable: if balance is not enough yet, it explains exactly what is missing instead of staying dead.</div>
+<div id="permBox" hidden>
+<div class="row"><span>Permission</span><span class="mono" id="permHash">—</span></div>
+<div class="row"><span>Left in the pocket</span><span id="permRemaining">—</span></div>
+<details><summary>technical details</summary><pre id="permJson"></pre></details>
+</div>
+</section>
+
+<section class="wiz" data-step="3">
+<h2>3 · watch it spend, then stop <span class="badge">next</span></h2>
+<p id="spendPlanText">Click pay once from your connected wallet — the full limit goes to the pocket. Then <b>0.01 more must fail</b>. Same wallet, no account switching; each pay is simulated first.</p>
+<div class="barwrap"><div id="spentBar"></div></div>
+<p id="spentLabel">paid from the pocket: 0.00 test USDC of 0.10 test USDC</p>
+<div class="spendrow">
+<button class="spendBtn" id="spendSelectedBtn" type="button">1 · pay 0.10 test USDC</button>
+<button class="spendBtn fail" id="spendFailBtn" type="button">2 · try 0.01 more — must fail ✗</button>
+</div>
+<div class="msg" id="spendMsg">Sign the limit in step 2 first.</div>
+</section>
+
+<section class="wiz" data-step="4">
+<h2>4 · take the limit back <span class="badge">next</span></h2>
+<p>Tap revoke. The pocket loses permission at once. Then try the <b>0.01 more</b> button in step 3 one more time — it must fail again.</p>
+<button class="big" id="revokeBtn" type="button">↩ revoke — take it back</button>
+<div class="msg" id="revokeMsg">Sign the limit in step 2 first.</div>
+</section>
+
+<div class="warn">
+<b>⚠ Safety.</b> <span>Testnet play money only. Wallet shows Base mainnet (8453)? Stop. Never share a private key or seed phrase.</span>
+</div>
+
+</main>
+
+<footer>
+<h2>small purse.<br>hard limit.</h2>
+<p style="margin-top:18px"><a href="https://x.com/GetBluePocket" target="_blank" rel="noopener">follow @GetBluePocket on X ↗</a></p>
+<p class="disc">BLUE POCKET · TESTNET ONLY · PLAY MONEY · NO TOKEN LAUNCHED · NO OFFICIAL CA · NOT FINANCIAL ADVICE</p>
+</footer>
+
+<div class="walletModal" id="walletModal" hidden role="dialog" aria-modal="true" aria-labelledby="walletTitle">
+<div class="walletCard">
+<div id="walletScreenMain">
+<button class="walletClose" id="walletClose" type="button" aria-label="Close wallet choices">×</button>
+<img class="walletLogo" src="logo.png" alt="Blue Pocket logo" width="64" height="64">
+<h2 id="walletTitle">connect wallet</h2>
+<p>Base Sepolia testnet only · play money · chain 84532.<br>One tap sends one permission request. Already connected? We will not ask again.</p>
+<button class="walletOpt" data-connect="base" type="button"><span class="walletIcon" data-wallet-icon="base"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#0052ff"/></svg></span><span><b>Base Account</b><small>Exact hard limit, then pay from this same wallet. A Coinbase sign-in window may open; that is Base Account, not a second wallet.</small></span><span class="chev" aria-hidden="true">›</span></button>
+<button class="walletOpt" data-connect="metamask" type="button"><span class="walletIcon mm" data-wallet-icon="metamask"><img src="wallet-metamask.png" alt="" width="46" height="46"></span><span><b>MetaMask</b><small>Signs an exact test-USDC allowance in step 2 — hard cap, pay from this same wallet, revoke in step 4.</small></span><span class="detected" data-detected="metamask" hidden title="Detected in this browser"></span><span class="chev" aria-hidden="true">›</span></button>
+<button class="walletOpt" id="walletOtherBtn" type="button"><span class="walletIcon" data-wallet-icon="other"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#111827"/><path d="M10 16a3 3 0 0 1 3-3h20a3 3 0 0 1 3 3v16a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3z" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M10 16l4-5h17" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="31" cy="24" r="2.4" fill="#fff"/></svg></span><span><b>Other wallets</b><small>OKX, Rabby, and any wallet detected in this browser.</small></span><span class="chev" aria-hidden="true">›</span></button>
+<p class="walletFoot">built by Blue Pocket · our own code · no third-party login service</p>
+</div>
+<div id="walletScreenOther" hidden>
+<button class="walletBack" id="walletBack" type="button" aria-label="Back to main wallets">←</button>
+<button class="walletClose" id="walletClose2" type="button" aria-label="Close wallet choices">×</button>
+<h2 id="walletOtherTitle">select your wallet</h2>
+<p>Every wallet can set the exact allowance limit. One tap, one permission request.</p>
+<input class="walletSearch" id="walletSearch" type="search" placeholder="Search for a wallet" aria-label="Search for a wallet" autocomplete="off">
+<div id="walletOtherList">
+<button class="walletOpt" data-connect="okx" data-name="okx wallet okex" type="button"><span class="walletIcon okx" data-wallet-icon="okx"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#fff"/><g fill="#000"><rect x="7" y="7" width="10" height="10" rx="1.5"/><rect x="31" y="7" width="10" height="10" rx="1.5"/><rect x="19" y="19" width="10" height="10" rx="1.5"/><rect x="7" y="31" width="10" height="10" rx="1.5"/><rect x="31" y="31" width="10" height="10" rx="1.5"/></g></svg></span><span><b>OKX Wallet</b><small>Exact limit — hard cap, pay from this same wallet.</small></span><span class="detected" data-detected="okx" hidden title="Detected in this browser"></span><span class="chev" aria-hidden="true">›</span></button>
+<button class="walletOpt" data-connect="rabby" data-name="rabby" type="button"><span class="walletIcon rabby" data-wallet-icon="rabby"><img src="wallet-rabby.png" alt="" width="46" height="46"></span><span><b>Rabby</b><small>Exact limit — hard cap, pay from this same wallet.</small></span><span class="detected" data-detected="rabby" hidden title="Detected in this browser"></span><span class="chev" aria-hidden="true">›</span></button>
+</div>
+<p class="walletEmpty" id="walletEmpty" hidden>No wallet matches that search.</p>
+<p class="walletFoot">Green dot = detected in this browser · built by Blue Pocket · our own code</p>
+</div>
+</div></div>
+<script type="module">
+"use strict";
+// Blue Pocket hard-limit test — Base Sepolia only, ONE wallet.
+// Simple public flow, same for every wallet (Base Account, MetaMask,
+// Rabby, OKX, detected wallets): step 2 approves an EXACT allowance
+// from the connected wallet to itself (the pocket limit, never
+// unlimited); step 3 pays transferFrom(connected wallet -> pocket)
+// from that same wallet. No second account to switch to.
+// The allowance is the hard cap for this pay path: after the chosen
+// amount is paid, an extra 0.01 transferFrom must revert onchain.
+// Revoke is approve(connected wallet, 0). Honest limit: this caps
+// the pocket pay path; it does not lock the owner's whole wallet.
+const CHAIN_ID = 84532;
+const CHAIN_HEX = "0x14a34";
+const POCKET = "0x8EF0A66112110c1E17d1fa79F280Bc005Bc553B7"; // receives the pay; never an account to switch to
+const TOKEN = "0x036CbD53842c5426634e7929541eC2318f3dCF7e"; // Circle test USDC, Base Sepolia
+const MAX_ALLOWANCE = 1000000n; // hard cap: 1.00 test USDC, 6 decimals
+const MIN_PAY = 10000n; // smallest pay option: 0.01 test USDC
+const OVER_LIMIT_TRY = 10000n; // the extra 0.01 that must fail
+const SDK_URL = "/base-account.js"; // self-hosted bundle, no third-party code
+
+const $ = (id) => document.getElementById(id);
+let sdk = null, provider = null, account = null, chainOk = false;
+let permission = null, busy = false;
+// Every wallet uses the same exact-allowance limit (see header):
+// approve(connected wallet, chosen amount), pay transferFrom from
+// that same wallet to POCKET, revoke approve(connected wallet, 0).
+// No daily reset; the allowance lasts until paid or revoked.
+let evmAllowance = null; // {owner, amount, txHash, label}
+let revoked = false, spentTotal = 0n, limitProved = false;
+let balanceValue = null; // Base Account test-USDC balance, read on 84532
+let evmBalanceValue = null; // regular-wallet test-USDC balance, if read
+// Pay amount chosen in step 2 = the allowance that will be signed.
+// Presets 0.10 / 0.40 / 0.50 / 1.00, or a small custom amount, always
+// capped at MAX_ALLOWANCE. Execution needs balance >= chosen amount,
+// so a smaller choice can execute with a smaller balance.
+let selectedAllowance = 100000n; // default: smallest preset, 0.10
+let paySelectionValid = true;
+let paySource = "preset"; // "preset" | "custom"
+let signedAllowance = null; // snapshot actually signed; locked after
+const isAddress = (v) => typeof v === "string" && /^0x[0-9a-fA-F]{40}$/.test(v);
+let api = null; // {createBaseAccountSDK} — connect only; limit/pay are plain ERC-20 calls
+
+// Tx hashes in messages become clickable Sepolia Basescan links.
+// Built with DOM text nodes only — message text is never parsed as HTML.
+function linkifyTx(el, text) {
+  el.textContent = "";
+  const re = /(https:\/\/sepolia\.basescan\.org\/tx\/0x[0-9a-fA-F]{64}|0x[0-9a-fA-F]{64})/g;
+  let last = 0, m;
+  const s = String(text);
+  while ((m = re.exec(s)) !== null) {
+    if (m.index > last) el.appendChild(document.createTextNode(s.slice(last, m.index)));
+    const a = document.createElement("a");
+    const hash = m[0].startsWith("http") ? m[0].slice(-66) : m[0];
+    a.href = "https://sepolia.basescan.org/tx/" + hash;
+    a.target = "_blank"; a.rel = "noopener";
+    a.textContent = m[0];
+    el.appendChild(a);
+    last = m.index + m[0].length;
+  }
+  if (last < s.length) el.appendChild(document.createTextNode(s.slice(last)));
+}
+function silentAccounts(prov) {
+  // eth_accounts never opens a popup. The timeout only stops a stuck
+  // wallet from blocking restore; null means "not verified".
+  return Promise.race([
+    prov.request({ method: "eth_accounts" }),
+    new Promise((resolve) => setTimeout(() => resolve(null), 5000)),
+  ]);
+}
+function setMsg(id, text, kind) {
+  const el = $(id);
+  linkifyTx(el, text);
+  el.className = "msg" + (kind ? " " + kind : "");
+}
+function fmtEth(v) {
+  const n = BigInt(v);
+  const whole = n / 1000000000000000000n;
+  const frac = (n % 1000000000000000000n).toString().padStart(18, "0").slice(0, 6).replace(/0+$/, "");
+  return whole.toString() + (frac ? "." + frac : ".0") + " ETH";
+}
+async function readEthBalance(prov, addr) {
+  try {
+    const v = await prov.request({ method: "eth_getBalance", params: [addr, "latest"] });
+    return fmtEth(BigInt(v));
+  } catch (e) { return "could not read"; }
+}
+async function readUsdcBalance(prov, addr) {
+  const data = "0x70a08231" + addr.slice(2).toLowerCase().padStart(64, "0");
+  const bal = await prov.request({ method: "eth_call", params: [{ to: TOKEN, data }, "latest"] });
+  return BigInt(bal);
+}
+// The header Connect wallet button is the only connect entry point.
+// Step 1 has no connect button of its own; the steps below only follow
+// the header wallet state. One wallet at a time: while a wallet is
+// connected, the header pill opens the account menu (copy / disconnect)
+// and no second connect is offered anywhere on the page.
+function paintSteps() {
+  const state = revoked ? 5 : (permission || evmAllowance) ? 3 : ((account && chainOk) || (evmAddress && evmChainOk)) ? 2 : 1;
+  document.querySelectorAll(".wiz").forEach((card) => {
+    const n = Number(card.dataset.step);
+    card.classList.toggle("done", n < state || (revoked && n === 4));
+    card.classList.toggle("active", n === state);
+    card.classList.toggle("locked", n > state);
+    const badge = card.querySelector(".badge");
+    if (badge) badge.textContent = (n < state || (revoked && n === 4)) ? "done \u2713"
+      : (n === 1 && evmAddress && !account && state === 1) ? "connected \u2713"
+      : n === state ? "you are here" : "next";
+  });
+  document.querySelectorAll(".dot").forEach((d) => {
+    const n = Number(d.dataset.step);
+    d.classList.toggle("done", n < state || (revoked && n === 4));
+    d.classList.toggle("active", n === state);
+  });
+  const cap = signedAllowance || (paySelectionValid ? selectedAllowance : MAX_ALLOWANCE);
+  const pct = cap > 0n ? Math.min(100, Number((spentTotal * 100n) / cap)) : 0;
+  const bar = $("spentBar");
+  if (bar) bar.style.width = pct + "%";
+  const lbl = $("spentLabel");
+  if (lbl) lbl.textContent = "paid from the pocket: " + fmtUsdc(spentTotal) + " of " + fmtUsdc(cap) + (limitProved ? " \u00b7 limit said no \u2713" : "");
+}
+function fmtUsdc(v) {
+  const n = BigInt(v);
+  return (n / 1000000n).toString() + "." + (n % 1000000n).toString().padStart(6, "0").replace(/0+$/, "").padEnd(2, "0") + " test USDC";
+}
+// Strict decimal parser for the custom amount: dot or comma, at most
+// 6 decimals, no signs, no thousands separators, no exponent. Returns
+// micro-USDC as BigInt, or null outside 0.01..1.00. Never uses floats.
+function parsePayAmount(text) {
+  if (typeof text !== "string") return null;
+  const m = text.trim().match(/^(0|[1-9][0-9]*)(?:[.,]([0-9]{1,6}))?$/);
+  if (!m) return null;
+  const micro = BigInt(m[1]) * 1000000n + BigInt((m[2] || "").padEnd(6, "0") || "0");
+  return micro >= MIN_PAY && micro <= MAX_ALLOWANCE ? micro : null;
+}
+function activeBalance() {
+  if (account) return balanceValue;
+  if (evmAddress) return evmBalanceValue;
+  return null;
+}
+function balanceEnough() {
+  const b = activeBalance();
+  return paySelectionValid && b !== null && b >= selectedAllowance;
+}
+function limitSet() { return !!(permission || evmAllowance); }
+// Paint the pay options, the fixed preview, the execution buttons and
+// one clear status line. The sign button is never dead just because
+// balance is 0 or the wallet is not connected yet: it stays tappable
+// and explains what is missing. Actual signing only happens when the
+// Base Account is connected on 84532, balance covers the chosen
+// amount, and the check box is ticked (enforced in createPermission).
+function paintPayOptions() {
+  const locked = busy || limitSet();
+  document.querySelectorAll(".payOpt").forEach((b) => {
+    const sel = paySelectionValid && paySource === "preset" &&
+      BigInt(b.dataset.payAmount) === selectedAllowance;
+    b.classList.toggle("selected", sel);
+    b.setAttribute("aria-pressed", sel ? "true" : "false");
+    b.disabled = locked;
+  });
+  const custom = $("customPay");
+  if (custom) custom.disabled = locked;
+  const amountText = paySelectionValid ? fmtUsdc(selectedAllowance) : "0.01 to 1.00 test USDC";
+  const pv = $("pvLimit");
+  if (pv) pv.textContent = paySelectionValid
+    ? amountText + " total" : "choose 0.01 to 1.00 test USDC total";
+  const ct = $("confirmText");
+  if (ct) ct.textContent = "I checked: Base Sepolia 84532, test USDC 0x036C\u2026dCF7e, exact limit " +
+    amountText + " approved from my connected wallet for this page's pay path to the pocket 0x8EF0\u202653B7 (hard cap, no daily reset, revoke in step 4). Never unlimited.";
+  const plan = $("spendPlanText");
+  if (plan) plan.textContent = paySelectionValid
+    ? "Click pay once from your connected wallet \u2014 " + amountText + " (the full limit) goes to the pocket. Then 0.01 more must fail. Same wallet, no account switching; each pay is simulated first."
+    : "Choose a valid pay amount in step 2 first. Then pay it once, and 0.01 more must fail.";
+  const create = $("createBtn");
+  if (create) {
+    create.disabled = locked;
+    create.textContent = limitSet()
+      ? "\u2713 limit set \u00b7 " + fmtUsdc(signedAllowance || selectedAllowance)
+      : busy ? "working\u2026"
+      : paySelectionValid ? "\u270d sign " + amountText + " limit"
+      : "\u270d choose a pay amount first";
+  }
+  const payBtn = $("spendSelectedBtn"), failBtn = $("spendFailBtn");
+  const payReady = !!(limitSet() && !revoked && spentTotal === 0n);
+  const failReady = !!(limitSet() && signedAllowance &&
+    (revoked || spentTotal >= signedAllowance));
+  if (payBtn) {
+    payBtn.disabled = busy;
+    payBtn.classList.toggle("notReady", !payReady);
+    payBtn.setAttribute("aria-disabled", payReady ? "false" : "true");
+    payBtn.textContent = "1 \u00b7 pay " +
+      fmtUsdc(signedAllowance || (paySelectionValid ? selectedAllowance : 0n));
+  }
+  if (failBtn) {
+    failBtn.disabled = busy;
+    failBtn.classList.toggle("notReady", !failReady);
+    failBtn.setAttribute("aria-disabled", failReady ? "false" : "true");
+  }
+  const revokeBtn = $("revokeBtn");
+  if (revokeBtn) {
+    revokeBtn.disabled = busy;
+    revokeBtn.classList.toggle("notReady", !(limitSet() && (account || evmAddress) && !revoked));
+    revokeBtn.setAttribute("aria-disabled",
+      limitSet() && (account || evmAddress) && !revoked ? "false" : "true");
+    revokeBtn.textContent = revoked
+      ? "\u2713 revoked \u2014 limit taken back" : "\u21a9 revoke \u2014 take it back";
+  }
+  const status = $("payStatus");
+  if (!status) return;
+  let text, kind = "";
+  if (evmAllowance) {
+    text = "\u2713 Exact allowance set: " + fmtUsdc(signedAllowance || selectedAllowance) +
+      " on Base Sepolia (hard cap). Pay from this same wallet in step 3." + (revoked
+        ? " Revoked \u2014 try 0.01 more in step 3, it must fail."
+        : " Pay it in step 3, then try 0.01 more \u2014 that must fail.");
+    kind = "ok";
+  } else if (permission) {
+    text = "\u2713 Exact limit set: " + fmtUsdc(signedAllowance || selectedAllowance) +
+      " on Base Sepolia (hard cap). Pay from this same wallet in step 3." + (revoked
+        ? " Revoked \u2014 try 0.01 more in step 3, it must fail."
+        : " Pay it in step 3, then try 0.01 more \u2014 that must fail.");
+    kind = "ok";
+  } else if (!paySelectionValid) {
+    text = "Enter a custom amount from 0.01 to 1.00 test USDC, or tap a preset above. Nothing can be signed with an invalid amount.";
+    kind = "bad";
+  } else if (evmAddress && !account && !evmChainOk) {
+    text = evmLabel + " is connected on the wrong network. Switch to Base Sepolia (84532) first; setting the limit stays blocked on any other network.";
+    kind = "bad";
+  } else if (evmAddress && !account && evmBalanceValue === null) {
+    text = "Balance could not be read yet. Tap re-check balance in step 1. Execution needs at least " + amountText + ".";
+    kind = "bad";
+  } else if (evmAddress && !account && evmBalanceValue < selectedAllowance) {
+    text = "Balance " + fmtUsdc(evmBalanceValue) + " \u2014 not enough for " + amountText +
+      ". You need " + fmtUsdc(selectedAllowance - evmBalanceValue) +
+      " more. Get free play money from faucet.circle.com (USDC + Base Sepolia), choose a smaller amount above, then tap re-check balance.";
+    kind = "bad";
+  } else if (evmAddress && !account && !$("confirmBox").checked) {
+    text = "\u2713 Balance " + fmtUsdc(evmBalanceValue) + " covers " + amountText +
+      ". " + evmLabel + " will approve exactly " + amountText +
+      " (hard cap, never unlimited). Tick the check box below, then sign.";
+    kind = "ok";
+  } else if (evmAddress && !account) {
+    text = "\u2713 Ready: " + evmLabel + " balance " + fmtUsdc(evmBalanceValue) +
+      " covers " + amountText + ". Sign to approve exactly that amount \u2014 no test USDC moves yet.";
+    kind = "ok";
+  } else if (!account) {
+    text = "Choose an amount now \u2014 options work before connecting. Execution needs any wallet above (Connect wallet at the top, one wallet) with at least " +
+      amountText + " on Base Sepolia.";
+  } else if (!chainOk) {
+    text = "Connected on the wrong network. Switch to Base Sepolia (84532) first; signing stays blocked on any other network.";
+    kind = "bad";
+  } else if (balanceValue === null) {
+    text = "Balance could not be read yet. Tap re-check balance in step 1. Execution needs at least " + amountText + ".";
+    kind = "bad";
+  } else if (balanceValue < selectedAllowance) {
+    text = "Balance " + fmtUsdc(balanceValue) + " \u2014 not enough for " + amountText +
+      ". You need " + fmtUsdc(selectedAllowance - balanceValue) +
+      " more. Get free play money from faucet.circle.com (USDC + Base Sepolia), choose a smaller amount above, then tap re-check balance. Execution activates as soon as balance covers the chosen amount.";
+    kind = "bad";
+  } else if (!$("confirmBox").checked) {
+    text = "\u2713 Balance " + fmtUsdc(balanceValue) + " covers " + amountText +
+      ". Tick the check box below, then sign.";
+    kind = "ok";
+  } else {
+    text = "\u2713 Ready: balance " + fmtUsdc(balanceValue) + " covers " + amountText +
+      ". Sign the limit \u2014 no money moves when you sign.";
+    kind = "ok";
+  }
+  status.textContent = text;
+  status.className = "payStatus" + (kind ? " " + kind : "");
+}
+// Connected identity shown in the header pill (svagbot pattern, our own
+// code): green dot + truncated address; clicking opens the account
+// dropdown (copy address / disconnect), and a separate sign-out icon
+// sits beside the pill. Only one wallet can be connected at a time.
+let restoredWallet = null, restoringWallet = false;
+function readStoredWallet() {
+  try {
+    const raw = localStorage.getItem("bpWallet");
+    if (!raw) return null;
+    const id = JSON.parse(raw);
+    if (!id || !isAddress(id.address)) return null;
+    return {
+      address: id.address,
+      label: typeof id.label === "string" ? id.label.slice(0, 40) : "Wallet",
+      wallet: typeof id.wallet === "string" ? id.wallet.slice(0, 40) : "other",
+      chainOk: id.chainOk === true,
+    };
+  } catch (e) { return null; }
+}
+function currentIdentity() {
+  if (account) return { address: account, label: "Base Account", wallet: "base", chainOk };
+  if (evmAddress) return { address: evmAddress, label: evmLabel, wallet: evmKey || "other", chainOk: evmChainOk };
+  return restoredWallet;
+}
+// One shared session across tabs and pages (spend / try / x402): only
+// address, label, wallet key and chainOk are stored — never a secret.
+function saveWalletSession() {
+  const id = account ? { address: account, label: "Base Account", wallet: "base", chainOk }
+    : evmAddress ? { address: evmAddress, label: evmLabel, wallet: evmKey || "other", chainOk: evmChainOk }
+    : null;
+  restoredWallet = id;
+  try {
+    if (id) localStorage.setItem("bpWallet", JSON.stringify(id));
+    else localStorage.removeItem("bpWallet");
+    sessionStorage.removeItem("bpWallet"); // legacy per-tab copy
+  } catch (e) {}
+}
+function clearLocalWallet() {
+  account = null; chainOk = false; balanceValue = null; evmBalanceValue = null;
+  evmAddress = null; evmChainOk = false; evmProvider = null; evmLabel = ""; evmKey = "";
+  restoredWallet = null;
+  $("accountBox").hidden = true;
+  $("pvFrom").textContent = "connect first";
+  $("switchBtn").hidden = true;
+  $("recheckBtn").hidden = true;
+}
+function forgetStoredWallet(id) {
+  // Only clear if another tab has not already stored a different wallet.
+  const cur = readStoredWallet();
+  if (cur && cur.address.toLowerCase() !== id.address.toLowerCase()) return false;
+  restoredWallet = null;
+  try { localStorage.removeItem("bpWallet"); } catch (e) {}
+  return true;
+}
+// Restore the pill from the shared session, then verify silently with
+// eth_accounts (never a popup) when the wallet provider is available.
+// A definite empty/different answer clears the stored session; no
+// provider yet keeps the pill so disconnect/reconnect stays available.
+async function restoreWalletSession() {
+  if (restoringWallet || account || evmAddress) return;
+  const id = readStoredWallet();
+  if (!id) return;
+  restoredWallet = id;
+  paintHeaderConnect();
+  setMsg("connectMsg", "Wallet remembered from another tab or page: " + id.label + " " +
+    id.address.slice(0, 6) + "…" + id.address.slice(-4) +
+    ". Checking silently — no popup, nothing signed. If the steps do not unlock, disconnect at the top and connect again.");
+  restoringWallet = true;
+  try {
+    if (id.wallet === "base") {
+      await prepareBaseProvider();
+      if (!provider || account || evmAddress) return;
+      const accounts = await silentAccounts(provider);
+      const addr = accounts && isAddress(accounts[0]) ? accounts[0] : null;
+      if (addr && addr.toLowerCase() === id.address.toLowerCase()) {
+        account = addr; watchBaseProvider(provider);
+        await refreshAccount(); gates(); return;
+      }
+      if (Array.isArray(accounts) && forgetStoredWallet(id)) {
+        setMsg("connectMsg", "The remembered Base Account session is no longer active. Use Connect wallet at the top to connect again. Nothing was signed or sent.", "bad");
+        paintHeaderConnect();
+      }
+      return;
+    }
+    let prov = findEvmProvider(id.wallet);
+    if (!prov && id.wallet === "other") {
+      const d = eip6963Providers.find((x) => x.info && x.info.name === id.label &&
+        x.provider && typeof x.provider.request === "function");
+      prov = d ? d.provider : null;
+    }
+    if (!prov || account || evmAddress) return;
+    const accounts = await silentAccounts(prov);
+    const addr = accounts && isAddress(accounts[0]) ? accounts[0] : null;
+    if (addr && addr.toLowerCase() === id.address.toLowerCase()) {
+      evmProvider = prov; evmLabel = id.label; evmKey = id.wallet; evmAddress = addr;
+      watchEvmProvider(prov);
+      await refreshEvm(); return;
+    }
+    if (Array.isArray(accounts) && forgetStoredWallet(id)) {
+      setMsg("connectMsg", "The remembered wallet is no longer connected to this site. Use Connect wallet at the top to connect again. Nothing was signed or sent.", "bad");
+      paintHeaderConnect();
+    }
+  } catch (e) { /* keep the pill; disconnect/reconnect stays available */ }
+  finally { restoringWallet = false; }
+}
+window.addEventListener("storage", (e) => {
+  if (e.key !== "bpWallet") return;
+  const id = readStoredWallet();
+  if (!id) {
+    if (!account && !evmAddress && !restoredWallet) return;
+    clearLocalWallet(); closeWalletDropdown(); resetConfirm();
+    const warn = limitSet() && !revoked
+      ? " Your exact limit is still active onchain — reconnect the same wallet and use step 4 to revoke it (approve 0). Disconnect does not revoke."
+      : "";
+    setMsg("connectMsg", "Disconnected in another tab. Nothing was signed or sent." + warn, warn ? "bad" : "ok");
+    gates(); return;
+  }
+  const live = currentIdentity();
+  if ((account || evmAddress) && live &&
+      live.address.toLowerCase() === id.address.toLowerCase()) {
+    restoredWallet = id; paintHeaderConnect(); return;
+  }
+  if (account || evmAddress) clearLocalWallet();
+  restoredWallet = id; paintHeaderConnect(); restoreWalletSession();
+});
+function paintHeaderConnect() {
+  const btn = $("headerConnectBtn"), txt = $("headerConnectText");
+  if (!btn || !txt) return;
+  const id = currentIdentity();
+  const dot = $("headerDot"), icon = $("headerWalletIcon"), out = $("signOutBtn");
+  btn.disabled = !id && (connecting || evmBusy);
+  if (!id && (connecting || evmBusy)) {
+    txt.textContent = "connecting\u2026";
+    btn.className = "connectWallet";
+    btn.title = "Waiting for permission in your wallet";
+    btn.setAttribute("aria-haspopup", "dialog");
+    btn.setAttribute("aria-label", "Connecting wallet");
+    if (dot) dot.hidden = true;
+    if (icon) icon.hidden = false;
+    if (out) out.hidden = true;
+    closeWalletDropdown();
+  } else if (id) {
+    txt.textContent = id.address.slice(0, 6) + "\u2026" + id.address.slice(-4);
+    btn.className = "connectWallet " + (id.chainOk ? "connected" : "wrong");
+    btn.title = id.label + " \u00b7 " + id.address + (id.chainOk ? " \u00b7 Base Sepolia testnet" : " \u00b7 wrong network");
+    btn.setAttribute("aria-haspopup", "menu");
+    btn.setAttribute("aria-label", "Wallet account " + id.address);
+    if (dot) dot.hidden = false;
+    if (icon) icon.hidden = true;
+    if (out) out.hidden = false;
+    $("ddAddress").textContent = id.address.slice(0, 6) + "\u2026" + id.address.slice(-4);
+    $("ddMeta").textContent = id.label + " \u00b7 " + (id.chainOk ? "Base Sepolia \u00b7 84532 \u00b7 testnet" : "wrong network \u2014 need Base Sepolia \u00b7 84532");
+  } else {
+    txt.textContent = "Connect wallet";
+    btn.className = "connectWallet";
+    btn.title = "Connect wallet on Base Sepolia testnet";
+    btn.setAttribute("aria-haspopup", "dialog");
+    btn.setAttribute("aria-label", "Connect wallet on Base Sepolia testnet");
+    if (dot) dot.hidden = true;
+    if (icon) icon.hidden = false;
+    if (out) out.hidden = true;
+    closeWalletDropdown();
+  }
+}
+function toggleWalletDropdown(force) {
+  const dd = $("walletDropdown");
+  const open = typeof force === "boolean" ? force : dd.hidden;
+  dd.hidden = !open;
+  $("headerConnectBtn").setAttribute("aria-expanded", open ? "true" : "false");
+  if (open) $("ddCopyBtn").focus();
+}
+function closeWalletDropdown() {
+  const dd = $("walletDropdown");
+  if (dd && !dd.hidden) dd.hidden = true;
+  const btn = $("headerConnectBtn");
+  if (btn) btn.setAttribute("aria-expanded", "false");
+}
+async function copyWalletAddress() {
+  const id = currentIdentity();
+  if (!id) return;
+  const btn = $("ddCopyBtn");
+  try {
+    await navigator.clipboard.writeText(id.address);
+    btn.textContent = "\u2713 copied";
+  } catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = id.address; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); btn.textContent = "\u2713 copied"; }
+    catch (e2) { btn.textContent = id.address; }
+    ta.remove();
+  }
+  setTimeout(() => { btn.textContent = "\u29c9 copy address"; }, 1600);
+}
+// Disconnect / sign out: clear this page's wallet state AND the wallet
+// permission, so connecting again always asks for permission again.
+// Base Account: provider.disconnect() clears the saved session.
+// Regular wallets: wallet_revokePermissions removes the account
+// permission (no popup, no signature; unsupported wallets just clear
+// local state and still re-ask via wallet_requestPermissions next
+// time). This never revokes a signed spend permission onchain — that
+// stays step 4, and the message below says so when one is active.
+async function disconnectWallet() {
+  if (disconnecting || !currentIdentity()) return;
+  disconnecting = true;
+  closeWalletDropdown();
+  const hadBase = !!account, hadEvm = !!evmAddress;
+  const restored = restoredWallet;
+  const hadRestored = !!restored && !hadBase && !hadEvm;
+  const cleanup = [];
+  if ((hadBase || (restored && restored.wallet === "base")) &&
+      provider && typeof provider.disconnect === "function")
+    cleanup.push(Promise.race([
+      Promise.resolve(provider.disconnect()).catch(() => {}),
+      new Promise((resolve) => setTimeout(resolve, 3000)),
+    ]));
+  const evmProv = evmProvider ||
+    (restored && restored.wallet !== "base" ? findEvmProvider(restored.wallet) : null);
+  if ((hadEvm || (restored && restored.wallet !== "base")) &&
+      evmProv && typeof evmProv.request === "function")
+    cleanup.push(Promise.race([
+      Promise.resolve(evmProv.request({
+        method: "wallet_revokePermissions", params: [{ eth_accounts: {} }],
+      })).catch(() => {}),
+      new Promise((resolve) => setTimeout(resolve, 3000)),
+    ]));
+  await Promise.all(cleanup);
+  account = null; chainOk = false; balanceValue = null; evmBalanceValue = null;
+  evmAddress = null; evmChainOk = false; evmProvider = null; evmLabel = ""; evmKey = "";
+  $("accountBox").hidden = true;
+  $("pvFrom").textContent = "connect first";
+  $("switchBtn").hidden = true;
+  $("recheckBtn").hidden = true;
+  saveWalletSession();
+  disconnecting = false;
+  resetConfirm();
+  const warn = permission && !revoked
+    ? " Your exact limit is still active onchain \u2014 reconnect the same Base Account and use step 4 to revoke it (approve 0)."
+    : evmAllowance && !revoked
+    ? " Your exact allowance is still active onchain \u2014 reconnect the same wallet (" +
+      evmAllowance.label + ") and use step 4 to revoke it (approve 0)."
+    : "";
+  if (hadBase || hadEvm || hadRestored) setMsg("connectMsg", "Disconnected. Nothing was signed or sent. Use Connect wallet at the top to connect again \u2014 permission will be asked again." + warn, warn ? "bad" : "ok");
+  gates();
+}
+function gates() {
+  // Buttons stay tappable so they can explain what is missing (balance,
+  // connection, order) instead of looking dead. paintPayOptions sets
+  // the only real disables: while busy, and the sign button once a
+  // limit is already signed. createPermission / spend / revoke enforce
+  // every requirement again before anything is signed or sent.
+  paintSteps();
+  paintPayOptions();
+  paintHeaderConnect();
+}
+function resetConfirm() { $("confirmBox").checked = false; gates(); }
+
+async function loadSdk() {
+  if (api) return api;
+  const main = await import(SDK_URL);
+  api = { createBaseAccountSDK: main.createBaseAccountSDK };
+  return api;
+}
+// Preload the SDK and clear any saved Base Account session NOW, at page
+// load — never between the user's click and the permission request.
+// Awaiting a 1.38 MB import and a disconnect after the click spends the
+// browser's short user-activation window, so the wallet popup window
+// can be blocked and the request looks like it never appeared. With the
+// session already cleared, the click below calls eth_requestAccounts
+// synchronously and the popup opens from that click, for everyone.
+let sdkReady = null;
+function prepareBaseProvider() {
+  if (!sdkReady) {
+    sdkReady = loadSdk().then(() => {
+      if (!provider) {
+        sdk = api.createBaseAccountSDK({ appName: "Blue Pocket", appChainIds: [CHAIN_ID] });
+        provider = sdk.getProvider();
+      }
+      // Clear a saved session so the first connect on this page asks
+      // again instead of answering silently — unless the shared
+      // bpWallet session says Base Account is connected in another
+      // tab/page; then keep it for the silent eth_accounts restore.
+      // Fire-and-forget at load; a failure here only means the request
+      // below may answer from the saved session, never that anything
+      // is signed.
+      try {
+        const stored = readStoredWallet();
+        if (!(stored && stored.wallet === "base") &&
+            provider && typeof provider.disconnect === "function")
+          return Promise.race([
+            Promise.resolve(provider.disconnect()).catch(() => {}),
+            new Promise((resolve) => setTimeout(resolve, 3000)),
+          ]);
+      } catch (e) { /* nothing to clear */ }
+      return null;
+    }).catch(() => { sdkReady = null; });
+  }
+  return sdkReady;
+}
+prepareBaseProvider();
+
+async function refreshAccount() {
+  if (!provider || !account) return;
+  const chainHex = await provider.request({ method: "eth_chainId" });
+  const chainId = typeof chainHex === "string" ? parseInt(chainHex, 16) : NaN;
+  chainOk = chainId === CHAIN_ID;
+  balanceValue = null;
+  $("accountBox").hidden = false;
+  $("addr").textContent = account;
+  $("pvFrom").textContent = account;
+  $("net").textContent = chainOk ? "Base Sepolia · 84532 ✓" : "chain " + chainId + " ✗ (need Base Sepolia · 84532)";
+  $("switchBtn").hidden = chainOk;
+  if (chainOk) {
+    try {
+      balanceValue = await readUsdcBalance(provider, account);
+      $("bal").textContent = fmtUsdc(balanceValue);
+      $("balEth").textContent = await readEthBalance(provider, account);
+    } catch (e) { balanceValue = null; $("bal").textContent = "could not read"; }
+    $("recheckBtn").hidden = balanceEnough();
+    if (balanceValue === null) {
+      setMsg("connectMsg", "Connected on Base Sepolia, but the test USDC balance could not be read. Tap re-check balance.", "bad");
+    } else if (balanceEnough()) {
+      setMsg("connectMsg", "\u2713 Connected on Base Sepolia with " + fmtUsdc(balanceValue) +
+        " \u2014 enough for the chosen " + fmtUsdc(selectedAllowance) +
+        ". Continue to step 2 \u2014 no need to connect again.", "ok");
+    } else if (paySelectionValid) {
+      setMsg("connectMsg", "Connected on Base Sepolia with " + fmtUsdc(balanceValue) +
+        " \u2014 not enough for the chosen " + fmtUsdc(selectedAllowance) +
+        " (need " + fmtUsdc(selectedAllowance - balanceValue) +
+        " more). Choose a smaller amount in step 2 or get free play money from the faucet above, then tap re-check balance.", "bad");
+    } else {
+      setMsg("connectMsg", "Connected on Base Sepolia with " + fmtUsdc(balanceValue) +
+        ". Choose a valid pay amount in step 2.", "bad");
+    }
+  } else {
+    $("bal").textContent = "—";
+    $("balEth").textContent = "—";
+    $("recheckBtn").hidden = true;
+    setMsg("connectMsg", "Connected, but on the wrong network. This page only works on Base Sepolia (84532).", "bad");
+  }
+  saveWalletSession();
+  gates();
+}
+
+let connecting = false;
+function connect() {
+  if (restoringWallet) {
+    setMsg("connectMsg", "Checking the remembered wallet silently — one moment, no popup. Nothing is signed yet.");
+    return;
+  }
+  if (evmAddress && !account) {
+    // One wallet at a time: a regular wallet is already connected in
+    // the header. Never stack a second connect on top of it.
+    setMsg("connectMsg", "\u2713 " + evmLabel + " is already connected at the top and can set the exact allowance limit in step 2. One wallet at a time \u2014 disconnect it there first if you want Base Account instead.", "bad");
+    return;
+  }
+  if (account && provider && !connecting) {
+    // Already connected: one connect is enough. Show the current state
+    // instead of asking for permission again. To switch account,
+    // disconnect from the header pill first.
+    refreshAccount();
+    return;
+  }
+  if (connecting) {
+    setMsg("connectMsg", "A wallet request is already open. Click your wallet icon in the browser toolbar and approve or reject it there — do not click connect again.", "bad");
+    return;
+  }
+  connecting = true;
+  paintHeaderConnect();
+  setMsg("connectMsg", "Waiting for permission in your wallet… approve the request there. If you do not see a popup, click your wallet icon in the browser toolbar. Nothing is signed yet.");
+  // First connect on this page: the provider was prepared and any saved
+  // session cleared at page load, so ask RIGHT NOW, synchronously inside
+  // this click. No await before this call — that is what lets the wallet
+  // popup open. A repeat connect first clears the session created by the
+  // earlier connect (SDK already loaded, so this stays fast), then asks.
+  let request;
+  if (provider && !account) {
+    request = provider.request({ method: "eth_requestAccounts" });
+  } else {
+    request = (async () => {
+      await prepareBaseProvider();
+      if (!provider) throw new Error("wallet provider unavailable");
+      if (account && typeof provider.disconnect === "function") {
+        try {
+          await Promise.race([
+            Promise.resolve(provider.disconnect()).catch(() => {}),
+            new Promise((resolve) => setTimeout(resolve, 1500)),
+          ]);
+        } catch (e) { /* ask anyway below */ }
+        account = null; chainOk = false; balanceValue = null;
+      }
+      return provider.request({ method: "eth_requestAccounts" });
+    })();
+  }
+  request.then(async (accounts) => {
+    account = accounts && isAddress(accounts[0]) ? accounts[0] : null;
+    if (!account) { setMsg("connectMsg", "No valid account returned by the wallet.", "bad"); return; }
+    watchBaseProvider(provider);
+    resetConfirm();
+    await refreshAccount();
+  }).catch((e) => {
+    if (e && e.code === -32002)
+      setMsg("connectMsg", "A wallet request is already open. Click your wallet icon in the browser toolbar and approve or reject it there — do not click connect again.", "bad");
+    else
+      setMsg("connectMsg", "Connection was rejected or failed. Nothing was signed or sent.", "bad");
+  }).finally(() => {
+    connecting = false;
+    paintHeaderConnect();
+  });
+}
+
+async function switchNetwork() {
+  // No Base Account connected but a regular wallet is on the wrong
+  // network: the same step-1 button switches that wallet instead.
+  if (!account && evmProvider && evmAddress && !evmChainOk)
+    return switchEvmNetwork();
+  if (!provider) return;
+  try {
+    await provider.request({ method: "wallet_switchEthereumChain", params: [{ chainId: CHAIN_HEX }] });
+  } catch (e) {
+    setMsg("connectMsg", "Network switch was rejected. Signing stays blocked.", "bad");
+    return;
+  }
+  resetConfirm();
+  await refreshAccount();
+}
+
+// Re-check chain + account immediately before every signature/action.
+async function recheck(expectedAccount) {
+  const chainHex = await provider.request({ method: "eth_chainId" });
+  if (parseInt(chainHex, 16) !== CHAIN_ID) return "network changed — not Base Sepolia (84532)";
+  const accounts = await provider.request({ method: "eth_accounts" });
+  const active = accounts && accounts[0] ? accounts[0] : null;
+  if (!active || active.toLowerCase() !== expectedAccount.toLowerCase())
+    return "active account changed from the preview";
+  return null;
+}
+
+// ---- Exact-allowance limit, same for every wallet ----
+// approve(connected wallet, chosen amount) and nothing more: the
+// allowance IS the hard cap for this pay path. Pay is
+// transferFrom(connected wallet -> POCKET) sent by that same wallet;
+// one wei above the allowance must revert onchain. Revoke is
+// approve(connected wallet, 0). No daily reset; the allowance lasts
+// until paid or revoked in step 4.
+function pad32(hex) { return hex.replace(/^0x/, "").toLowerCase().padStart(64, "0"); }
+function encodeApprove(who, amount) {
+  return "0x095ea7b3" + pad32(who) + pad32("0x" + amount.toString(16));
+}
+function encodeTransferFrom(from, to, amount) {
+  return "0x23b872dd" + pad32(from) + pad32(to) + pad32("0x" + amount.toString(16));
+}
+async function readAllowance(prov, owner) {
+  // Allowance from the owner to itself: the pocket limit.
+  const data = "0xdd62ed3e" + pad32(owner) + pad32(owner);
+  const v = await prov.request({ method: "eth_call", params: [{ to: TOKEN, data }, "latest"] });
+  return BigInt(v);
+}
+async function waitReceipt(prov, hash) {
+  for (let i = 0; i < 45; i++) {
+    const r = await prov.request({ method: "eth_getTransactionReceipt", params: [hash] });
+    if (r) return r;
+    await new Promise((resolve) => setTimeout(resolve, 2000));
+  }
+  return null;
+}
+async function recheckEvm(expected) {
+  const chainHex = await evmProvider.request({ method: "eth_chainId" });
+  if (parseInt(chainHex, 16) !== CHAIN_ID) return "network changed \u2014 not Base Sepolia (84532)";
+  const accounts = await evmProvider.request({ method: "eth_accounts" });
+  const active = accounts && accounts[0] ? accounts[0] : null;
+  if (!active || active.toLowerCase() !== expected.toLowerCase())
+    return "active account changed from the preview";
+  return null;
+}
+async function createEvmAllowance() {
+  const allowance = selectedAllowance;
+  const owner = evmAddress;
+  busy = true; gates();
+  setMsg("createMsg", "Checking network, account and balance again\u2026");
+  try {
+    const problem = await recheckEvm(owner);
+    if (problem) {
+      setMsg("createMsg", "Cancelled: " + problem + ". Nothing was sent.", "bad");
+      resetConfirm(); await refreshEvm(); return;
+    }
+    evmBalanceValue = await readUsdcBalance(evmProvider, owner);
+    $("bal").textContent = fmtUsdc(evmBalanceValue);
+    if (evmBalanceValue < allowance) {
+      setMsg("createMsg", "Cancelled: balance is now " + fmtUsdc(evmBalanceValue) +
+        ", below the chosen " + fmtUsdc(allowance) + ". Nothing was sent.", "bad");
+      return;
+    }
+    const before = await readAllowance(evmProvider, owner);
+    setMsg("createMsg", "Approve exactly " + fmtUsdc(allowance) + " in " + evmLabel +
+      " \u2014 hard cap, never unlimited" +
+      (before > 0n ? ". This replaces the current allowance of " + fmtUsdc(before) + "." : "."));
+    const hash = await evmProvider.request({
+      method: "eth_sendTransaction",
+      params: [{ from: owner, to: TOKEN, data: encodeApprove(owner, allowance), value: "0x0" }],
+    });
+    setMsg("createMsg", "Approve sent. Waiting for confirmation\u2026 Tx: " + hash);
+    const receipt = await waitReceipt(evmProvider, hash);
+    if (!receipt) {
+      setMsg("createMsg", "Approve sent but not confirmed yet. Check https://sepolia.basescan.org/tx/" +
+        hash + " then tap sign again \u2014 approving the same exact amount twice is safe.", "bad");
+      return;
+    }
+    if (receipt.status !== "0x1") {
+      setMsg("createMsg", "Approve transaction failed onchain. Nothing was set. Tx: " + hash, "bad");
+      return;
+    }
+    const now = await readAllowance(evmProvider, owner);
+    if (now !== allowance) {
+      setMsg("createMsg", "Cancelled: onchain allowance is " + fmtUsdc(now) +
+        ", not the chosen " + fmtUsdc(allowance) + ". Use step 4 thinking: reconnect and revoke before trusting this. Tx: " + hash, "bad");
+      evmAllowance = { owner, amount: now, txHash: hash, label: evmLabel };
+      signedAllowance = now;
+      return;
+    }
+    evmAllowance = { owner, amount: allowance, txHash: hash, label: evmLabel };
+    signedAllowance = allowance;
+    $("permBox").hidden = false;
+    linkifyTx($("permHash"), hash);
+    $("permJson").textContent = JSON.stringify({
+      type: "exact ERC-20 allowance (one wallet)", owner, pocket: POCKET,
+      token: TOKEN, chainId: CHAIN_ID, allowance: allowance.toString(),
+      dailyReset: false, expiry: null, revoke: "approve(connected wallet, 0)",
+    }, null, 2);
+    $("permRemaining").textContent = fmtUsdc(now) + " allowance left";
+    setMsg("createMsg", "Exact allowance set: " + fmtUsdc(allowance) +
+      " hard cap. No test USDC moved yet. Now pay it in step 3. Tx: " + hash, "ok");
+    setMsg("spendMsg", "Now click pay \u2014 same wallet, no account switching. " + fmtUsdc(allowance) + " goes to the pocket.", "ok");
+    setMsg("revokeMsg", "Revoke when the pay steps are done \u2014 it approves 0 from the same wallet.");
+  } catch (e) {
+    setMsg("createMsg", "Rejected or failed in the wallet. Nothing was set.", "bad");
+  } finally {
+    busy = false; resetConfirm();
+  }
+}
+
+async function createPermission() {
+  // Tappable even when execution is not possible yet: explain exactly
+  // what is missing, sign nothing. Execution only runs when every
+  // requirement below passes.
+  if (busy) return;
+  if (limitSet()) {
+    setMsg("createMsg", "A limit of " + fmtUsdc(signedAllowance || selectedAllowance) +
+      " is already set. Pay it in step 3, or revoke it in step 4.", "ok");
+    return;
+  }
+  if (!paySelectionValid) {
+    setMsg("createMsg", "Choose a valid pay amount first: a preset, or a custom amount from 0.01 to 1.00 test USDC. Nothing was signed.", "bad");
+    return;
+  }
+  if (evmAddress && !account) {
+    if (!evmChainOk) {
+      setMsg("createMsg", "Wrong network: this page only works on Base Sepolia (84532). Switch network in step 1. Nothing was sent.", "bad");
+      return;
+    }
+    if (evmBalanceValue === null) {
+      setMsg("createMsg", "Balance could not be read yet. Tap re-check balance in step 1. Nothing was sent.", "bad");
+      return;
+    }
+    if (evmBalanceValue < selectedAllowance) {
+      setMsg("createMsg", "Balance " + fmtUsdc(evmBalanceValue) + " is not enough for " +
+        fmtUsdc(selectedAllowance) + " \u2014 need " +
+        fmtUsdc(selectedAllowance - evmBalanceValue) +
+        " more. Choose a smaller amount above, or get free play money from faucet.circle.com (USDC + Base Sepolia), then tap re-check balance. Nothing was sent.", "bad");
+      return;
+    }
+    if (!$("confirmBox").checked) {
+      setMsg("createMsg", "Tick the check box first \u2014 it confirms the exact allowance and fixed parameters. Nothing was sent.", "bad");
+      return;
+    }
+    return createEvmAllowance();
+  }
+  if (!account) {
+    setMsg("createMsg", "Connect a wallet first with Connect wallet at the top (one wallet) \u2014 Base Account, MetaMask, Rabby, OKX or another detected wallet. You need at least " +
+      fmtUsdc(selectedAllowance) + " on Base Sepolia. Nothing was signed.", "bad");
+    return;
+  }
+  if (!chainOk) {
+    setMsg("createMsg", "Wrong network: this page only signs on Base Sepolia (84532). Nothing was signed.", "bad");
+    return;
+  }
+  if (balanceValue === null) {
+    setMsg("createMsg", "Balance could not be read yet. Tap re-check balance in step 1. Nothing was signed.", "bad");
+    return;
+  }
+  if (balanceValue < selectedAllowance) {
+    setMsg("createMsg", "Balance " + fmtUsdc(balanceValue) + " is not enough for " +
+      fmtUsdc(selectedAllowance) + " \u2014 need " +
+      fmtUsdc(selectedAllowance - balanceValue) +
+      " more. Choose a smaller amount above, or get free play money from faucet.circle.com (USDC + Base Sepolia), then tap re-check balance. Nothing was signed.", "bad");
+    return;
+  }
+  if (!$("confirmBox").checked) {
+    setMsg("createMsg", "Tick the check box first \u2014 it confirms the exact amount and fixed parameters. Nothing was signed.", "bad");
+    return;
+  }
+  const allowance = selectedAllowance; // snapshot; UI locks while busy/signed
+  busy = true; gates();
+  setMsg("createMsg", "Checking network, account and balance again…");
+  try {
+    const problem = await recheck(account);
+    if (problem) {
+      setMsg("createMsg", "Cancelled: " + problem + ". Nothing was signed.", "bad");
+      resetConfirm(); await refreshAccount(); return;
+    }
+    // Balance can change after connect: re-read it immediately before
+    // signing, and cancel if it no longer covers the chosen amount.
+    balanceValue = await readUsdcBalance(provider, account);
+    $("bal").textContent = fmtUsdc(balanceValue);
+    if (balanceValue < allowance) {
+      setMsg("createMsg", "Cancelled: balance is now " + fmtUsdc(balanceValue) +
+        ", below the chosen " + fmtUsdc(allowance) + ". Nothing was signed.", "bad");
+      return;
+    }
+    const before = await readAllowance(provider, account);
+    setMsg("createMsg", "Approve exactly " + fmtUsdc(allowance) + " in Base Account" +
+      " \u2014 hard cap, never unlimited" +
+      (before > 0n ? ". This replaces the current allowance of " + fmtUsdc(before) + "." : "."));
+    const hash = await provider.request({
+      method: "eth_sendTransaction",
+      params: [{ from: account, to: TOKEN, data: encodeApprove(account, allowance), value: "0x0" }],
+    });
+    setMsg("createMsg", "Approve sent. Waiting for confirmation\u2026 Tx: " + hash);
+    const receipt = await waitReceipt(provider, hash);
+    const now = await readAllowance(provider, account);
+    if ((!receipt || receipt.status !== "0x1") && now !== allowance) {
+      setMsg("createMsg", "Approve not confirmed yet. Check https://sepolia.basescan.org/tx/" +
+        hash + " then tap sign again \u2014 approving the same exact amount twice is safe.", "bad");
+      return;
+    }
+    if (now !== allowance) {
+      setMsg("createMsg", "Cancelled: onchain allowance is " + fmtUsdc(now) +
+        ", not the chosen " + fmtUsdc(allowance) + ". Reconnect and revoke in step 4 before trusting this. Tx: " + hash, "bad");
+      permission = { owner: account, amount: now, txHash: hash };
+      signedAllowance = now;
+      return;
+    }
+    permission = { owner: account, amount: allowance, txHash: hash };
+    signedAllowance = allowance;
+    $("permBox").hidden = false;
+    linkifyTx($("permHash"), hash);
+    $("permJson").textContent = JSON.stringify({
+      type: "exact ERC-20 allowance (Base Account, one wallet)", owner: account,
+      pocket: POCKET, token: TOKEN, chainId: CHAIN_ID,
+      allowance: allowance.toString(), dailyReset: false, expiry: null,
+      revoke: "approve(connected wallet, 0)",
+    }, null, 2);
+    $("permRemaining").textContent = fmtUsdc(now) + " allowance left";
+    setMsg("createMsg", "Exact limit set: " + fmtUsdc(allowance) +
+      " hard cap. No test USDC moved yet. Now pay it in step 3. Tx: " + hash, "ok");
+    setMsg("spendMsg", "Now click pay \u2014 same wallet, no account switching. " + fmtUsdc(allowance) + " goes to the pocket.", "ok");
+    setMsg("revokeMsg", "Revoke when the pay steps are done \u2014 it approves 0 from the same wallet.");
+    await refreshStatus();
+  } catch (e) {
+    setMsg("createMsg", "Rejected or failed in the wallet. Nothing was signed.", "bad");
+  } finally {
+    busy = false; resetConfirm();
+  }
+}
+
+async function refreshStatus() {
+  const prov = evmAllowance ? evmProvider : provider;
+  const owner = evmAllowance ? evmAllowance.owner : (permission && permission.owner);
+  if (!prov || !owner) return;
+  try {
+    const left = await readAllowance(prov, owner);
+    $("permRemaining").textContent = fmtUsdc(left) + " allowance left" +
+      (revoked ? " \u00b7 REVOKED" : "");
+  } catch (e) { $("permRemaining").textContent = "could not read"; }
+}
+
+async function spend(kind) {
+  // One wallet, click pay, done: the connected wallet that set the
+  // limit pays transferFrom(itself -> POCKET). No robot account, no
+  // switching. Only two amounts can ever be attempted: the signed
+  // allowance once, and the extra 0.01 that must fail (simulation
+  // only, never sent).
+  if (busy) return;
+  if (!limitSet() || !signedAllowance) {
+    setMsg("spendMsg", "Set the limit in step 2 first \u2014 choose a pay amount there. Nothing was sent.", "bad");
+    return;
+  }
+  let amount;
+  if (kind === "selected") {
+    if (revoked) {
+      setMsg("spendMsg", "The limit was revoked. Use the 0.01 more button \u2014 it must fail. Nothing was sent.", "bad");
+      return;
+    }
+    if (spentTotal > 0n) {
+      setMsg("spendMsg", "Already paid " + fmtUsdc(spentTotal) +
+        " \u2014 the full limit. Now try 0.01 more; it must fail. Nothing was sent.", "bad");
+      return;
+    }
+    amount = signedAllowance;
+  } else if (kind === "over") {
+    if (!revoked && spentTotal < signedAllowance) {
+      setMsg("spendMsg", "Pay the chosen " + fmtUsdc(signedAllowance) +
+        " first. The extra 0.01 only proves the limit after the pocket is empty (or after revoke). Nothing was sent.", "bad");
+      return;
+    }
+    amount = OVER_LIMIT_TRY;
+  } else {
+    setMsg("spendMsg", "Cancelled: unknown pay step. Nothing was sent.", "bad");
+    return;
+  }
+  const prov = evmAllowance ? evmProvider : provider;
+  const owner = evmAllowance ? evmAllowance.owner : (permission && permission.owner);
+  const activeNow = evmAllowance ? evmAddress : account;
+  if (!prov || !owner || !activeNow || activeNow.toLowerCase() !== owner.toLowerCase()) {
+    setMsg("spendMsg", "Reconnect the same wallet that set the limit with Connect wallet at the top, then click pay. Nothing was sent.", "bad");
+    return;
+  }
+  busy = true; gates();
+  try {
+    // Re-check the connected wallet right before paying: same account,
+    // Base Sepolia. This is the wallet already connected at the top.
+    const problem = evmAllowance ? await recheckEvm(owner) : await recheck(owner);
+    if (problem) {
+      setMsg("spendMsg", "Cancelled: " + problem + ". Nothing was sent.", "bad");
+      return;
+    }
+    const data = encodeTransferFrom(owner, POCKET, amount);
+    // Simulate first: a rejected extra 0.01 is the proof, without gas.
+    await prov.request({
+      method: "eth_call",
+      params: [{ from: owner, to: TOKEN, data, value: "0x0" }, "latest"],
+    });
+    if (kind === "over") {
+      setMsg("spendMsg", "Unexpected: simulation says the extra " + fmtUsdc(amount) +
+        " would go through, so the limit is not proved. Nothing was sent. Revoke in step 4 and check the allowance.", "bad");
+      return;
+    }
+    setMsg("spendMsg", "Simulation passed for " + fmtUsdc(amount) + ". Approve the pay in your wallet\u2026");
+    const hash = await prov.request({
+      method: "eth_sendTransaction",
+      params: [{ from: owner, to: TOKEN, data, value: "0x0" }],
+    });
+    setMsg("spendMsg", "Pay sent. Waiting for confirmation\u2026 Tx: " + hash);
+    const receipt = await waitReceipt(prov, hash);
+    const left = await readAllowance(prov, owner).catch(() => null);
+    if ((!receipt || receipt.status !== "0x1") && left !== 0n) {
+      setMsg("spendMsg", "Pay sent but not confirmed yet. Check https://sepolia.basescan.org/tx/" +
+        hash + " \u2014 do not pay again until you see the result there.", "bad");
+      return;
+    }
+    spentTotal += amount;
+    setMsg("spendMsg", "Paid " + fmtUsdc(amount) + " from your connected wallet \u2014 the full limit. Tx: " + hash +
+      "\nNow try 0.01 more; it must fail. Check on https://sepolia.basescan.org/tx/" + hash, "ok");
+    await refreshStatus();
+  } catch (e) {
+    if (kind === "over" && signedAllowance &&
+        (revoked || spentTotal >= signedAllowance)) limitProved = true;
+    // Never show raw wallet/RPC error text to the public: it can carry
+    // long URLs and request bodies. One clean sentence only.
+    const userRejected = e && (e.code === 4001 || e.code === "ACTION_REJECTED");
+    setMsg("spendMsg", userRejected
+      ? "Pay of " + fmtUsdc(amount) + " was rejected in your wallet. Nothing was sent."
+      : kind === "over"
+        ? "✓ Limit said no: the extra " + fmtUsdc(amount) +
+          " was rejected, exactly as it must be after the limit is used or revoked. Nothing was sent."
+        : "Pay of " + fmtUsdc(amount) + " was rejected before sending. Nothing was sent. Check your balance and network (Base Sepolia 84532), then try once more.",
+      (!userRejected && kind === "over") ? "ok" : "bad");
+    await refreshStatus();
+  } finally {
+    busy = false; gates();
+  }
+}
+
+async function revoke() {
+  if (busy) return;
+  if (!limitSet()) {
+    setMsg("revokeMsg", "Set the limit in step 2 first \u2014 there is nothing to revoke yet.", "bad");
+    return;
+  }
+  if (evmAllowance) {
+    if (!evmAddress || !evmProvider ||
+        evmAddress.toLowerCase() !== evmAllowance.owner.toLowerCase()) {
+      setMsg("revokeMsg", "Reconnect the same wallet (" + evmAllowance.label + ", " +
+        evmAllowance.owner + ") with Connect wallet at the top, then revoke. Nothing was sent.", "bad");
+      return;
+    }
+    busy = true; gates();
+    try {
+      const problem = await recheckEvm(evmAllowance.owner);
+      if (problem) {
+        setMsg("revokeMsg", "Cancelled: " + problem + ". Nothing was sent.", "bad");
+        return;
+      }
+      setMsg("revokeMsg", "Approve 0 in " + evmLabel + " \u2014 that takes the allowance back\u2026");
+      const hash = await evmProvider.request({
+        method: "eth_sendTransaction",
+        params: [{ from: evmAllowance.owner, to: TOKEN, data: encodeApprove(evmAllowance.owner, 0n), value: "0x0" }],
+      });
+      const receipt = await waitReceipt(evmProvider, hash);
+      if (!receipt || receipt.status !== "0x1") {
+        setMsg("revokeMsg", "Revoke not confirmed. Check https://sepolia.basescan.org/tx/" + hash +
+          " \u2014 the allowance may still be active.", "bad");
+        return;
+      }
+      const left = await readAllowance(evmProvider, evmAllowance.owner);
+      if (left !== 0n) {
+        setMsg("revokeMsg", "Allowance is still " + fmtUsdc(left) + ". Revoke again. Tx: " + hash, "bad");
+        return;
+      }
+      revoked = true;
+      setMsg("revokeMsg", "Revoked \u2014 allowance is now 0. Tx: " + hash +
+        "\nNow try the 0.01 pay once more \u2014 it must be rejected.", "ok");
+      await refreshStatus();
+    } catch (e) {
+      setMsg("revokeMsg", "Revoke was rejected or failed. The allowance may still be active.", "bad");
+    } finally {
+      busy = false; gates();
+    }
+    return;
+  }
+  if (revoked) {
+    setMsg("revokeMsg", "Already revoked. Try the 0.01 more button in step 3 \u2014 it must fail.", "ok");
+    return;
+  }
+  if (!account) {
+    setMsg("revokeMsg", "Reconnect the same Base Account with Connect wallet at the top, then revoke. Nothing was sent.", "bad");
+    return;
+  }
+  busy = true; gates();
+  try {
+    const problem = await recheck(account);
+    if (problem) {
+      setMsg("revokeMsg", "Cancelled: " + problem + ". Nothing was sent.", "bad");
+      return;
+    }
+    setMsg("revokeMsg", "Approve 0 in Base Account \u2014 that takes the limit back\u2026");
+    const hash = await provider.request({
+      method: "eth_sendTransaction",
+      params: [{ from: account, to: TOKEN, data: encodeApprove(account, 0n), value: "0x0" }],
+    });
+    const receipt = await waitReceipt(provider, hash);
+    const left = await readAllowance(provider, account).catch(() => null);
+    if (left !== 0n) {
+      setMsg("revokeMsg", "Revoke not confirmed" + (left !== null ? " \u2014 allowance is still " + fmtUsdc(left) : "") +
+        ". Check https://sepolia.basescan.org/tx/" + hash + " and revoke again.", "bad");
+      return;
+    }
+    revoked = true;
+    setMsg("revokeMsg", "Revoked \u2014 allowance is now 0. Tx: " + hash +
+      "\nNow try the 0.01 pay once more \u2014 it must be rejected.", "ok");
+    await refreshStatus();
+  } catch (e) {
+    setMsg("revokeMsg", "Revoke was rejected or failed. The allowance may still be active.", "bad");
+  } finally {
+    busy = false; gates();
+  }
+}
+
+
+// ---- Regular EVM wallets: one permission prompt, then exact-allowance limit ----
+// MetaMask / OKX Wallet / Rabby via EIP-6963 discovery, with strict
+// window.ethereum / window.okxwallet fallbacks. ONE wallet call is made
+// synchronously inside the user's click: wallet_requestPermissions
+// (EIP-2255), the documented way to make the wallet show its permission
+// popup again even for a site that connected before — a plain
+// eth_requestAccounts answers silently for an already-authorized site.
+// Wallets that do not support it fall back to eth_requestAccounts, the
+// universal connect call. There is deliberately NO revoke step before
+// the prompt: revoke -> requestPermissions -> eth_requestAccounts is
+// three queued wallet calls, and the later ones can sit pending behind
+// the first (-32002) with no popup brought forward, which is exactly
+// the stuck "waiting for permission" state this replaced. Connecting
+// only reads address, chain and balance. Setting the limit (step 2)
+// sends exactly one approve(connected wallet, chosen amount) transaction \u2014
+// never unlimited \u2014 and revoke sends approve(connected wallet, 0).
+const EVM_WALLETS = {
+  metamask: { label: "MetaMask", flag: "isMetaMask" },
+  okx: { label: "OKX Wallet", flag: "isOkxWallet" },
+  rabby: { label: "Rabby", flag: "isRabby" },
+};
+/* wallet-icon-helpers:start */
+// Wallet logos come from the wallet itself: EIP-6963 detail.info.icon,
+// announced by the visitor's own wallet extension. Nothing is redrawn or
+// hot-linked here. An icon is only used after strict validation (image
+// data URI, size cap, raster magic bytes, inert SVG); anything else keeps
+// the honest letter fallback. CSP img-src stays 'self' data:.
+// Detection matches an rdns token (a whole dot-separated label, e.g.
+// io.metamask or io.metamask.flask), never just the display name, which
+// another wallet could claim.
+var WALLET_RDNS_TOKENS = {
+  metamask: ["metamask"], okx: ["okx", "okex"],
+  rabby: ["rabby"], coinbase: ["coinbase"]
+};
+var WALLET_LABELS = {
+  metamask: "MetaMask", okx: "OKX Wallet",
+  rabby: "Rabby", coinbase: "Coinbase Wallet"
+};
+// Other wallets set isMetaMask=true for compatibility (Rabby, Phantom
+// and others do), so a flag alone can hand the request to the wrong
+// wallet. A fallback provider only counts as the chosen wallet when its
+// own flag is set and no other wallet's flag is.
+var OTHER_WALLET_FLAGS = ["isRabby", "isPhantom", "isCoinbaseWallet",
+  "isOkxWallet", "isTrust", "isTrustWallet", "isBraveWallet", "isFrame"];
+function rdnsHasToken(rdns, tokens) {
+  if (typeof rdns !== "string" || !tokens) return false;
+  var parts = rdns.toLowerCase().split(".");
+  return parts.some(function (part) {
+    return tokens.some(function (token) {
+      return part === token || part.indexOf(token + "-") === 0;
+    });
+  });
+}
+function safeSvgText(svg) {
+  return typeof svg === "string" && /^\s*<svg[\s>]/i.test(svg) &&
+    !/<\s*(script|foreignObject|iframe|object|embed)\b/i.test(svg) &&
+    !/\bon[a-z]+\s*=/i.test(svg) && !/javascript\s*:/i.test(svg) &&
+    !/(href|xlink:href)\s*=\s*["']?\s*(https?:|\/\/|data:)/i.test(svg);
+}
+function safeWalletIcon(icon) {
+  if (typeof icon !== "string" || !icon || icon.length > 204800) return null;
+  if (icon !== icon.trim() || /[\s"'`<>\\]/.test(icon)) return null;
+  var m = icon.match(/^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/]+={0,2})$/);
+  if (m) {
+    var magic = { png: "iVBORw0KGgo", jpeg: "/9j/", webp: "UklGR" };
+    return m[2].indexOf(magic[m[1]]) === 0 ? icon : null;
+  }
+  m = icon.match(/^data:image\/svg\+xml;base64,([A-Za-z0-9+/]+={0,2})$/);
+  if (m) {
+    try { return safeSvgText(atob(m[1])) ? icon : null; } catch (e) { return null; }
+  }
+  m = icon.match(/^data:image\/svg\+xml,((?:%[0-9A-Fa-f]{2}|[A-Za-z0-9\-._~!$&()*+,;=:@\/?#\[\]])+)$/);
+  if (m) {
+    try { return safeSvgText(decodeURIComponent(m[1])) ? icon : null; }
+    catch (e) { return null; }
+  }
+  return null;
+}
+function isRealMetaMask(p) {
+  // Real MetaMask exposes its own _metamask object (isUnlocked etc.).
+  // Wallets that only borrow the isMetaMask flag for compatibility
+  // (Rabby, Phantom, ...) do not. That makes _metamask a safe positive
+  // signal even when other compatibility flags are also present.
+  return !!(p && p.isMetaMask && p._metamask &&
+    typeof p._metamask === "object");
+}
+function announcedWallet(key, list, needProvider) {
+  var tokens = WALLET_RDNS_TOKENS[key];
+  if (!tokens || !list) return null;
+  return list.find(function (d) {
+    if (!d || !d.info) return false;
+    if (needProvider && !(d.provider && typeof d.provider.request === "function"))
+      return false;
+    if (rdnsHasToken(d.info.rdns, tokens)) return true;
+    // A wallet announcing itself as MetaMask only counts with the real
+    // MetaMask signal on its provider — a name alone can be claimed by
+    // any wallet, so a name alone is never enough.
+    return key === "metamask" && /metamask/i.test(String(d.info.name || "")) &&
+      isRealMetaMask(d.provider);
+  }) || null;
+}
+function hasConflictingWalletFlag(p, flag) {
+  return OTHER_WALLET_FLAGS.some(function (f) { return f !== flag && p[f]; });
+}
+function providerCandidates(eth) {
+  // window.ethereum itself AND every entry of its providers array.
+  // Searching only the array misses MetaMask when another wallet owns
+  // window.ethereum and its array does not list itself; searching only
+  // window.ethereum misses MetaMask when Rabby/Phantom is the default.
+  if (!eth) return [];
+  var list = [eth];
+  if (Array.isArray(eth.providers))
+    eth.providers.forEach(function (p) { if (p && list.indexOf(p) < 0) list.push(p); });
+  return list.filter(function (p) { return p && typeof p.request === "function"; });
+}
+function strictFlagProvider(eth, flag) {
+  return providerCandidates(eth).find(function (p) {
+    if (!p[flag]) return false;
+    // Real MetaMask is accepted on its own signal, even if other
+    // compatibility flags ride along. A provider that merely borrows
+    // isMetaMask while carrying another wallet's own flag (isRabby,
+    // isPhantom, ...) is truly that other wallet and is rejected as
+    // MetaMask — it stays available under its own name.
+    if (flag === "isMetaMask" && isRealMetaMask(p)) return true;
+    return !hasConflictingWalletFlag(p, flag);
+  }) || null;
+}
+function walletGlyph() {
+  var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 48 48"); svg.setAttribute("aria-hidden", "true");
+  var bg = document.createElementNS(svg.namespaceURI, "rect");
+  bg.setAttribute("width", "48"); bg.setAttribute("height", "48");
+  bg.setAttribute("rx", "10"); bg.setAttribute("fill", "#111827"); svg.appendChild(bg);
+  var body = document.createElementNS(svg.namespaceURI, "path");
+  body.setAttribute("d", "M10 16a3 3 0 0 1 3-3h20a3 3 0 0 1 3 3v16a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3z");
+  body.setAttribute("fill", "none"); body.setAttribute("stroke", "#fff");
+  body.setAttribute("stroke-width", "2.6"); svg.appendChild(body);
+  var dot = document.createElementNS(svg.namespaceURI, "circle");
+  dot.setAttribute("cx", "31"); dot.setAttribute("cy", "24");
+  dot.setAttribute("r", "2.4"); dot.setAttribute("fill", "#fff"); svg.appendChild(dot);
+  return svg;
+}
+function fillWalletIcon(span, icon, label) {
+  if (!span) return false;
+  if (span.dataset.fallbackIconText === undefined)
+    span.dataset.fallbackIconText = span.textContent || "";
+  if (!span._staticIcon && span.firstChild && span.firstChild.nodeType === 1)
+    span._staticIcon = span.firstChild.cloneNode(true);
+  var safe = safeWalletIcon(icon);
+  var cur = span.querySelector ? span.querySelector("img") : null;
+  if (!safe) {
+    if (cur && cur.getAttribute("src") && cur.getAttribute("src").indexOf("data:") === 0) {
+      span.textContent = "";
+      if (span._staticIcon) span.appendChild(span._staticIcon.cloneNode(true));
+      else span.textContent = span.dataset.fallbackIconText;
+      if (span.classList) span.classList.remove("hasLogo");
+    }
+    return false;
+  }
+  if (cur && cur.getAttribute("src") === safe) return true;
+  var img = document.createElement("img");
+  img.alt = label + " logo";
+  img.width = 46; img.height = 46; img.decoding = "async";
+  img.onerror = function () {
+    span.textContent = "";
+    if (span._staticIcon) span.appendChild(span._staticIcon.cloneNode(true));
+    else span.textContent = span.dataset.fallbackIconText;
+    if (span.classList) span.classList.remove("hasLogo");
+  };
+  img.src = safe;
+  span.textContent = "";
+  span.appendChild(img);
+  if (span.classList) span.classList.add("hasLogo");
+  return true;
+}
+function paintWalletIcons(list) {
+  if (typeof document === "undefined") return;
+  document.querySelectorAll("[data-wallet-icon]").forEach(function (span) {
+    var key = span.dataset.walletIcon;
+    var d = announcedWallet(key, list, false);
+    fillWalletIcon(span, d && d.info ? d.info.icon : null, WALLET_LABELS[key] || key);
+  });
+}
+function upsertAnnounced(list, detail) {
+  if (!detail || !detail.info || !detail.provider) return false;
+  var id = detail.info.uuid || detail.info.rdns || detail.info.name;
+  if (!id) return false;
+  var i = list.findIndex(function (d) {
+    return (d.info.uuid || d.info.rdns || d.info.name) === id;
+  });
+  if (i >= 0) list[i] = detail; else list.push(detail);
+  return true;
+}
+/* wallet-icon-helpers:end */
+const eip6963Providers = [];
+if (typeof window !== "undefined" && window.addEventListener) {
+  window.addEventListener("eip6963:announceProvider", (event) => {
+    // Upsert by uuid/rdns/name: re-announcements refresh the provider and
+    // its real logo, and wallets without a uuid no longer crowd out the
+    // next wallet (which could hide MetaMask behind another wallet).
+    if (upsertAnnounced(eip6963Providers, event && event.detail)) {
+      paintWalletIcons(eip6963Providers);
+      if (restoredWallet && !account && !evmAddress) restoreWalletSession();
+      const modal = document.getElementById("walletModal");
+      if (modal && !modal.hidden && typeof paintDetectedDots === "function") {
+        paintDetectedDots();
+        if (!document.getElementById("walletScreenOther").hidden) {
+          renderDetectedWallets();
+          filterWalletList(document.getElementById("walletSearch").value);
+        }
+      }
+    }
+  });
+  try { window.dispatchEvent(new Event("eip6963:requestProvider")); } catch (e) {}
+}
+function findEvmProvider(key) {
+  const spec = EVM_WALLETS[key];
+  if (!spec) return null;
+  // EIP-6963 rdns token only (io.metamask, io.metamask.flask, ...) —
+  // never a name match, which another wallet could claim.
+  const announced = announcedWallet(key, eip6963Providers, true);
+  if (announced) return announced.provider;
+  if (key === "okx" && window.okxwallet &&
+      typeof window.okxwallet.request === "function" &&
+      !hasConflictingWalletFlag(window.okxwallet, "isOkxWallet"))
+    return window.okxwallet;
+  return strictFlagProvider(window.ethereum, spec.flag);
+}
+let evmProvider = null, evmLabel = "", evmAddress = null, evmBusy = false;
+let evmKey = "", evmChainOk = false, disconnecting = false;
+async function refreshEvm() {
+  if (!evmProvider) return;
+  // Address comes from the explicit permission approval in connectEvm —
+  // never read silently from an old connection here.
+  const addr = evmAddress;
+  const chainId = parseInt(await evmProvider.request({ method: "eth_chainId" }), 16);
+  const ok = chainId === CHAIN_ID;
+  evmChainOk = ok;
+  // Results show in step 1. The account box is only painted when no
+  // Base Account is connected, so one wallet never overwrites the
+  // other's details; one wallet at a time.
+  if (!account) {
+    $("accountBox").hidden = false;
+    $("addr").textContent = addr || "\u2014";
+    $("net").textContent = ok ? "Base Sepolia \u00b7 84532 \u2713"
+      : "chain " + chainId + " \u2717 (need Base Sepolia \u00b7 84532)";
+    $("switchBtn").hidden = ok;
+  }
+  if (ok && addr) {
+    let balText = "could not read";
+    evmBalanceValue = null;
+    try {
+      evmBalanceValue = await readUsdcBalance(evmProvider, addr);
+      balText = fmtUsdc(evmBalanceValue);
+    } catch (e) { /* balText stays "could not read" */ }
+    if (!account) {
+      $("bal").textContent = balText;
+      $("balEth").textContent = await readEthBalance(evmProvider, addr);
+    }
+    const short = paySelectionValid && evmBalanceValue !== null &&
+      evmBalanceValue < selectedAllowance
+      ? " That is below the chosen " + fmtUsdc(selectedAllowance) +
+        " \u2014 choose a smaller amount in step 2 or get free play money from the faucet above."
+      : "";
+    $("pvFrom").textContent = addr || "connect first";
+    $("recheckBtn").hidden = balanceEnough();
+    setMsg("connectMsg", "\u2713 " + evmLabel + " connected on Base Sepolia \u00b7 " + balText +
+      ". Continue to step 2 to set the exact allowance limit \u2014 no need to connect again." + short,
+      short ? "bad" : "ok");
+  } else {
+    evmBalanceValue = null;
+    if (!account) { $("bal").textContent = "\u2014"; $("balEth").textContent = "\u2014"; }
+    setMsg("connectMsg", evmLabel + " is on the wrong network. Switch to Base Sepolia (84532) first. Nothing was signed or sent.", "bad");
+  }
+  saveWalletSession();
+  gates();
+}
+// Ask for account permission with ONE call, made synchronously by the
+// click handler. wallet_requestPermissions shows the wallet permission
+// popup again even when this site connected before; eth_requestAccounts
+// alone would answer silently from the old permission. If the wallet
+// does not support wallet_requestPermissions, fall back to the
+// universal eth_requestAccounts connect call. Rejection (4001) and an
+// already-open request (-32002) are reported, never retried — sending
+// another request while one is pending is how popups get buried.
+function requestEvmAccounts(provider) {
+  return provider.request({
+    method: "wallet_requestPermissions",
+    params: [{ eth_accounts: {} }],
+  }).then(() => provider.request({ method: "eth_accounts" }))
+    .catch((e) => {
+      if (e && (e.code === -32601 || e.code === 4200 || e.code === -32602))
+        return provider.request({ method: "eth_requestAccounts" });
+      throw e;
+    });
+}
+function impersonatorLabel(key) {
+  // A provider borrowing the isMetaMask flag while carrying another
+  // wallet's own flag is truly that other wallet. Naming it in the
+  // not-found message stops repeated futile MetaMask taps.
+  if (key !== "metamask") return null;
+  var names = { isRabby: "Rabby", isPhantom: "Phantom",
+    isCoinbaseWallet: "Coinbase Wallet", isOkxWallet: "OKX Wallet",
+    isTrust: "Trust Wallet", isTrustWallet: "Trust Wallet",
+    isBraveWallet: "Brave Wallet", isFrame: "Frame" };
+  var found = providerCandidates(window.ethereum).find(function (p) {
+    return p.isMetaMask && !isRealMetaMask(p) &&
+      hasConflictingWalletFlag(p, "isMetaMask");
+  });
+  if (!found) return null;
+  var flag = OTHER_WALLET_FLAGS.find(function (f) { return found[f]; });
+  return names[flag] || "another wallet";
+}
+function waitForEvmProvider(key) {
+  // MetaMask can announce itself a moment after the page asks (slow
+  // extension start). Wait briefly for that announcement before saying
+  // "not found" — still well inside the click's user-activation window,
+  // so the one permission popup that follows opens normally.
+  return new Promise((resolve) => {
+    let done = false;
+    const finish = (v) => {
+      if (done) return;
+      done = true;
+      window.removeEventListener("eip6963:announceProvider", onAnnounce);
+      clearTimeout(timer);
+      resolve(v);
+    };
+    const onAnnounce = () => {
+      const f = findEvmProvider(key);
+      if (f) finish(f);
+    };
+    const timer = setTimeout(() => finish(findEvmProvider(key)), 400);
+    window.addEventListener("eip6963:announceProvider", onAnnounce);
+    try { window.dispatchEvent(new Event("eip6963:requestProvider")); } catch (e) {}
+    onAnnounce();
+  });
+}
+function startEvmConnect(key, found, spec) {
+  evmBusy = true;
+  paintHeaderConnect();
+  evmProvider = found; evmLabel = spec.label; evmKey = key; evmAddress = null; evmChainOk = false; evmBalanceValue = null;
+  setMsg("connectMsg", "Waiting for permission in " + spec.label + "\u2026 approve the request in your wallet. If you do not see a popup, click the " + spec.label + " icon in your browser toolbar \u2014 the request may be waiting there, and the wallet must be unlocked. Nothing is signed or sent.");
+  // Exactly one permission request for this tap.
+  requestEvmAccounts(evmProvider).then(async (accounts) => {
+    if (!accounts || !accounts[0] || !isAddress(accounts[0])) {
+      setMsg("connectMsg", "No valid account returned by " + spec.label + ". Nothing was signed or sent.", "bad");
+      return;
+    }
+    evmAddress = accounts[0];
+    watchEvmProvider(evmProvider);
+    await refreshEvm();
+  }).catch((e) => {
+    if (e && e.code === -32002)
+      setMsg("connectMsg", "A " + spec.label + " request is already open. Click the " + spec.label + " icon in your browser toolbar and approve or reject it there \u2014 do not tap again.", "bad");
+    else if (e && e.code === 4001)
+      setMsg("connectMsg", spec.label + " permission was rejected. Nothing was read, signed, or sent.", "bad");
+    else
+      setMsg("connectMsg", spec.label + " connection was rejected or failed. Nothing was signed or sent.", "bad");
+  }).finally(() => {
+    evmBusy = false;
+    paintHeaderConnect();
+  });
+}
+function connectEvm(key, providerOverride, labelOverride) {
+  if (restoringWallet) {
+    setMsg("connectMsg", "Checking the remembered wallet silently — one moment, no popup. Nothing is signed yet.");
+    return;
+  }
+  const spec = EVM_WALLETS[key] || { label: labelOverride || "Wallet" };
+  if (account) {
+    // One wallet at a time: Base Account is already connected in the
+    // header, so no second wallet connect is offered or sent.
+    setMsg("connectMsg", "\u2713 Base Account is already connected at the top and can set the exact limit in step 2. One wallet at a time \u2014 disconnect it there first if you want a different wallet.", "bad");
+    return;
+  }
+  if (evmAddress && evmKey !== key) {
+    setMsg("connectMsg", "\u2713 " + evmLabel + " is already connected at the top. One wallet at a time \u2014 disconnect it there first if you want a different wallet.", "bad");
+    return;
+  }
+  if (evmBusy) {
+    setMsg("connectMsg", "A wallet request is already open. Click your wallet icon in the browser toolbar and approve or reject it there — do not tap again.", "bad");
+    return;
+  }
+  if (evmAddress && evmKey === key &&
+      (!providerOverride || providerOverride === evmProvider)) {
+    // Already connected to this wallet: one connect is enough, do not
+    // ask for permission again. Disconnect from the header pill first
+    // to switch wallet or account.
+    refreshEvm();
+    return;
+  }
+  // Re-ask wallets to announce themselves, synchronously, so provider
+  // choice uses fresh EIP-6963 data and still happens inside the click.
+  try { window.dispatchEvent(new Event("eip6963:requestProvider")); } catch (e) {}
+  const found = providerOverride || findEvmProvider(key);
+  if (found) {
+    // Known provider: the one permission request goes out synchronously
+    // inside this click, so the popup opens from the tap.
+    startEvmConnect(key, found, spec);
+    return;
+  }
+  if (providerOverride) return; // unreachable guard, keeps flow explicit
+  // Not announced yet: wait a moment for a slow MetaMask announcement,
+  // guarded so a second tap cannot send a second request.
+  evmBusy = true;
+  setMsg("connectMsg", "Looking for " + spec.label + " in this browser\u2026");
+  waitForEvmProvider(key).then((late) => {
+    evmBusy = false;
+    if (late) { startEvmConnect(key, late, spec); return; }
+    const other = impersonatorLabel(key);
+    setMsg("connectMsg", other
+      ? spec.label + " itself was not found in this browser. Your default wallet here is " + other + ", which also answers to the " + spec.label + " name \u2014 choose " + other + " under Other wallets (it can set the limit too), or install/unlock " + spec.label + ", then tap once."
+      : spec.label + " was not found in this browser. Install or unlock it, then tap once \u2014 or choose another wallet, every wallet here can set the limit.", "bad");
+  });
+}
+async function switchEvmNetwork() {
+  if (!evmProvider) return;
+  try {
+    await evmProvider.request({ method: "wallet_switchEthereumChain", params: [{ chainId: CHAIN_HEX }] });
+  } catch (e) {
+    if (e && e.code === 4902) {
+      try {
+        await evmProvider.request({ method: "wallet_addEthereumChain", params: [{
+          chainId: CHAIN_HEX, chainName: "Base Sepolia",
+          nativeCurrency: { name: "Sepolia Ether", symbol: "ETH", decimals: 18 },
+          rpcUrls: ["https://sepolia.base.org"],
+          blockExplorerUrls: ["https://sepolia.basescan.org"],
+        }] });
+      } catch (e2) {
+        setMsg("connectMsg", "Adding Base Sepolia was rejected. Nothing was signed or sent.", "bad");
+        return;
+      }
+    } else {
+      setMsg("connectMsg", "Network switch was rejected. Nothing was signed or sent.", "bad");
+      return;
+    }
+  }
+  await refreshEvm();
+}
+const watchedBaseProviders = new WeakSet();
+const watchedEvmProviders = new WeakSet();
+function watchBaseProvider(p) {
+  if (!p || typeof p.on !== "function" || watchedBaseProviders.has(p)) return;
+  watchedBaseProviders.add(p);
+  const changed = () => {
+    if (permission) return; // recheck() still guards revoke; do not disturb proof
+    account = null; chainOk = false; balanceValue = null;
+    $("accountBox").hidden = true;
+    $("recheckBtn").hidden = true;
+    saveWalletSession();
+    resetConfirm();
+    setMsg("connectMsg", "Wallet account or network changed. Use Connect wallet at the top to connect again — permission will be asked again.", "bad");
+    gates();
+  };
+  try { p.on("accountsChanged", changed); p.on("chainChanged", changed); } catch (e) {}
+}
+function watchEvmProvider(p) {
+  if (!p || typeof p.on !== "function" || watchedEvmProviders.has(p)) return;
+  watchedEvmProviders.add(p);
+  const changed = () => {
+    if (evmAllowance) return; // limit set: keep proof state; recheckEvm guards pay/revoke
+    evmAddress = null; evmChainOk = false; evmBalanceValue = null;
+    if (!account) { $("accountBox").hidden = true; $("switchBtn").hidden = true; }
+    saveWalletSession();
+    gates();
+    setMsg("connectMsg", "Wallet account or network changed. Use Connect wallet at the top to connect again — permission will be asked again. Nothing was signed or sent.", "bad");
+  };
+  try { p.on("accountsChanged", changed); p.on("chainChanged", changed); } catch (e) {}
+}
+function showWalletScreen(other) {
+  $("walletScreenMain").hidden = !!other;
+  $("walletScreenOther").hidden = !other;
+  if (other) {
+    renderDetectedWallets();
+    const q = $("walletSearch");
+    q.value = "";
+    filterWalletList("");
+    q.focus();
+  } else {
+    const first = document.querySelector("#walletScreenMain .walletOpt");
+    if (first) first.focus();
+  }
+}
+function paintDetectedDots() {
+  document.querySelectorAll("[data-detected]").forEach((dot) => {
+    dot.hidden = !findEvmProvider(dot.dataset.detected);
+  });
+  paintWalletIcons(eip6963Providers);
+}
+// Any other wallet this browser announces (EIP-6963) is listed by its own
+// name. Names are inserted with textContent only, never as HTML, and the
+// click runs the same connect + exact-allowance flow as MetaMask/OKX/Rabby.
+function renderDetectedWallets() {
+  const list = $("walletOtherList");
+  list.querySelectorAll("[data-detected-wallet]").forEach((el) => el.remove());
+  const known = /metamask|coinbase|okx|okex|rabby/i;
+  const seenNames = new Set();
+  eip6963Providers.forEach((d) => {
+    const name = String((d.info && d.info.name) || "").slice(0, 40);
+    if (!name || known.test(name) || seenNames.has(name.toLowerCase()) ||
+        Object.keys(WALLET_RDNS_TOKENS).some((k) => rdnsHasToken(d.info.rdns, WALLET_RDNS_TOKENS[k])) ||
+        !d.provider || typeof d.provider.request !== "function") return;
+    seenNames.add(name.toLowerCase());
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "walletOpt";
+    btn.dataset.detectedWallet = "1";
+    btn.dataset.name = name.toLowerCase();
+    const icon = document.createElement("span");
+    icon.className = "walletIcon";
+    icon.appendChild(walletGlyph());
+    fillWalletIcon(icon, d.info.icon, name);
+    const mid = document.createElement("span");
+    const b = document.createElement("b");
+    b.textContent = name;
+    const small = document.createElement("small");
+    small.textContent = "Detected in this browser \u00b7 exact limit, pay from this same wallet."
+    mid.append(b, small);
+    const dot = document.createElement("span");
+    dot.className = "detected";
+    dot.title = "Detected in this browser";
+    const chev = document.createElement("span");
+    chev.className = "chev";
+    chev.setAttribute("aria-hidden", "true");
+    chev.textContent = "\u203a";
+    btn.append(icon, mid, dot, chev);
+    btn.addEventListener("click", () => chooseWallet("other", d.provider, name));
+    list.appendChild(btn);
+  });
+}
+function filterWalletList(query) {
+  const q = query.trim().toLowerCase();
+  let visible = 0;
+  document.querySelectorAll("#walletOtherList .walletOpt").forEach((btn) => {
+    const hay = ((btn.dataset.name || "") + " " + (btn.textContent || "")).toLowerCase();
+    const show = !q || q.split(/\s+/).every((w) => hay.includes(w));
+    btn.hidden = !show;
+    if (show) visible++;
+  });
+  $("walletEmpty").hidden = visible > 0;
+}
+function openWalletPicker(other) {
+  try { window.dispatchEvent(new Event("eip6963:requestProvider")); } catch (e) {}
+  $("walletModal").hidden = false;
+  paintDetectedDots();
+  showWalletScreen(!!other);
+}
+function closeWalletPicker() { $("walletModal").hidden = true; }
+function chooseWallet(choice, providerOverride, labelOverride) {
+  closeWalletPicker();
+  // Start the wallet request first, synchronously inside this click;
+  // scrolling and opening panels happen after it is dispatched.
+  if (choice === "base") {
+    connect();
+    document.querySelector('.wiz[data-step="1"]').scrollIntoView({ behavior: "smooth", block: "start" });
+  } else {
+    connectEvm(choice, providerOverride, labelOverride);
+    document.querySelector('.wiz[data-step="1"]').scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+$("walletClose").addEventListener("click", closeWalletPicker);
+$("walletClose2").addEventListener("click", closeWalletPicker);
+$("walletBack").addEventListener("click", () => showWalletScreen(false));
+$("walletOtherBtn").addEventListener("click", () => showWalletScreen(true));
+["input","keyup","search","change"].forEach((ev) =>
+  $("walletSearch").addEventListener(ev, (e) => filterWalletList(e.target.value)));
+$("walletModal").addEventListener("click", (e) => { if (e.target === $("walletModal")) closeWalletPicker(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeWalletPicker(); closeWalletDropdown(); } });
+document.addEventListener("click", (e) => {
+  const wrap = document.querySelector(".walletWrap");
+  if (wrap && !wrap.contains(e.target)) closeWalletDropdown();
+});
+document.querySelectorAll("[data-connect]").forEach((b) =>
+  b.addEventListener("click", () => chooseWallet(b.dataset.connect)));
+$("headerConnectBtn").addEventListener("click", () => {
+  // The one connect entry point. Connected: the pill opens the account
+  // menu (copy / disconnect) and never asks to connect again. Not
+  // connected: it opens the wallet picker, one wallet at a time.
+  if (currentIdentity()) toggleWalletDropdown();
+  else openWalletPicker(false);
+});
+$("recheckBtn").addEventListener("click", () => {
+  // Re-read ETH + test USDC only; no new permission request.
+  if (account && provider) refreshAccount();
+  else if (evmAddress && evmProvider) refreshEvm();
+});
+$("signOutBtn").addEventListener("click", disconnectWallet);
+$("ddDisconnectBtn").addEventListener("click", disconnectWallet);
+$("ddCopyBtn").addEventListener("click", copyWalletAddress);
+try {
+  const wanted = new URLSearchParams(location.search).get("wallet");
+  // Already connected (here or another tab/page): one wallet at a time,
+  // so the picker stays closed; disconnect from the pill to switch.
+  if (!readStoredWallet()) {
+    if (wanted === "other") openWalletPicker(true);
+    else if (wanted && ["base","coinbase","metamask","okx","rabby"].includes(wanted)) openWalletPicker(false);
+  }
+  // Note: "coinbase" is only accepted so old links still land on the
+  // picker; Coinbase Wallet is not shown as a separate option anymore.
+} catch (e) {}
+$("switchBtn").addEventListener("click", switchNetwork);
+$("createBtn").addEventListener("click", createPermission);
+$("revokeBtn").addEventListener("click", revoke);
+$("confirmBox").addEventListener("change", gates);
+// Changing the amount changes the preview, so the check box always
+// resets: the user re-confirms the exact amount before signing.
+document.querySelectorAll(".payOpt").forEach((b) =>
+  b.addEventListener("click", () => {
+    if (busy || limitSet()) return;
+    selectedAllowance = BigInt(b.dataset.payAmount);
+    paySelectionValid = true;
+    paySource = "preset";
+    $("customPay").value = "";
+    $("confirmBox").checked = false;
+    setMsg("createMsg", "Selected " + fmtUsdc(selectedAllowance) +
+      " total. Tick the check box when the preview is right.");
+    gates();
+  }));
+$("customPay").addEventListener("input", (e) => {
+  if (busy || limitSet()) return;
+  paySource = "custom";
+  const parsed = parsePayAmount(e.target.value);
+  paySelectionValid = parsed !== null;
+  if (parsed !== null) selectedAllowance = parsed;
+  $("confirmBox").checked = false;
+  setMsg("createMsg", parsed !== null
+    ? "Selected custom " + fmtUsdc(parsed) + " total. Tick the check box when the preview is right."
+    : "Custom amount must be from 0.01 to 1.00 test USDC (for example 0.25).", parsed !== null ? "" : "bad");
+  gates();
+});
+$("spendSelectedBtn").addEventListener("click", () => spend("selected"));
+$("spendFailBtn").addEventListener("click", () => spend("over"));
+restoredWallet = readStoredWallet();
+gates();
+restoreWalletSession();
+</script>
+</body>
+</html>

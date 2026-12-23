@@ -1,24 +1,38 @@
+# Secrets — never commit. No exceptions.
 .env
 .env.*
 !.env.example
+!**/.env.example
 *.key
 *.pem
-id_rsa*
-id_ed25519*
-credentials*
-*secret*
+*.p12
+*.keystore
+agent-wallet.json
+**/agent-wallet.json
+*wallet*.json
+*private-key*
+*private_key*
+*seed-phrase*
+*seed_phrase*
+*mnemonic*
+credentials.json
+**/credentials.json
+*secret*.json
+*.secret
+
+# Runtime output from examples / agent
+ledger.json
+ledger.json.tmp
+examples/*/ledger.json
+agent-x402/ledger.json
+agent-x402/ledger.json.tmp
+
+# Dependencies / build noise
 node_modules/
-pocket-state.json
+dist/
+*.zip
+
+# OS / editor noise
 .DS_Store
-
-
-
-
-
-
-
-
-
-
-
-
+Thumbs.db
+*.swp

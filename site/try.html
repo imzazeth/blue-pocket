@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try Blue Pocket on testnet — play money only</title>
+<meta name="description" content="Try the Blue Pocket hard limit yourself on Base Sepolia testnet. Play money only, no mainnet, no seed phrase. Set a small hard limit with any wallet, watch over-limit pays get rejected, then revoke.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Blue Pocket">
+<meta property="og:title" content="Try Blue Pocket on testnet">
+<meta property="og:description" content="A small purse with a hard limit, tested with play money on Base Sepolia. No real money, no mainnet.">
+<meta property="og:url" content="https://getbluepocket.pages.dev/try.html">
+<meta property="og:image" content="https://getbluepocket.pages.dev/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Try Blue Pocket on testnet">
+<meta name="twitter:description" content="Test the hard limit with play money on Base Sepolia. No real money, no mainnet.">
+<meta name="twitter:image" content="https://getbluepocket.pages.dev/logo.png">
+<link rel="icon" type="image/png" sizes="180x180" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta name="theme-color" content="#04103a">
+<style>
+:root{--blue:#0052ff;--blue2:#0043d1;--navy:#04103a;--navy2:#071a52;--lime:#b8f135;--ink:#0a1230;--mut:#3c4c7d;--line:#dbe4ff;--amber:#ffb020}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6;overflow-x:clip}
+img{max-width:100%}
+a{color:inherit}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:rgba(4,16,58,.94);color:#fff}
+.hbar{display:flex;align-items:center;gap:14px;max-width:1080px;margin:0 auto;padding:12px 20px;flex-wrap:wrap}
+.hbar img{width:40px;height:40px;border-radius:12px;object-fit:cover}
+.brand{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;text-decoration:none;margin-right:auto}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:700}
+nav a:hover{color:var(--lime)}
+nav a[aria-current="page"]{color:var(--lime)}
+.connectWallet{display:inline-flex;align-items:center;gap:9px;background:var(--blue);color:#fff;text-decoration:none;font-weight:800;font-size:16px;line-height:1;border-radius:12px;padding:14px 20px;box-shadow:0 8px 22px rgba(0,82,255,.35);white-space:nowrap}
+.connectWallet:hover{background:var(--blue2)}
+.connectWallet:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.hero{background:var(--navy);color:#fff;padding:36px 0 40px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+.eyebrow{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:800}
+h1,h2{font-weight:900;letter-spacing:-.02em;line-height:1.04;text-transform:lowercase;overflow-wrap:break-word}
+h1{font-size:clamp(40px,10vw,76px);margin-top:14px}
+h1 span{color:var(--lime)}
+.hero p.lead{font-size:clamp(17px,2.6vw,21px);color:#e6eeff;margin-top:20px;max-width:34em}
+.logo{width:min(170px,50vw);aspect-ratio:1;object-fit:cover;border-radius:50%;display:block;margin:0 auto;box-shadow:0 28px 70px rgba(0,0,0,.32)}
+section{padding:36px 0}
+section.alt{background:#f7faff}
+h2{font-size:clamp(32px,8vw,54px)}
+.lead{font-size:18px;color:var(--mut);max-width:44em;margin-top:16px}
+.warn{background:#fff7e0;border:2px solid var(--amber);border-radius:20px;padding:24px;margin-top:34px}
+.warn h3{font-size:22px;margin-bottom:8px}
+.warn p{color:var(--mut)}
+.warn p+p{margin-top:10px}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px}
+.step{border:1px solid var(--line);border-radius:20px;padding:24px;background:#fff}
+.step .n{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--blue);font-weight:800}
+.step h3{font-size:21px;margin:10px 0 8px;text-transform:lowercase}
+.step p{color:var(--mut)}
+.step p+p{margin-top:10px}
+.step a{color:var(--blue);font-weight:700}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;overflow-wrap:anywhere}
+.preview{background:var(--navy);color:#fff;border-radius:24px;padding:30px;margin-top:34px}
+.preview h3{font-size:24px;margin-bottom:14px}
+.preview .row2{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px dashed rgba(255,255,255,.25)}
+.preview .row2:last-child{border-bottom:0}
+.preview .row2 span:first-child{color:#c6d4f5;flex:0 0 180px}
+.preview .row2 span:last-child{text-align:right;overflow-wrap:anywhere}
+.row{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-block;text-decoration:none;font-weight:800;border-radius:999px;padding:14px 24px;max-width:100%;text-align:center;overflow-wrap:break-word}
+.btn-lime{background:var(--lime);color:#10240a}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-ghost{box-shadow:inset 0 0 0 2px var(--blue);color:var(--blue)}
+footer{background:var(--navy);color:#fff;padding:28px 0;text-align:center}
+footer h2{font-size:clamp(36px,10vw,68px)}
+footer .row{justify-content:center}
+footer .btn-ghost{box-shadow:inset 0 0 0 2px rgba(255,255,255,.85);color:#fff}
+.ca{margin:30px auto 0;max-width:560px;border-radius:999px;overflow:hidden;display:flex;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;text-align:left}
+.ca b{background:#fff;color:var(--blue);padding:13px 18px}
+.ca span{background:rgba(255,255,255,.12);padding:13px 18px;flex:1;overflow-wrap:anywhere}
+.disc{margin:28px auto 0;max-width:680px;color:#cfe0ff;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.07em}
+
+.walletMenu{position:relative}
+.walletMenu summary{list-style:none;cursor:pointer}
+.walletMenu summary::-webkit-details-marker{display:none}
+.walletList{position:absolute;right:0;top:calc(100% + 10px);width:min(360px,88vw);background:#fff;color:var(--ink);border-radius:20px;padding:14px;box-shadow:0 24px 60px rgba(0,0,0,.35);z-index:30}
+.walletList a{display:flex;gap:12px;align-items:center;text-decoration:none;border:2px solid var(--line);border-radius:16px;padding:13px;margin-top:10px}
+.walletList a:hover{border-color:var(--blue);background:#f7faff}
+.walletList b{display:block}.walletList small{display:block;color:var(--mut);line-height:1.35}
+.walletList .note{color:var(--mut);font-size:14px;margin-top:10px}
+.wIcon{flex:0 0 42px;width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;background:var(--blue);overflow:hidden}
+.wIcon img,.wIcon svg{width:100%;height:100%;object-fit:cover;display:block;background:#fff}
+.wIcon.hasLogo{background:#fff}
+.wIcon.mm{background:#e2761b}.wIcon.okx{background:#111}.wIcon.rabby{background:#7084ff}
+.walletGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.walletGrid a{display:flex;gap:12px;align-items:center;text-decoration:none;border:2px solid var(--line);border-radius:16px;padding:14px;background:#fff}
+.walletGrid b{display:block}.walletGrid small{display:block;color:var(--mut);line-height:1.35}
+
+.walletModal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(4,16,58,.62)}
+.walletModal[hidden]{display:none}
+.walletCard{background:#fff;color:var(--ink);width:min(460px,100%);max-height:92vh;overflow:auto;border-radius:24px;padding:26px;box-shadow:0 28px 70px rgba(0,0,0,.35);position:relative}
+.walletLogo{width:64px;height:64px;border-radius:50%;object-fit:cover;display:block;margin:2px auto 12px}
+.walletCard h2{font-size:28px;text-align:center}
+.walletCard>p{color:var(--mut);margin-top:8px;text-align:center}
+.walletOpt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:18px;padding:16px;margin-top:12px;cursor:pointer;font:inherit;text-decoration:none;color:var(--ink)}
+.walletOpt:hover{border-color:var(--blue);background:#f7faff}
+.walletOpt:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.walletOpt b{display:block;font-size:17px}.walletOpt small{display:block;color:var(--mut);margin-top:2px;line-height:1.35}
+.walletOpt .chev{margin-left:auto;color:var(--mut);font-size:22px;font-weight:900;flex:0 0 auto}
+.walletOpt .detected{flex:0 0 auto;width:11px;height:11px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px #dcfce7}
+.walletOpt .detected[hidden]{display:none}
+.walletIcon{flex:0 0 46px;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;background:var(--blue);font-size:20px;overflow:hidden}
+.walletIcon img,.walletIcon svg{width:100%;height:100%;object-fit:cover;display:block;background:#fff}
+.walletIcon.hasLogo{background:#fff}
+.walletIcon.mm{background:#e2761b}.walletIcon.okx{background:#111}.walletIcon.rabby{background:#7084ff}.walletIcon.cb{background:#0052ff}
+.walletClose{float:right;border:0;background:#eef2ff;color:var(--navy);width:40px;height:40px;border-radius:50%;font-size:20px;font-weight:900;cursor:pointer}
+.walletBack{float:left;border:0;background:#eef2ff;color:var(--navy);width:40px;height:40px;border-radius:50%;font-size:20px;font-weight:900;cursor:pointer}
+.walletSearch{width:100%;font:inherit;font-size:16px;padding:14px 16px;border:2px solid var(--line);border-radius:14px;margin-top:16px}
+.walletSearch:focus{outline:3px solid var(--lime);border-color:var(--blue)}
+.walletNote{background:#fff7e0;border:2px solid var(--amber);border-radius:16px;padding:14px;margin-top:16px;color:#5c4a12;font-size:14px}
+.walletFoot{text-align:center;color:var(--mut);font-size:13px;margin-top:18px}
+.walletEmpty{color:var(--mut);text-align:center;margin-top:16px}
+.walletEmpty[hidden]{display:none}
+button.connectWallet{border:0;cursor:pointer;font-family:inherit}
+
+.walletWrap{position:relative;display:flex;align-items:center;gap:8px}
+.connectWallet.connected{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+.connectWallet.connected:hover{background:rgba(255,255,255,.12)}
+.connectWallet.wrong{background:transparent;box-shadow:inset 0 0 0 1.5px #ff8a7a;color:#ffb3ab}
+.headerDot{width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px rgba(184,241,53,.25);flex:0 0 auto}
+.connectWallet.wrong .headerDot{background:#ff8a7a;box-shadow:0 0 0 3px rgba(255,138,122,.25)}
+.signOutBtn{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border:0;border-radius:12px;background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55);color:#fff;cursor:pointer}
+.signOutBtn:hover{background:rgba(255,255,255,.12)}
+.signOutBtn:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.walletDropdown{position:absolute;right:0;top:calc(100% + 10px);width:min(300px,88vw);background:#fff;color:var(--ink);border-radius:18px;padding:10px;box-shadow:0 24px 60px rgba(0,0,0,.35);z-index:60}
+.ddAddr{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;font-weight:800;padding:10px 12px 2px;overflow-wrap:anywhere}
+.ddMeta{padding:2px 12px 10px;color:var(--mut);font-size:13px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.ddItem{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:#fff;color:var(--ink);cursor:pointer;font:inherit;font-weight:700;font-size:15px;padding:12px;border-radius:12px}
+.ddItem:hover{background:#f2f6ff}
+.ddItem:focus-visible{outline:3px solid var(--lime);outline-offset:1px}
+.ddItem.danger{color:#c0392b}
+@media(max-width:640px){.walletGrid{grid-template-columns:1fr}}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}.logo{order:-1}.steps{grid-template-columns:1fr}}
+@media(max-width:820px){nav{order:3;flex-basis:100%}}
+@media(max-width:640px){.connectWallet{padding:12px 16px;font-size:15px}section{padding:48px 0}.hero{padding:44px 0 54px}.wrap{padding:0 16px}.hbar{padding:10px 14px}nav{gap:10px 16px}.preview{padding:22px}.preview .row2{flex-direction:column;gap:2px}.preview .row2 span:last-child{text-align:left}.btn{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* layout seragam 23des: header opak penuh, menu HP satu baris geser, target sentuh >=44px, jarak section/tombol/footer seragam */
+html{scroll-padding-top:120px}
+header{background:#04103a!important;backdrop-filter:none!important;opacity:1}
+.hbar img,.logo,.hero-logo,.walletLogo{aspect-ratio:1/1;object-fit:cover}
+.brand{min-height:44px;display:inline-flex;align-items:center}
+nav a{min-height:44px;display:inline-flex;align-items:center}
+.btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center}
+section{padding:56px 0}
+footer{padding:56px 0!important}
+.honestBanner{background:#fff7d6;color:#4a3800;border:2px solid #e5b800;border-radius:14px;padding:16px 18px;font-size:17px;line-height:1.55;font-weight:700;margin:0 auto 24px;max-width:960px;text-align:left}
+.msg,.payStatus,.status{font-size:17px;line-height:1.55;font-weight:700;padding:16px 18px;border-radius:14px;border-left:6px solid #0052ff;background:#f2f6ff;margin-top:16px}
+.big,.spendBtn{min-height:60px}
+#headerConnectBtn{min-height:48px;font-size:17px;padding:14px 22px}
+@media(max-width:640px){
+ .hbar{padding:8px 12px!important;gap:8px!important;flex-wrap:wrap}
+ .hbar nav,header nav{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;gap:4px!important;order:3;flex-basis:100%;max-width:100%;-webkit-overflow-scrolling:touch}
+ .hbar nav::-webkit-scrollbar{display:none}
+ .hbar nav a,header nav a{min-height:44px!important;padding:8px 10px!important;white-space:nowrap!important;font-size:14px!important}
+ .connectWallet{min-height:44px!important}
+ section{padding:40px 0}
+ .hero{padding:32px 0 40px!important}
+ .hero h1{font-size:42px!important;line-height:1.02!important;margin:10px 0!important}
+ .hero p,.hero p.lead,.hero p.sub{font-size:17px!important;line-height:1.55!important}
+ .wrap{padding-left:16px!important;padding-right:16px!important}
+ .wiz,.step,.warn,.preview,.card,.how-step,.word,.example{padding:18px 16px!important;margin-top:14px!important;border-radius:18px!important}
+ .wiz p,.step p,.warn p{font-size:16px!important;line-height:1.6!important}
+ .wiz h2,.step h3{font-size:26px!important;line-height:1.15!important}
+ .msg,.payStatus,.status{font-size:16px!important;padding:14px 16px!important;margin:14px 0!important}
+ .honestBanner{font-size:16px;margin:0 16px 18px;padding:14px 16px}
+ button{min-height:48px}
+ .btn{flex:1 1 100%}
+ .payGrid button{min-height:68px!important;font-size:20px!important}
+ input[type=number],input[type=text],input:not([type]){min-height:52px!important;font-size:17px!important}
+ label{font-size:16px!important;line-height:1.55!important}
+ input[type=checkbox]{width:26px!important;height:26px!important;flex:0 0 auto}
+ .mono{word-break:break-all!important;font-size:13px!important;line-height:1.45!important}
+ .walletCard{max-height:92dvh!important;overflow:auto!important}
+ .walletOpt{min-height:72px!important}
+ .walletOpt small{font-size:14px!important;line-height:1.45!important}
+}
+</style>
+</head>
+<body>
+<header><div class="hbar">
+<img src="logo.png" alt="Blue Pocket logo" width="40" height="40">
+<a class="brand" href="index.html" target="_blank" rel="noopener">blue pocket</a>
+<nav><a href="try.html" aria-current="page">try testnet</a><a href="spend.html" target="_blank" rel="noopener">hard limit test</a><a href="x402.html" target="_blank" rel="noopener">x402 demo</a><a href="explain.html" target="_blank" rel="noopener">plain words</a><a href="https://github.com/imzazeth/blue-pocket" target="_blank" rel="noopener">github ↗</a></nav>
+<div class="walletWrap">
+<button class="connectWallet" id="headerConnectBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Connect wallet on Base Sepolia testnet"><svg id="headerWalletIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h12A2.5 2.5 0 0 1 20 7.5v9A2.5 2.5 0 0 1 17.5 19h-12A2.5 2.5 0 0 1 3 16.5v-9Z" stroke="currentColor" stroke-width="2"/><path d="M3 8h14.5A2.5 2.5 0 0 1 20 10.5v3a2.5 2.5 0 0 1-2.5 2.5H3" stroke="currentColor" stroke-width="2"/><circle cx="16.5" cy="13.5" r="1.4" fill="currentColor"/></svg><span class="headerDot" id="headerDot" hidden></span><span id="headerConnectText">Connect wallet</span></button>
+<button class="signOutBtn" id="signOutBtn" type="button" hidden aria-label="Sign out" title="Sign out"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 17l5-5-5-5M21 12H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="walletDropdown" id="walletDropdown" hidden role="menu" aria-label="Wallet account">
+<div class="ddAddr" id="ddAddress">—</div>
+<div class="ddMeta" id="ddMeta">Base Sepolia · 84532</div>
+<button class="ddItem" id="ddCopyBtn" type="button" role="menuitem">⧉ copy address</button>
+<button class="ddItem danger" id="ddDisconnectBtn" type="button" role="menuitem">disconnect</button>
+</div>
+</div>
+</div></header>
+
+<main>
+<section class="hero"><div class="honestBanner" role="note">Testnet only · play money · hard limit. You approve each step yourself in your own wallet — no operator spends for you. This testnet demo is not mainnet proof.</div><div class="wrap hero-grid">
+<div>
+<p class="eyebrow">public test · base sepolia · play money</p>
+<h1>try it on<br><span>testnet.</span></h1>
+<p class="lead">Play money only. Set a small limit, watch it spend, then watch the limit say no.</p>
+<div class="row"><a class="btn btn-lime" id="heroStartBtn" href="spend.html" style="font-size:22px;padding:20px 36px">▶ start the test</a></div>
+</div>
+<img class="logo" src="logo.png" alt="Blue Pocket robot purse" width="300" height="300" fetchpriority="high">
+</div></section>
+
+<section><div class="wrap">
+<p class="eyebrow" style="color:var(--blue)">before you start</p>
+<h2>testnet only.<br>no real money.</h2>
+<div class="warn">
+<h3>⚠ Read this first</h3>
+<p>Only <b>Base Sepolia, chain 84532</b> (practice network, play money). Wallet shows Base mainnet (8453)? Stop. Never share a private key or seed phrase. You approve every step in your own wallet.</p>
+</div>
+
+<div class="preview">
+<h3>The exact test parameters</h3>
+<div class="row2"><span>Network</span><span>Base Sepolia · chain 84532</span></div>
+<div class="row2"><span>Token</span><span class="mono">test USDC · 0x036CbD53842c5426634e7929541eC2318f3dCF7e</span></div>
+<div class="row2"><span>Pocket (receives the pay)</span><span class="mono">0x8EF0A66112110c1E17d1fa79F280Bc005Bc553B7</span></div>
+<div class="row2"><span>Allowance</span><span>your choice: 0.10 · 0.40 · 0.50 · 1.00, or custom 0.01–1.00 test USDC total</span></div>
+<div class="row2"><span>Limit ends</span><span>when the amount is paid, or when you revoke — no daily reset</span></div>
+<div class="row2"><span>Spend steps</span><span>pay the chosen amount ✓ · then 0.01 more must be rejected</span></div>
+</div>
+<p class="lead">Only the amount is your choice, capped at 1.00. Network, token and pocket are fixed. One wallet does everything — no account switching. Your wallet shows the same limit before you sign — different? Reject.</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+<p class="eyebrow" style="color:var(--blue)">step by step</p>
+<h2>four small steps.</h2>
+<div class="steps">
+<div class="step"><p class="n">step 1</p><h3>get play money, connect</h3>
+<p>Need at least the <b>amount you choose</b> (smallest preset 0.10, custom from 0.01 test USDC) + a little <b>Base Sepolia ETH</b> for gas. Free USDC: <a href="https://faucet.circle.com" target="_blank" rel="noopener">faucet.circle.com</a> (USDC + Base Sepolia). Then use <b>Connect wallet</b> at the top — the only connect button, one wallet at a time — and choose any wallet: <b>Base Account, MetaMask, Rabby, OKX</b> and other wallets all set the same exact test-USDC limit (hard cap, revoke anytime), then pay from that same connected wallet.</p></div>
+<div class="step"><p class="n">step 2</p><h3>check, then sign</h3>
+<p>Choose a pay amount, check the preview, tick the box, sign. <b>No money moves yet.</b></p></div>
+<div class="step"><p class="n">step 3</p><h3>spend, then stop</h3>
+<p>Click pay once from your connected wallet — the <b>chosen amount</b> goes to the pocket. Then <b>0.01 more must be rejected</b>. That rejection is the proof. Same wallet, no account switching.</p></div>
+<div class="step"><p class="n">step 4</p><h3>revoke</h3>
+<p>Revoke, then try 0.01 once more — rejected again. You can revoke at any time.</p></div>
+</div>
+<div class="row"><a class="btn btn-ghost" id="startTestBtn" href="spend.html" style="font-size:16px;padding:14px 24px">▶ start the test</a></div>
+<div class="row" style="margin-top:14px"><a class="btn btn-ghost" href="x402.html" style="font-size:16px;padding:14px 24px">x402 demo · you approve each data call</a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<h2>small purse.<br>hard limit.</h2>
+<div class="row"><a class="btn btn-lime" href="https://x.com/GetBluePocket" target="_blank" rel="noopener">follow @GetBluePocket on X ↗</a></div>
+<p class="disc">BLUE POCKET · TESTNET ONLY · NO REAL MONEY</p>
+</div></footer>
+<div class="walletModal" id="walletModal" hidden role="dialog" aria-modal="true" aria-labelledby="walletTitle">
+<div class="walletCard">
+<div id="walletScreenMain">
+<button class="walletClose" id="walletClose" type="button" aria-label="Close wallet choices">×</button>
+<img class="walletLogo" src="logo.png" alt="Blue Pocket logo" width="64" height="64">
+<h2 id="walletTitle">connect wallet</h2>
+<p>Base Sepolia testnet only · play money · chain 84532.<br>One tap sends one permission request. Already connected? We will not ask again.</p>
+<a class="walletOpt" href="spend.html?wallet=base"><span class="walletIcon" data-wallet-icon="base"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#0052ff"/></svg></span><span><b>Base Account</b><small>Exact hard limit, then pay from this same wallet. A Coinbase sign-in window may open; that is Base Account, not a second wallet.</small></span><span class="chev" aria-hidden="true">›</span></a>
+<a class="walletOpt" href="spend.html?wallet=metamask"><span class="walletIcon mm" data-wallet-icon="metamask"><img src="wallet-metamask.png" alt="" width="46" height="46"></span><span><b>MetaMask</b><small>Exact limit — hard cap, pay from this same wallet.</small></span><span class="detected" data-detected="metamask" hidden title="Detected in this browser"></span><span class="chev" aria-hidden="true">›</span></a>
+<button class="walletOpt" id="walletOtherBtn" type="button"><span class="walletIcon" data-wallet-icon="other"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#111827"/><path d="M10 16a3 3 0 0 1 3-3h20a3 3 0 0 1 3 3v16a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3z" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M10 16l4-5h17" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="31" cy="24" r="2.4" fill="#fff"/></svg></span><span><b>Other wallets</b><small>OKX, Rabby, and any wallet detected in this browser.</small></span><span class="chev" aria-hidden="true">›</span></button>
+<p class="walletFoot">built by Blue Pocket · our own code · no third-party login service</p>
+</div>
+<div id="walletScreenOther" hidden>
+<button class="walletBack" id="walletBack" type="button" aria-label="Back to main wallets">←</button>
+<button class="walletClose" id="walletClose2" type="button" aria-label="Close wallet choices">×</button>
+<h2>select your wallet</h2>
+<p>Every detected wallet can set the exact limit and pay from the same wallet on the test page.</p>
+<input class="walletSearch" id="walletSearch" type="search" placeholder="Search for a wallet" aria-label="Search for a wallet" autocomplete="off">
+<div id="walletOtherList">
+<a class="walletOpt" data-name="okx wallet okex" href="spend.html?wallet=okx"><span class="walletIcon okx" data-wallet-icon="okx"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#fff"/><g fill="#000"><rect x="7" y="7" width="10" height="10" rx="1.5"/><rect x="31" y="7" width="10" height="10" rx="1.5"/><rect x="19" y="19" width="10" height="10" rx="1.5"/><rect x="7" y="31" width="10" height="10" rx="1.5"/><rect x="31" y="31" width="10" height="10" rx="1.5"/></g></svg></span><span><b>OKX Wallet</b><small>Exact limit — hard cap, pay from this same wallet.</small></span><span class="detected" data-detected="okx" hidden title="Detected in this browser"></span><span class="chev" aria-hidden="true">›</span></a>
+<a class="walletOpt" data-name="rabby" href="spend.html?wallet=rabby"><span class="walletIcon rabby" data-wallet-icon="rabby"><img src="wallet-rabby.png" alt="" width="46" height="46"></span><span><b>Rabby</b><small>Exact limit — hard cap, pay from this same wallet.</small></span><span class="detected" data-detected="rabby" hidden title="Detected in this browser"></span><span class="chev" aria-hidden="true">›</span></a>
+</div>
+<p class="walletEmpty" id="walletEmpty" hidden>No wallet matches that search.</p>
+<p class="walletFoot">Green dot = detected in this browser · built by Blue Pocket · our own code</p>
+</div>
+</div></div>
+<script>
+"use strict";
+// Blue Pocket connect picker — our own code, no third-party login service.
+// This page never connects, signs, or reads an account. It only notices
+// which wallets this browser announces (EIP-6963) to show a green dot,
+// then sends you to the test page, where your wallet asks permission.
+/* wallet-icon-helpers:start */
+// Wallet logos come from the wallet itself: EIP-6963 detail.info.icon,
+// announced by the visitor's own wallet extension. Nothing is redrawn or
+// hot-linked here. An icon is only used after strict validation (image
+// data URI, size cap, raster magic bytes, inert SVG); anything else keeps
+// the honest letter fallback. CSP img-src stays 'self' data:.
+// Detection matches an rdns token (a whole dot-separated label, e.g.
+// io.metamask or io.metamask.flask), never just the display name, which
+// another wallet could claim.
+var WALLET_RDNS_TOKENS = {
+  metamask: ["metamask"], okx: ["okx", "okex"],
+  rabby: ["rabby"], coinbase: ["coinbase"]
+};
+var WALLET_LABELS = {
+  metamask: "MetaMask", okx: "OKX Wallet",
+  rabby: "Rabby", coinbase: "Coinbase Wallet"
+};
+// Other wallets set isMetaMask=true for compatibility (Rabby, Phantom
+// and others do), so a flag alone can hand the request to the wrong
+// wallet. A fallback provider only counts as the chosen wallet when its
+// own flag is set and no other wallet's flag is.
+var OTHER_WALLET_FLAGS = ["isRabby", "isPhantom", "isCoinbaseWallet",
+  "isOkxWallet", "isTrust", "isTrustWallet", "isBraveWallet", "isFrame"];
+function rdnsHasToken(rdns, tokens) {
+  if (typeof rdns !== "string" || !tokens) return false;
+  var parts = rdns.toLowerCase().split(".");
+  return parts.some(function (part) {
+    return tokens.some(function (token) {
+      return part === token || part.indexOf(token + "-") === 0;
+    });
+  });
+}
+function safeSvgText(svg) {
+  return typeof svg === "string" && /^\s*<svg[\s>]/i.test(svg) &&
+    !/<\s*(script|foreignObject|iframe|object|embed)\b/i.test(svg) &&
+    !/\bon[a-z]+\s*=/i.test(svg) && !/javascript\s*:/i.test(svg) &&
+    !/(href|xlink:href)\s*=\s*["']?\s*(https?:|\/\/|data:)/i.test(svg);
+}
+function safeWalletIcon(icon) {
+  if (typeof icon !== "string" || !icon || icon.length > 204800) return null;
+  if (icon !== icon.trim() || /[\s"'`<>\\]/.test(icon)) return null;
+  var m = icon.match(/^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/]+={0,2})$/);
+  if (m) {
+    var magic = { png: "iVBORw0KGgo", jpeg: "/9j/", webp: "UklGR" };
+    return m[2].indexOf(magic[m[1]]) === 0 ? icon : null;
+  }
+  m = icon.match(/^data:image\/svg\+xml;base64,([A-Za-z0-9+/]+={0,2})$/);
+  if (m) {
+    try { return safeSvgText(atob(m[1])) ? icon : null; } catch (e) { return null; }
+  }
+  m = icon.match(/^data:image\/svg\+xml,((?:%[0-9A-Fa-f]{2}|[A-Za-z0-9\-._~!$&()*+,;=:@\/?#\[\]])+)$/);
+  if (m) {
+    try { return safeSvgText(decodeURIComponent(m[1])) ? icon : null; }
+    catch (e) { return null; }
+  }
+  return null;
+}
+function isRealMetaMask(p) {
+  // Real MetaMask exposes its own _metamask object (isUnlocked etc.).
+  // Wallets that only borrow the isMetaMask flag for compatibility
+  // (Rabby, Phantom, ...) do not. That makes _metamask a safe positive
+  // signal even when other compatibility flags are also present.
+  return !!(p && p.isMetaMask && p._metamask &&
+    typeof p._metamask === "object");
+}
+function announcedWallet(key, list, needProvider) {
+  var tokens = WALLET_RDNS_TOKENS[key];
+  if (!tokens || !list) return null;
+  return list.find(function (d) {
+    if (!d || !d.info) return false;
+    if (needProvider && !(d.provider && typeof d.provider.request === "function"))
+      return false;
+    if (rdnsHasToken(d.info.rdns, tokens)) return true;
+    // A wallet announcing itself as MetaMask only counts with the real
+    // MetaMask signal on its provider — a name alone can be claimed by
+    // any wallet, so a name alone is never enough.
+    return key === "metamask" && /metamask/i.test(String(d.info.name || "")) &&
+      isRealMetaMask(d.provider);
+  }) || null;
+}
+function hasConflictingWalletFlag(p, flag) {
+  return OTHER_WALLET_FLAGS.some(function (f) { return f !== flag && p[f]; });
+}
+function providerCandidates(eth) {
+  // window.ethereum itself AND every entry of its providers array.
+  // Searching only the array misses MetaMask when another wallet owns
+  // window.ethereum and its array does not list itself; searching only
+  // window.ethereum misses MetaMask when Rabby/Phantom is the default.
+  if (!eth) return [];
+  var list = [eth];
+  if (Array.isArray(eth.providers))
+    eth.providers.forEach(function (p) { if (p && list.indexOf(p) < 0) list.push(p); });
+  return list.filter(function (p) { return p && typeof p.request === "function"; });
+}
+function strictFlagProvider(eth, flag) {
+  return providerCandidates(eth).find(function (p) {
+    if (!p[flag]) return false;
+    // Real MetaMask is accepted on its own signal, even if other
+    // compatibility flags ride along. A provider that merely borrows
+    // isMetaMask while carrying another wallet's own flag (isRabby,
+    // isPhantom, ...) is truly that other wallet and is rejected as
+    // MetaMask — it stays available under its own name.
+    if (flag === "isMetaMask" && isRealMetaMask(p)) return true;
+    return !hasConflictingWalletFlag(p, flag);
+  }) || null;
+}
+function walletGlyph() {
+  var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 48 48"); svg.setAttribute("aria-hidden", "true");
+  var bg = document.createElementNS(svg.namespaceURI, "rect");
+  bg.setAttribute("width", "48"); bg.setAttribute("height", "48");
+  bg.setAttribute("rx", "10"); bg.setAttribute("fill", "#111827"); svg.appendChild(bg);
+  var body = document.createElementNS(svg.namespaceURI, "path");
+  body.setAttribute("d", "M10 16a3 3 0 0 1 3-3h20a3 3 0 0 1 3 3v16a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3z");
+  body.setAttribute("fill", "none"); body.setAttribute("stroke", "#fff");
+  body.setAttribute("stroke-width", "2.6"); svg.appendChild(body);
+  var dot = document.createElementNS(svg.namespaceURI, "circle");
+  dot.setAttribute("cx", "31"); dot.setAttribute("cy", "24");
+  dot.setAttribute("r", "2.4"); dot.setAttribute("fill", "#fff"); svg.appendChild(dot);
+  return svg;
+}
+function fillWalletIcon(span, icon, label) {
+  if (!span) return false;
+  if (span.dataset.fallbackIconText === undefined)
+    span.dataset.fallbackIconText = span.textContent || "";
+  if (!span._staticIcon && span.firstChild && span.firstChild.nodeType === 1)
+    span._staticIcon = span.firstChild.cloneNode(true);
+  var safe = safeWalletIcon(icon);
+  var cur = span.querySelector ? span.querySelector("img") : null;
+  if (!safe) {
+    if (cur && cur.getAttribute("src") && cur.getAttribute("src").indexOf("data:") === 0) {
+      span.textContent = "";
+      if (span._staticIcon) span.appendChild(span._staticIcon.cloneNode(true));
+      else span.textContent = span.dataset.fallbackIconText;
+      if (span.classList) span.classList.remove("hasLogo");
+    }
+    return false;
+  }
+  if (cur && cur.getAttribute("src") === safe) return true;
+  var img = document.createElement("img");
+  img.alt = label + " logo";
+  img.width = 46; img.height = 46; img.decoding = "async";
+  img.onerror = function () {
+    span.textContent = "";
+    if (span._staticIcon) span.appendChild(span._staticIcon.cloneNode(true));
+    else span.textContent = span.dataset.fallbackIconText;
+    if (span.classList) span.classList.remove("hasLogo");
+  };
+  img.src = safe;
+  span.textContent = "";
+  span.appendChild(img);
+  if (span.classList) span.classList.add("hasLogo");
+  return true;
+}
+function paintWalletIcons(list) {
+  if (typeof document === "undefined") return;
+  document.querySelectorAll("[data-wallet-icon]").forEach(function (span) {
+    var key = span.dataset.walletIcon;
+    var d = announcedWallet(key, list, false);
+    fillWalletIcon(span, d && d.info ? d.info.icon : null, WALLET_LABELS[key] || key);
+  });
+}
+function upsertAnnounced(list, detail) {
+  if (!detail || !detail.info || !detail.provider) return false;
+  var id = detail.info.uuid || detail.info.rdns || detail.info.name;
+  if (!id) return false;
+  var i = list.findIndex(function (d) {
+    return (d.info.uuid || d.info.rdns || d.info.name) === id;
+  });
+  if (i >= 0) list[i] = detail; else list.push(detail);
+  return true;
+}
+/* wallet-icon-helpers:end */
+var announced = [];
+window.addEventListener("eip6963:announceProvider", function (event) {
+  // Upsert by uuid/rdns/name: re-announcements refresh the provider and
+  // its real logo, and wallets without a uuid no longer crowd out the
+  // next wallet (which could hide MetaMask behind another wallet).
+  if (upsertAnnounced(announced, event && event.detail)) {
+    paintWalletIcons(announced);
+    if (typeof verifyStoredWallet === "function") verifyStoredWallet();
+    var modal = document.getElementById("walletModal");
+    if (modal && !modal.hidden && typeof paintDots === "function") {
+      paintDots();
+      if (!document.getElementById("walletScreenOther").hidden) {
+        renderDetected();
+        filterList(document.getElementById("walletSearch").value);
+      }
+    }
+  }
+});
+try { window.dispatchEvent(new Event("eip6963:requestProvider")); } catch (e) {}
+function $(id) { return document.getElementById(id); }
+function detected(key) {
+  // EIP-6963 rdns token only (io.metamask, io.metamask.flask, ...) —
+  // never a name match, which another wallet could claim. The flag
+  // fallback rejects impersonators carrying another wallet's flag.
+  if (announcedWallet(key, announced, false)) return true;
+  var flags = { metamask: "isMetaMask", coinbase: "isCoinbaseWallet", okx: "isOkxWallet", rabby: "isRabby" };
+  if (strictFlagProvider(window.ethereum, flags[key])) return true;
+  return key === "okx" && !!window.okxwallet &&
+    typeof window.okxwallet.request === "function" &&
+    !hasConflictingWalletFlag(window.okxwallet, "isOkxWallet");
+}
+function paintDots() {
+  document.querySelectorAll("[data-detected]").forEach(function (dot) {
+    dot.hidden = !detected(dot.dataset.detected);
+  });
+  paintWalletIcons(announced);
+}
+function renderDetected() {
+  var list = $("walletOtherList");
+  list.querySelectorAll("[data-detected-wallet]").forEach(function (el) { el.remove(); });
+  var known = /metamask|coinbase|okx|okex|rabby/i;
+  var seenNames = {};
+  announced.forEach(function (d) {
+    var name = String((d.info && d.info.name) || "").slice(0, 40);
+    if (!name || known.test(name) || seenNames[name.toLowerCase()] ||
+        Object.keys(WALLET_RDNS_TOKENS).some(function (k) { return rdnsHasToken(d.info.rdns, WALLET_RDNS_TOKENS[k]); })) return;
+    seenNames[name.toLowerCase()] = true;
+    var a = document.createElement("a");
+    a.className = "walletOpt";
+    a.href = "spend.html?wallet=other";
+    a.dataset.detectedWallet = "1";
+    a.dataset.name = name.toLowerCase();
+    var icon = document.createElement("span");
+    icon.className = "walletIcon";
+    icon.appendChild(walletGlyph());
+    fillWalletIcon(icon, d.info.icon, name);
+    var mid = document.createElement("span");
+    var b = document.createElement("b");
+    b.textContent = name;
+    var small = document.createElement("small");
+    small.textContent = "Detected in this browser \u00b7 exact limit, pay from this same wallet.";
+    mid.append(b, small);
+    var dot = document.createElement("span");
+    dot.className = "detected";
+    dot.title = "Detected in this browser";
+    var chev = document.createElement("span");
+    chev.className = "chev";
+    chev.setAttribute("aria-hidden", "true");
+    chev.textContent = "\u203a";
+    a.append(icon, mid, dot, chev);
+    list.appendChild(a);
+  });
+}
+function filterList(query) {
+  var q = query.trim().toLowerCase(), visible = 0;
+  document.querySelectorAll("#walletOtherList .walletOpt").forEach(function (el) {
+    var hay = ((el.dataset.name || "") + " " + (el.textContent || "")).toLowerCase();
+    var show = !q || q.split(/\s+/).every(function (w) { return hay.includes(w); });
+    el.hidden = !show;
+    if (show) visible++;
+  });
+  $("walletEmpty").hidden = visible > 0;
+}
+function showScreen(other) {
+  $("walletScreenMain").hidden = !!other;
+  $("walletScreenOther").hidden = !other;
+  if (other) {
+    renderDetected();
+    $("walletSearch").value = "";
+    filterList("");
+    $("walletSearch").focus();
+  }
+}
+function openPicker() {
+  try { window.dispatchEvent(new Event("eip6963:requestProvider")); } catch (e) {}
+  $("walletModal").hidden = false;
+  paintDots();
+  showScreen(false);
+}
+function closePicker() { $("walletModal").hidden = true; }
+
+// Connected pill (svagbot pattern, our own code). This page never
+// connects or signs: the pill state comes from the shared bpWallet
+// session (localStorage: address/label/wallet/chainOk only) that the
+// spend/x402 pages save after a real connect, so every tab and page
+// shows the same one wallet. It only verifies silently with
+// eth_accounts (no popup) when a regular-wallet provider is present.
+// Disconnect here clears that state everywhere and, for regular
+// wallets, also revokes the account permission so the next connect
+// asks again. A Base Account session is cleared by the test pages.
+function walletSession() {
+  try {
+    var raw = localStorage.getItem("bpWallet");
+    if (!raw) return null;
+    var id = JSON.parse(raw);
+    if (!id || typeof id.address !== "string" ||
+        !/^0x[0-9a-fA-F]{40}$/.test(id.address)) return null;
+    return {
+      address: id.address,
+      label: typeof id.label === "string" ? id.label.slice(0, 40) : "Wallet",
+      wallet: typeof id.wallet === "string" ? id.wallet.slice(0, 40) : "other",
+      chainOk: id.chainOk === true
+    };
+  } catch (e) { return null; }
+}
+function paintHeader() {
+  var id = walletSession();
+  var cta = $("startTestBtn");
+  if (cta) cta.textContent = id ? "\u25b6 continue the test" : "\u25b6 start the test";
+  var heroCta = $("heroStartBtn");
+  if (heroCta) heroCta.textContent = id ? "\u25b6 continue the test" : "\u25b6 start the test";
+  var btn = $("headerConnectBtn"), txt = $("headerConnectText");
+  if (id) {
+    txt.textContent = id.address.slice(0, 6) + "\u2026" + id.address.slice(-4);
+    btn.className = "connectWallet " + (id.chainOk ? "connected" : "wrong");
+    btn.title = id.label + " \u00b7 " + id.address + (id.chainOk ? " \u00b7 Base Sepolia testnet" : " \u00b7 wrong network");
+    btn.setAttribute("aria-haspopup", "menu");
+    btn.setAttribute("aria-label", "Wallet account " + id.address);
+    $("headerDot").hidden = false;
+    $("headerWalletIcon").hidden = true;
+    $("signOutBtn").hidden = false;
+    $("ddAddress").textContent = id.address.slice(0, 6) + "\u2026" + id.address.slice(-4);
+    $("ddMeta").textContent = id.label + " \u00b7 " + (id.chainOk ? "Base Sepolia \u00b7 84532 \u00b7 testnet" : "wrong network \u2014 need Base Sepolia \u00b7 84532");
+  } else {
+    txt.textContent = "Connect wallet";
+    btn.className = "connectWallet";
+    btn.title = "Connect wallet on Base Sepolia testnet";
+    btn.setAttribute("aria-haspopup", "dialog");
+    btn.setAttribute("aria-label", "Connect wallet on Base Sepolia testnet");
+    $("headerDot").hidden = true;
+    $("headerWalletIcon").hidden = false;
+    $("signOutBtn").hidden = true;
+    closeDropdown();
+  }
+}
+function toggleDropdown(force) {
+  var dd = $("walletDropdown");
+  var open = typeof force === "boolean" ? force : dd.hidden;
+  dd.hidden = !open;
+  $("headerConnectBtn").setAttribute("aria-expanded", open ? "true" : "false");
+  if (open) $("ddCopyBtn").focus();
+}
+function closeDropdown() {
+  var dd = $("walletDropdown");
+  if (dd && !dd.hidden) dd.hidden = true;
+  $("headerConnectBtn").setAttribute("aria-expanded", "false");
+}
+function copyAddress() {
+  var id = walletSession();
+  if (!id) return;
+  var btn = $("ddCopyBtn");
+  function done() {
+    btn.textContent = "\u2713 copied";
+    setTimeout(function () { btn.textContent = "\u29c9 copy address"; }, 1600);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(id.address).then(done, function () { btn.textContent = id.address; });
+  } else {
+    var ta = document.createElement("textarea");
+    ta.value = id.address; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); }
+    catch (e) { btn.textContent = id.address; }
+    ta.remove();
+  }
+}
+var verifyingWallet = false;
+function storedWalletProvider(id) {
+  if (!id || id.wallet === "base") return null; // no Base SDK here; pill only
+  var flags = { metamask: "isMetaMask", coinbase: "isCoinbaseWallet", okx: "isOkxWallet", rabby: "isRabby" };
+  var m = announcedWallet(id.wallet, announced, true);
+  if (m) return m.provider;
+  if (id.wallet === "other") {
+    var d = announced.find(function (x) {
+      return x.info && x.info.name === id.label &&
+        x.provider && typeof x.provider.request === "function";
+    });
+    if (d) return d.provider;
+  }
+  if (flags[id.wallet]) {
+    var p = strictFlagProvider(window.ethereum, flags[id.wallet]);
+    if (p) return p;
+  }
+  if (id.wallet === "okx" && window.okxwallet &&
+      typeof window.okxwallet.request === "function" &&
+      !hasConflictingWalletFlag(window.okxwallet, "isOkxWallet"))
+    return window.okxwallet;
+  return null;
+}
+function verifyStoredWallet() {
+  // Silent eth_accounts only — never a popup, never a signature. A
+  // definite empty/different answer forgets the stored session; no
+  // provider available keeps the pill display.
+  var id = walletSession();
+  if (!id || verifyingWallet) return;
+  var prov = storedWalletProvider(id);
+  if (!prov) return;
+  verifyingWallet = true;
+  Promise.race([
+    prov.request({ method: "eth_accounts" }),
+    new Promise(function (resolve) { setTimeout(function () { resolve(null); }, 5000); })
+  ]).then(function (accounts) {
+    verifyingWallet = false;
+    if (!Array.isArray(accounts)) return;
+    var addr = typeof accounts[0] === "string" ? accounts[0] : null;
+    if (addr && addr.toLowerCase() === id.address.toLowerCase()) return;
+    var cur = walletSession();
+    if (cur && cur.address.toLowerCase() === id.address.toLowerCase()) {
+      try { localStorage.removeItem("bpWallet"); } catch (e) {}
+      paintHeader();
+    }
+  }).catch(function () { verifyingWallet = false; });
+}
+function disconnectWallet() {
+  var id = walletSession();
+  closeDropdown();
+  try {
+    localStorage.removeItem("bpWallet");
+    sessionStorage.removeItem("bpWallet"); // legacy per-tab copy
+  } catch (e) {}
+  // Regular wallets: revoke the account permission so connecting
+  // again asks for permission again. No popup, no signature.
+  if (id && id.wallet !== "base") {
+    var flags = { metamask: "isMetaMask", coinbase: "isCoinbaseWallet", okx: "isOkxWallet", rabby: "isRabby" };
+    var provider = null;
+    var announcedMatch = announcedWallet(id.wallet, announced, true);
+    if (announcedMatch) provider = announcedMatch.provider;
+    else if (flags[id.wallet]) provider = strictFlagProvider(window.ethereum, flags[id.wallet]);
+    if (!provider && id.wallet === "okx" && window.okxwallet &&
+        typeof window.okxwallet.request === "function") provider = window.okxwallet;
+    if (provider) {
+      try {
+        Promise.resolve(provider.request({
+          method: "wallet_revokePermissions", params: [{ eth_accounts: {} }]
+        })).catch(function () {});
+      } catch (e) {}
+    }
+  }
+  paintHeader();
+}
+
+$("headerConnectBtn").addEventListener("click", function () {
+  if (walletSession()) toggleDropdown();
+  else openPicker();
+});
+$("signOutBtn").addEventListener("click", disconnectWallet);
+$("ddDisconnectBtn").addEventListener("click", disconnectWallet);
+$("ddCopyBtn").addEventListener("click", copyAddress);
+document.addEventListener("click", function (e) {
+  var wrap = document.querySelector(".walletWrap");
+  if (wrap && !wrap.contains(e.target)) closeDropdown();
+});
+window.addEventListener("pageshow", function () { paintHeader(); verifyStoredWallet(); });
+window.addEventListener("storage", function (e) {
+  if (e.key !== "bpWallet") return;
+  paintHeader(); // connect/disconnect in another tab or page
+  verifyStoredWallet();
+});
+paintHeader();
+verifyStoredWallet();
+$("walletClose").addEventListener("click", closePicker);
+$("walletClose2").addEventListener("click", closePicker);
+$("walletBack").addEventListener("click", function () { showScreen(false); });
+$("walletOtherBtn").addEventListener("click", function () { showScreen(true); });
+["input","keyup","search","change"].forEach(function (ev) {
+  $("walletSearch").addEventListener(ev, function (e) { filterList(e.target.value); });
+});
+$("walletModal").addEventListener("click", function (e) { if (e.target === $("walletModal")) closePicker(); });
+document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closePicker(); closeDropdown(); } });
+</script>
+</body>
+</html>

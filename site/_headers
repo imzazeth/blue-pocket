@@ -1,0 +1,48 @@
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Cross-Origin-Resource-Policy: same-origin
+  X-Permitted-Cross-Domain-Policies: none
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; frame-src https://keys.coinbase.com; form-action 'self'; script-src 'self' 'sha256-CXQ09qt4axGMMK3Y5xP5Q4cnUfqaE/TEpRb2Bj8E+SU=' 'sha256-S5cNNSyUvF9OYwDiiZPHVMiaB4vgqBUYkj6rXhAMRnw=' 'sha256-uz6yZl/R4Zvr9VhjnVL12s+g+yXT/taqfUFn6Qo1SB8=' 'sha256-n30McC9S4SizRx4lHLXt72DmIkQeKYy1CmP2YxuRCys=' 'sha256-wCXc9vQyuWCSSREc1JMNilTCMNmvzwvknv9LHbks8ok=' ; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://mainnet.base.org https://sepolia.base.org https://keys.coinbase.com https://rpc.wallet.coinbase.com https://chain-proxy.wallet.coinbase.com https://cca-lite.coinbase.com
+/
+  Content-Type: text/html; charset=utf-8
+/index.html
+  Content-Type: text/html; charset=utf-8
+/explain.html
+  Content-Type: text/html; charset=utf-8
+/try.html
+  Content-Type: text/html; charset=utf-8
+  Cache-Control: no-cache
+/try
+  Cache-Control: no-cache
+/base-account.js
+  Content-Type: text/javascript; charset=utf-8
+/uji.html
+  Content-Type: text/html; charset=utf-8
+  X-Robots-Tag: noindex, nofollow
+/spend.html
+  Content-Type: text/html; charset=utf-8
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-cache
+/spend
+  Cache-Control: no-cache
+  X-Robots-Tag: noindex, nofollow
+/x402.html
+  Content-Type: text/html; charset=utf-8
+  Cache-Control: no-cache
+/x402
+  Cache-Control: no-cache
+/404.html
+  Content-Type: text/html; charset=utf-8
+  X-Robots-Tag: noindex
+/logo.png
+  Cache-Control: public, max-age=86400
+/favicon.png
+  Cache-Control: public, max-age=86400
+/wallet-metamask.png
+  Cache-Control: public, max-age=86400
+/wallet-rabby.png
+  Cache-Control: public, max-age=86400

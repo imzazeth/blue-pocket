@@ -1,0 +1,1 @@
+{"description":"Hard-capped paying agent + x402-style server, Base Sepolia testnet only. Zero dependencies.","engines":{"node":">=18"},"name":"blue-pocket-agent-x402","private":true,"scripts":{"agent":"node agent.mjs","server":"node server.mjs","test":"node test.mjs"},"type":"module"}
