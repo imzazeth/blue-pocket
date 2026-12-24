@@ -37,11 +37,17 @@ approval.
 - **23 Dec 2026** — Agent + x402 server prepared for testnet use in
   `agent-x402/`, and the local x402 example shop moved to
   `examples/x402-shop/` (simulation, not onchain).
-- **23 Dec 2026** — Website pages given one uniform menu (home, try
-  testnet, hard limit test, x402 demo, plain words); the deployed
-  site files are mirrored in `site/` in this repository. The
-  x402-style browser demo still needs the user to approve every
+- **23 Dec 2026** — Website pages given one uniform menu; the
+  deployed site files are mirrored in `site/` in this repository.
+  The x402-style browser demo still needs the user to approve every
   payment — an autonomous agent is not live.
+- **24 Dec 2026** — Website rebuilt in a light one-system design
+  with a live proof panel (filters, grouping, real Base Sepolia
+  hashes) and a merged menu (try testnet, x402 demo, plain words,
+  GitHub). Pay hashes for the exact-limit and x402-style runs are
+  recorded in `PROOF.md`; approve hashes remain unrecorded.
+  Mainnet product prepared locally only, not live; independent
+  safety review pending.
 
 ## Next, no promised dates
 

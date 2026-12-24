@@ -19,7 +19,7 @@ No token has been launched. Mainnet is not live.
 - What it proves: a real testnet transaction was sent and succeeded
   with the project's Builder Code attribution.
 
-## 2. Exact-allowance browser demo test — 23 Dec 2026 ⚠️ observed, hashes not recorded
+## 2. Exact-allowance browser demo test — 23 Dec 2026 ✅ pay hash recorded
 
 What was done, honestly:
 
@@ -31,19 +31,25 @@ What was done, honestly:
   check refused to go past the approved total. Note: this extra
   attempt was a simulation check, **not** an onchain over-limit
   transaction, and it is not claimed as one.
-- ⚠️ **The approve and pay transaction hashes were not recorded.**
-  They are not listed here because inventing or guessing them would
-  be dishonest. Until a recorded run exists, this step counts as
-  *observed by the builder*, not as independently verifiable onchain
-  proof.
+- Pay transaction:
+  [`0xbd13ec2bc03018c72734be0064eeec6498b220fa8be61578223359995ea07f61`](https://sepolia.basescan.org/tx/0xbd13ec2bc03018c72734be0064eeec6498b220fa8be61578223359995ea07f61)
+- ⚠️ **The approve transaction hash was not recorded.** It is not
+  listed here because inventing or guessing it would be dishonest.
+- x402-style browser demo (24 Dec 2026): 0.02 test USDC paid inside
+  a 0.40 limit, 0.38 left. Pay transaction:
+  [`0x804ae3614b59e033495027c182fd25f4bf35212d32e4466c95aeb599b336f2c8`](https://sepolia.basescan.org/tx/0x804ae3614b59e033495027c182fd25f4bf35212d32e4466c95aeb599b336f2c8)
+  Honest label: browser-run HTTP 402 challenge with sample data, no
+  public server/facilitator yet, not autonomous-agent proof. Its
+  approve hash was not recorded either.
 
-## 3. Website state — 23 Dec 2026 ✅ checkable in this repo
+## 3. Website state — 24 Dec 2026 ✅ checkable in this repo
 
-- One uniform menu on every page (home, try testnet, hard limit
-  test, x402 demo, plain words) — see `site/`, which mirrors the
-  deployed site files exactly, including the exact-allowance demo
-  (`site/spend.html`, `site/try.html`) and the x402-style browser
-  demo (`site/x402.html`).
+- Light one-system design and one uniform menu (try testnet,
+  x402 demo, plain words, GitHub) — see `site/`, which mirrors the
+  deployed site files exactly (14 files), including the
+  exact-allowance demo (`site/spend.html`, `site/try.html`), the
+  x402-style browser demo (`site/x402.html`), and the live proof
+  panel (`site/live-tx.js`, read-only public Base Sepolia data).
 - In those demos the user approves every payment in their own
   wallet. An autonomous agent paying on its own is **not live**, and
   the pages say so. No mainnet claim, no token, no contract address.

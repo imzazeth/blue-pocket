@@ -33,16 +33,16 @@ to be ready.
   approves the exact allowance themselves. Nothing is signed for them.
   On 23 Dec 2026 a 0.10 test USDC exact allowance was approved, a
   payment inside it succeeded, and an extra 0.01 attempt in
-  simulation was rejected — but the approve/pay hashes were not
-  recorded, so that step is observed, not verifiable proof yet.
-  See [`PROOF.md`](PROOF.md) for the honest gap and the checklist
-  for the next recorded run.
-- Website: one uniform menu on every page (home, try testnet, hard
-  limit test, x402 demo, plain words). `site/` in this repository
-  mirrors the deployed site files exactly, including the
-  exact-allowance demo and the x402-style browser demo, where the
-  user approves every payment — an autonomous agent paying on its
-  own is not live.
+  simulation was rejected. The pay hash is recorded in
+  [`PROOF.md`](PROOF.md); the approve hash was not recorded.
+- Website (24 Dec 2026): light one-system design, one uniform menu
+  (try testnet, x402 demo, plain words, GitHub), and a live proof
+  panel on Base Sepolia with filters. `site/` in this repository
+  mirrors the deployed site files exactly (14 files, including
+  `live-tx.js`), including the exact-allowance demo and the
+  x402-style browser demo, where the user approves every payment —
+  an autonomous agent paying on its own is not live. Mainnet is
+  not live; an independent safety review is still pending.
 - Agent + x402 server (testnet): see `agent-x402/` in this repository.
 - **No token launched.** No official contract address. Anyone selling a
   Blue Pocket token is not Blue Pocket.
