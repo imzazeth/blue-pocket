@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blue Pocket x402 demo — Base Sepolia testnet, play money only</title>
+<title>Agent payments — Blue Pocket practice sample, play money only</title><link rel="canonical" href="https://getbluepocket.pages.dev/x402">
 <meta name="description" content="Public x402-style browser demo: you approve each small data-call payment in Base Sepolia test USDC inside an exact Blue Pocket limit. No autonomous agent, server, or facilitator yet. Play money only.">
 <link rel="icon" type="image/png" sizes="180x180" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
@@ -207,137 +207,16 @@ footer{padding:56px 0!important}
  .logo{width:min(150px,44vw)!important;height:min(150px,44vw)!important;aspect-ratio:1/1!important;object-fit:cover!important;border-radius:50%!important}
  .hero-logo{width:min(220px,60vw)!important;height:min(220px,60vw)!important;aspect-ratio:1/1!important;object-fit:cover!important}
 }
-
-/* === Blue Pocket design tokens v1 — satu sistem 24des (CSS saja) === */
-:root{
- --bp-bg:#f6f8fc;--bp-card:#fff;--bp-ink:#0b1324;--bp-muted:#55637a;--bp-line:#dce3ef;
- --bp-blue:#0052ff;--bp-blue-dark:#0043d1;--bp-blue-soft:#eef4ff;
- --bp-ok:#15803d;--bp-ok-soft:#f0fdf4;--bp-warn:#92400e;--bp-warn-soft:#fffbeb;
- --bp-danger:#b91c1c;--bp-danger-soft:#fef2f2;
- --bp-radius:16px;--bp-radius-sm:12px;--bp-pill:999px;
- --bp-pad:24px;--bp-pad-sm:18px;--bp-gap:16px;
- --bp-font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
- --bp-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
- --bp-h1:clamp(32px,4.5vw,46px);--bp-h2:clamp(24px,3.2vw,32px);--bp-h3:19px;
- --bp-body:16px;--bp-small:14px;--bp-label:12px;
- --bp-shadow:0 1px 2px rgba(11,19,36,.04),0 10px 28px -20px rgba(11,19,36,.28);
-}
-body{font-family:var(--bp-font)!important;background:var(--bp-bg)!important;color:var(--bp-ink);font-size:var(--bp-body);line-height:1.55;overflow-x:clip}
-h1{font-size:var(--bp-h1)!important;line-height:1.08!important;letter-spacing:-.025em!important;font-weight:850}
-h2{font-size:var(--bp-h2)!important;line-height:1.15!important;letter-spacing:-.02em!important;font-weight:800}
-h3{font-size:var(--bp-h3);letter-spacing:-.01em}
-.eyebrow{font-family:var(--bp-font)!important;font-size:var(--bp-label)!important;letter-spacing:.14em!important;text-transform:uppercase;font-weight:800;color:var(--bp-blue)!important}
-.lead,p.lead{font-size:17px!important;line-height:1.6!important}
-.muted,.disc{color:var(--bp-muted)}
-.mono,.bp-mono{font-family:var(--bp-mono)!important;font-variant-numeric:tabular-nums}
-/* header + menu satu gaya */
-header,header.site{background:rgba(255,255,255,.97)!important;color:var(--bp-ink)!important;border-bottom:1px solid var(--bp-line)}
-.hbar{max-width:1080px;margin:0 auto;padding:10px 16px!important}
-.brand{font-family:var(--bp-font)!important;font-weight:800;color:var(--bp-ink)!important;letter-spacing:-.02em}
-.hbar img{border-radius:50%!important;aspect-ratio:1/1;object-fit:cover}
-nav a,nav.menu a{color:var(--bp-muted)!important;font-weight:700;font-size:14px!important;padding:9px 10px!important;border-radius:var(--bp-pill);min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
-nav a:hover,nav.menu a:hover{color:var(--bp-blue)!important;background:var(--bp-blue-soft)}
-nav a[aria-current="page"]{color:var(--bp-blue)!important;background:var(--bp-blue-soft)}
-/* hero terang seragam */
-.hero{background:linear-gradient(180deg,#fff,var(--bp-bg))!important;color:var(--bp-ink)!important;border-bottom:1px solid var(--bp-line);padding:40px 0!important;text-align:left}
-.hero p.lead,.hero p{color:var(--bp-muted)!important}
-h1 span,.hero h1 span{color:var(--bp-blue)!important}
-.hero .logo,.logo{border-radius:50%!important;aspect-ratio:1/1;object-fit:cover;box-shadow:0 18px 45px rgba(11,19,36,.14);border:1px solid var(--bp-line)}
-section{background:transparent}section.alt{background:#fff!important}
-/* kartu satu radius/border/padding */
-.card,.wiz,.step,.warn,.preview,.how-step,.word,.example,.flow,.figure,.today,.banner,.walletCard,details,.fake{
- border-radius:var(--bp-radius)!important;border:1px solid var(--bp-line)!important;box-shadow:var(--bp-shadow)}
-.card,.wiz,.step,.warn,.preview,.how-step,.word,.example{padding:var(--bp-pad)!important;background:var(--bp-card)}
-.wiz.active{border-color:var(--bp-blue)!important;box-shadow:0 0 0 3px rgba(0,82,255,.12)!important}
-.warn,.today,label.check{background:var(--bp-warn-soft)!important;border-color:#fde68a!important;color:var(--bp-warn)}
-.banner{background:var(--bp-ink)!important;color:#fff!important;border-color:var(--bp-ink)!important;padding:16px 20px!important}
-.banner.ok{background:var(--bp-ok)!important;border-color:var(--bp-ok)!important}
-.banner.bad{background:var(--bp-danger)!important;border-color:var(--bp-danger)!important}
-/* badge/pill satu gaya */
-.pill,.tag,.badge,.testbadge,.stepnum,.n{
- display:inline-flex;align-items:center;gap:6px;font-size:var(--bp-label)!important;font-weight:800;
- letter-spacing:.04em;padding:4px 11px!important;border-radius:var(--bp-pill)!important;
- background:var(--bp-blue-soft)!important;color:var(--bp-blue)!important;border:1px solid #bfdbfe!important;white-space:nowrap}
-.tag.sim{background:#f1f5f9!important;color:var(--bp-muted)!important;border-color:var(--bp-line)!important}
-.testbadge{background:var(--bp-warn-soft)!important;color:var(--bp-warn)!important;border-color:#fde68a!important}
-.wiz.done .badge{background:var(--bp-ok-soft)!important;color:var(--bp-ok)!important;border-color:#bbf7d0!important}
-/* tombol satu gaya */
-.btn,.big,.ghost,.connectWallet,button{
- border-radius:var(--bp-radius-sm)!important;font-family:var(--bp-font)!important;font-weight:800}
-.btn,.big{min-height:48px}
-.btn-lime,.btn.primary,.big.blue,.connectWallet{background:var(--bp-blue)!important;border-color:var(--bp-blue)!important;color:#fff!important;box-shadow:none!important}
-.btn-lime:hover,.btn.primary:hover,.big.blue:hover,.connectWallet:hover{background:var(--bp-blue-dark)!important}
-.btn-ghost,.ghost{background:#fff!important;color:var(--bp-ink)!important;border:1px solid var(--bp-line)!important;box-shadow:none!important}
-.connectWallet.connected{background:var(--bp-ok)!important;border-color:var(--bp-ok)!important}
-.connectWallet.wrong{background:var(--bp-danger)!important;border-color:var(--bp-danger)!important}
-.filters button,body .bplive button.bp-filter,body .bplive button.bp-refresh{
- border-radius:var(--bp-pill)!important;border:1px solid var(--bp-line)!important;background:#fff!important;
- color:var(--bp-ink)!important;min-height:44px;font-weight:800}
-.filters button[aria-pressed="true"],body .bplive button.bp-filter[aria-pressed="true"]{
- background:var(--bp-blue-soft)!important;border-color:var(--bp-blue)!important;color:var(--bp-blue)!important}
-/* live tx ikut token (style runtime live-tx.js dilawan specificity) */
-body .bplive{border:1px solid var(--bp-line)!important;border-radius:var(--bp-radius)!important;padding:var(--bp-pad)!important;background:var(--bp-card)!important;color:var(--bp-ink)!important;box-shadow:var(--bp-shadow)}
-body .bplive h3{font-size:var(--bp-h2)!important;text-transform:none!important;letter-spacing:-.02em!important;font-weight:800}
-body .bplive .bp-eyebrow{font-family:var(--bp-font)!important;font-size:var(--bp-label)!important;letter-spacing:.14em!important;color:var(--bp-blue)!important}
-body .bplive .bp-sub,body .bplive .bp-meta{color:var(--bp-muted)!important}
-body .bplive .bp-total{border:1px solid var(--bp-line)!important;border-radius:var(--bp-radius-sm)!important;padding:16px!important;background:var(--bp-bg)!important}
-body .bplive .bp-total b{font-size:32px!important;font-weight:850;color:var(--bp-blue)!important;font-variant-numeric:tabular-nums}
-body .bplive .bp-total span{color:var(--bp-muted)!important}
-body .bplive li{border-top:1px solid var(--bp-line)!important}
-body .bplive .bp-amt small{text-transform:none!important;letter-spacing:0!important;color:var(--bp-muted)!important;font-weight:700}
-body .bplive a.bp-hash{border:1px solid var(--bp-blue)!important;border-radius:var(--bp-pill)!important;color:var(--bp-blue)!important;white-space:nowrap}
-body .bplive a.bp-hash:hover{background:var(--bp-blue)!important;color:#fff!important}
-body .bplive .bp-err{background:var(--bp-warn-soft)!important;border:1px solid #fde68a!important;border-radius:var(--bp-radius-sm)!important;color:var(--bp-warn)!important}
-/* footer seragam */
-footer,footer.site{background:#fff!important;color:var(--bp-muted)!important;border-top:1px solid var(--bp-line)}
-footer h2{color:var(--bp-ink)!important}footer a{color:var(--bp-blue)!important}
-/* mobile 390 rapi, tanpa scroll menyamping */
-@media(max-width:640px){
- .wrap{padding-left:14px!important;padding-right:14px!important}
- .hbar{padding:8px 12px!important;gap:8px!important}
- nav,nav.menu{flex-wrap:wrap!important;overflow-x:visible!important;justify-content:center!important;gap:2px!important;width:100%}
- nav a,nav.menu a{padding:8px 7px!important;font-size:13.5px!important}
- .hero{padding:28px 0!important}
- .card,.wiz,.step,.warn,.preview,.how-step,.word,.example{padding:var(--bp-pad-sm) 16px!important}
- body .bplive{padding:var(--bp-pad-sm) 14px!important}
- body .bplive .bp-totals{grid-template-columns:1fr!important}
- body .bplive .bp-amt{min-width:0!important}
- body .bplive li{flex-direction:column;align-items:flex-start!important;gap:6px!important}
- .figures{grid-template-columns:1fr!important}
- .btn,.big{flex:1 1 auto}
- img{max-width:100%}
-}
-
-.ca{color:var(--bp-muted)!important}main>p.lead{color:var(--bp-muted)!important}
-
-.preview{color:var(--bp-ink)!important}.preview .row2{color:var(--bp-ink)!important;border-color:var(--bp-line)!important}
-.preview .row2 span:first-child{color:var(--bp-muted)!important}
-.hero{padding-left:16px!important;padding-right:16px!important}
-body>main .btn{background:var(--bp-blue)!important;color:#fff!important;border-color:var(--bp-blue)!important}
 </style>
-</head>
-<body>
-<header><div class="hbar">
-<img src="logo.png" alt="Blue Pocket logo" width="40" height="40">
-<a class="brand" href="index.html" target="_blank" rel="noopener">blue pocket</a>
-<nav><a href="spend.html" target="_blank" rel="noopener">try testnet</a><a href="x402.html" aria-current="page">x402 demo</a><a href="explain.html" target="_blank" rel="noopener">plain words</a><a href="https://github.com/imzazeth/blue-pocket" target="_blank" rel="noopener">github ↗</a></nav>
-<div class="walletWrap">
-<button class="connectWallet" id="headerConnectBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Connect wallet on Base Sepolia testnet"><span class="headerDot" id="headerDot" hidden></span><span id="headerConnectText">Connect wallet</span></button>
-<button class="signOutBtn" id="signOutBtn" type="button" hidden aria-label="Sign out" title="Sign out"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 17l5-5-5-5M21 12H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<div class="walletDropdown" id="walletDropdown" hidden role="menu" aria-label="Wallet account">
-<div class="ddAddr" id="ddAddress">—</div>
-<div class="ddMeta" id="ddMeta">Base Sepolia · 84532</div>
-<button class="ddItem" id="ddCopyBtn" type="button" role="menuitem">⧉ copy address</button>
-<button class="ddItem danger" id="ddDisconnectBtn" type="button" role="menuitem">disconnect</button>
-</div>
-</div>
-</div></header>
+<link rel="stylesheet" href="site.css"><style>.top{display:flex;align-items:center;gap:22px;padding:14px 26px;background:rgba(255,255,255,.9);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.top .brand{display:flex;gap:10px;align-items:center;font-weight:900;font-size:20px;color:var(--navy)}.top .brand img{width:36px;height:36px;border-radius:10px}.top nav{margin-left:auto;display:flex;gap:22px;align-items:center}.top nav a{color:var(--navy);text-decoration:none;font-weight:700}.search{flex:1;max-width:420px;margin:0 auto;padding:11px 16px;border:1px solid var(--line);border-radius:12px;color:var(--mut);background:#fff}.live{background:#dcfce7;color:#15803d;font-weight:800;border-radius:99px;padding:3px 12px;font-size:13px}@media(max-width:900px){.search{display:none}}</style></head>
+<body><header class="top"><a class="brand" href="index.html" style="text-decoration:none"><img src="logo.png" alt="Blue Pocket logo">Blue Pocket</a><nav><a href="explain.html">How it works</a><a href="agent.html">Set a limit</a><a href="x402.html">Agent payments</a><a href="explain.html#safety">Safety</a><a href="explain.html#proof">Proof</a><a href="https://github.com/imzazeth/blue-pocket">GitHub ↗</a><button class="btn" type="button" id="headerConnect">Connect Wallet</button></nav></header><div class="layout"><aside><p class="eyebrow side-label">Your agent</p><a href="explain.html" class="">How it works</a><div class="submenu"><a href="explain.html#safety" class="sub">Safety</a><a href="explain.html#proof" class="sub">Proof</a></div><a href="agent.html" class="">Set a limit <span class="live">Live on Base</span></a><a href="x402.html" class=" on" aria-current="page">Agent payments</a><p class="eyebrow side-label practice">Practice first</p><a href="try.html" class="">Try with play money first</a><section class="side-card"><b>Built on Base</b><p>A small purse for your AI agent, with one exact limit.</p><a href="explain.html#proof">View proof →</a></section></aside><main>
 
-<section class="hero"><div class="honestBanner" role="note">Testnet only · play money · hard limit. You approve each step yourself in your own wallet — no operator spends for you. This testnet demo is not mainnet proof.</div>
+
+<section class="hero"><div class="honestBanner" role="note">Practice demo · play money · hard limit. You approve each step yourself in your own wallet — no operator spends for you. This demo is not proof of the live agent on Base; the live agent on Base is separate, with a tiny cap.</div>
 <img class="logo" src="logo.png" alt="Blue Pocket robot purse" width="150" height="150">
-<h1>x402-style demo. <span>small exact limit.</span></h1>
+<h1>agent payments. <span>small exact limit.</span></h1><p><b>What it does:</b> Demonstration of x402 micropayments executed within a fixed allowance, including limit enforcement and revocation.</p>
 <p class="lead">You buy sample data calls for <b>0.02 test USDC</b> each, inside an exact hard limit you choose, approving every payment in your wallet. This is an x402-style browser demo — no autonomous agent, server, or facilitator is live yet. When the limit is used up, the next call is rejected before sending.</p>
-<span class="testbadge">⚠ Base Sepolia testnet only · play money · no mainnet</span>
+<span class="testbadge">⚠ Base Sepolia practice demo · play money only</span>
 </section>
 
 <main>
@@ -408,7 +287,7 @@ payTo: 0x8EF0…53B7</div>
 <footer>
 <h2>small purse.<br>hard limit.</h2>
 <p style="margin-top:18px"><a href="https://x.com/GetBluePocket" target="_blank" rel="noopener">follow @GetBluePocket on X ↗</a></p>
-<p class="disc">BLUE POCKET · TESTNET ONLY · PLAY MONEY · NO TOKEN LAUNCHED · NO OFFICIAL CA · NOT FINANCIAL ADVICE</p>
+<p class="disc">BLUE POCKET · PRACTICE DEMO · PLAY MONEY · NO TOKEN LAUNCHED · NO OFFICIAL CA · NOT FINANCIAL ADVICE</p>
 </footer>
 
 <div class="walletModal" id="walletModal" hidden role="dialog" aria-modal="true" aria-labelledby="walletTitle">
@@ -417,7 +296,7 @@ payTo: 0x8EF0…53B7</div>
 <button class="walletClose" id="walletClose" type="button" aria-label="Close wallet choices">×</button>
 <img class="walletLogo" src="logo.png" alt="Blue Pocket logo" width="64" height="64">
 <h2 id="walletTitle">connect wallet</h2>
-<p>Base Sepolia testnet only · play money · chain 84532.<br>One tap sends one permission request. Already connected? We will not ask again.</p>
+<p>Base Sepolia practice demo · play money · chain 84532.<br>One tap sends one permission request. Already connected? We will not ask again.</p>
 <button class="walletOpt" data-connect="base" type="button"><span class="walletIcon" data-wallet-icon="base"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#0052ff"/></svg></span><span><b>Base Account</b><small>Exact hard limit, pay from this same wallet. A Coinbase sign-in window may open; that is Base Account, not a second wallet.</small></span><span class="chev" aria-hidden="true">›</span></button>
 <button class="walletOpt" data-connect="metamask" type="button"><span class="walletIcon mm" data-wallet-icon="metamask"><img src="wallet-metamask.png" alt="" width="46" height="46"></span><span><b>MetaMask</b><small>Exact hard limit, pay from this same wallet.</small></span><span class="detected" data-detected="metamask" hidden title="Detected in this browser"></span><span class="chev" aria-hidden="true">›</span></button>
 <button class="walletOpt" id="walletOtherBtn" type="button"><span class="walletIcon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#111827"/><path d="M10 16a3 3 0 0 1 3-3h20a3 3 0 0 1 3 3v16a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3z" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="31" cy="24" r="2.4" fill="#fff"/></svg></span><span><b>Other wallets</b><small>OKX, Rabby, and any wallet detected in this browser.</small></span><span class="chev" aria-hidden="true">›</span></button>
@@ -439,7 +318,7 @@ payTo: 0x8EF0…53B7</div>
 </div></div>
 <script type="module">
 "use strict";
-/* Blue Pocket x402 demo — Base Sepolia testnet only, ONE wallet.
+/* Blue Pocket x402 demo — Base Sepolia only, ONE wallet.
    Honest shape: the 402 challenge is shown in this browser (no server
    or facilitator yet), the payment is real Base Sepolia test USDC,
    and the data is a sample. The hard limit is an EXACT ERC-20
@@ -1423,5 +1302,5 @@ restoredWallet = readStoredWallet();
 paint();
 restoreWalletSession();
 </script>
-</body>
+</main></div><script src="header.js" defer></script></body>
 </html>

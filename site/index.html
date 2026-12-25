@@ -1,319 +1,80 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blue Pocket — a small purse. a hard limit.</title>
-<meta name="description" content="Blue Pocket is a small purse with a hard limit for AI agents on Base. Testnet demo, play money, proof first.">
-<link rel="icon" type="image/png" href="favicon.png">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blue Pocket — a small purse. a hard limit.</title><link rel="canonical" href="https://getbluepocket.pages.dev/"><meta name="theme-color" content="#0052FF"><meta property="og:type" content="website"><meta property="og:site_name" content="Blue Pocket"><meta property="og:title" content="Blue Pocket — a small purse. a hard limit."><meta property="og:description" content="Give your AI agent a small purse, not your whole wallet. One exact USDC limit on Base. Revoke anytime."><meta property="og:url" content="https://getbluepocket.pages.dev/"><meta property="og:image" content="https://getbluepocket.pages.dev/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Blue Pocket — a small purse. a hard limit."><meta name="twitter:description" content="Give your AI agent a small purse, not your whole wallet. One exact USDC limit on Base. Revoke anytime."><meta name="twitter:image" content="https://getbluepocket.pages.dev/og.png">
+<meta name="description" content="Blue Pocket agent is live on Base: give your AI agent a small purse with one exact USDC limit. Never unlimited. Revoke anytime. No token exists.">
+<link rel="icon" href="favicon.png"><link rel="stylesheet" href="site.css">
 <style>
-:root{--bg:#f8fafc;--card:#fff;--ink:#0f172a;--muted:#52627d;--line:#dbe4f0;--accent:#0052ff;--accent-soft:#eff6ff;--danger:#b91c1c;--danger-soft:#fef2f2;--ok:#15803d;--ok-soft:#f0fdf4;--radius:16px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}
-a{color:var(--accent)}
-.notice{background:#0f172a;color:#e2e8f0;font-size:13px;padding:9px 16px;text-align:center}.notice b{color:#fff}
-header.site{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
-.hbar{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
-.brand img{width:42px;height:42px;aspect-ratio:1/1;object-fit:cover;border-radius:50%;flex:none}
-.pill{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid #bfdbfe;font-weight:700;white-space:nowrap}
-nav.menu{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
-nav.menu a{color:var(--muted);text-decoration:none;font-weight:700;font-size:14px;padding:10px 11px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
-nav.menu a:hover{background:var(--accent-soft);color:var(--accent)}
-.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 48px}
-.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;align-items:start}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 10px 28px -18px rgba(15,23,42,.25)}
-.hero-logo{width:120px;height:120px;aspect-ratio:1/1;object-fit:cover;border-radius:50%;display:block;margin-bottom:16px}
-h1{margin:0 0 10px;font-size:clamp(34px,5vw,50px);line-height:1.05;letter-spacing:-.03em}
-h2{margin:0 0 10px;font-size:24px;letter-spacing:-.02em}h3{margin:0 0 8px;font-size:18px}
-.lead{font-size:18px;color:#334155;margin:0 0 14px}.muted{color:var(--muted);font-size:15px}
-.today{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:13px 15px;font-weight:700;margin:16px 0}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:800;text-decoration:none;font-size:15px;cursor:pointer;font-family:inherit}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn.primary:hover{background:#0043d1;color:#fff}
-.btn:hover{border-color:var(--accent);color:var(--accent)}
-.btn.danger{background:var(--danger-soft);border-color:#fecaca;color:var(--danger)}
-.figures{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
-.figure{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px}
-.figure span{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.figure b{font-size:26px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.figure.left{background:var(--accent-soft);border-color:#bfdbfe}.figure.left b{color:var(--accent)}
-.meter{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0}
-.seg{height:10px;border-radius:5px;background:#e2e8f0}.seg.on{background:var(--accent)}
-.status{border-radius:12px;padding:12px 14px;font-weight:700;margin-top:14px;background:var(--bg);border:1px solid var(--line)}
-.status.ok{background:var(--ok-soft);border-color:#bbf7d0;color:var(--ok)}
-.status.err{background:var(--danger-soft);border-color:#fecaca;color:var(--danger)}
-.log{margin-top:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;background:#f1f5f9;padding:12px;border-radius:12px;max-height:160px;overflow:auto}
-.log div{padding:3px 0;border-bottom:1px dashed #dbe4f0}.log div:last-child{border-bottom:0}
-section.block{margin-top:18px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.stepnum{display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:12px;font-weight:800;background:var(--accent-soft);color:var(--accent);border:1px solid #bfdbfe;border-radius:8px;padding:3px 9px;margin-bottom:10px}
-.filters{display:flex;gap:8px;flex-wrap:wrap}
-.filters button{min-height:44px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:800;cursor:pointer;font-family:inherit;font-size:14px}
-.filters button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.proof-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
-.proof-item{border-top:1px solid var(--line);padding:15px 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.proof-item .when{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--muted);white-space:nowrap;padding-top:3px}
-.proof-item p{margin:4px 0 0;color:var(--muted);font-size:14.5px;max-width:640px}
-.tag{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid #bfdbfe;white-space:nowrap}
-.tag.sim{background:#f1f5f9;color:var(--muted);border-color:var(--line)}
-.hashlinks{margin-top:8px;font-size:14px;font-weight:700;display:flex;gap:14px;flex-wrap:wrap}
-.hashlinks a{font-family:ui-monospace,Menlo,monospace;text-decoration:none}.hashlinks a:hover{text-decoration:underline}
-.fake{background:#0f172a;color:#e2e8f0;border-radius:var(--radius);padding:24px}
-.fake h2{color:#fff}.fake p{color:#cbd5e1;margin:0}
-footer.site{border-top:1px solid var(--line);background:#fff}
-.fbar{max-width:1080px;margin:0 auto;padding:22px 16px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:14px}
-.fbar a{font-weight:800;text-decoration:none}
-@media(max-width:860px){.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
-@media(max-width:560px){.wrap{padding:18px 12px 40px}.card{padding:18px}nav.menu{margin-left:0;width:100%}nav.menu a{padding:9px 8px;font-size:13.5px}.figures{gap:8px}.figure b{font-size:21px}.btn{flex:1 1 auto}.hero-logo{width:96px;height:96px}}
+.top{display:flex;align-items:center;gap:22px;padding:14px 26px;background:rgba(255,255,255,.85);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top .brand{display:flex;gap:10px;align-items:center;font-weight:900;font-size:20px;color:var(--navy)}
+.top .brand img{width:36px;height:36px;border-radius:10px}
+.top nav{margin-left:auto;display:flex;gap:22px;align-items:center}.top nav a{color:var(--navy);text-decoration:none;font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.num{width:44px;height:44px;border-radius:50%;background:linear-gradient(180deg,#38b6ff,#0052FF);color:#fff;font-weight:900;font-size:22px;display:grid;place-items:center;box-shadow:0 5px 0 #0039b3,0 10px 20px rgba(0,82,255,.4)}
+.big{font-size:44px;font-weight:900;color:var(--navy)} .live{background:#dcfce7;color:#15803d;font-weight:800;border-radius:99px;padding:3px 12px;font-size:13px}
+.cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px} code{display:block;background:#eef4ff;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px;overflow-wrap:anywhere}
+.faq details{border-top:1px solid var(--line);padding:14px 0}.faq summary{font-weight:800;cursor:pointer;color:var(--navy)}
+.warn{background:#fff7d6;border:1px solid #e5b800;border-radius:12px;padding:14px}
+@media(max-width:900px){.steps,.cols{grid-template-columns:1fr}}
+</style></head><body>
+<header class="top"><a class="brand" href="index.html" style="text-decoration:none"><img src="logo.png" alt="Blue Pocket logo">Blue Pocket</a>
+<nav><a href="explain.html">How it works</a><a href="agent.html">Set a limit</a><a href="x402.html">Agent payments</a><a href="explain.html#safety">Safety</a><a href="explain.html#proof">Proof</a><a href="https://github.com/imzazeth/blue-pocket">GitHub ↗</a><button class="btn" type="button" id="headerConnect">Connect Wallet</button></nav></header>
+<div class="layout">
+<aside><p class="eyebrow side-label">Your agent</p><a href="explain.html" class="">How it works</a><div class="submenu"><a href="explain.html#safety" class="sub">Safety</a><a href="explain.html#proof" class="sub">Proof</a></div><a href="agent.html" class="">Set a limit <span class="live">Live on Base</span></a><a href="x402.html" class="">Agent payments</a><p class="eyebrow side-label practice">Practice first</p><a href="try.html" class="">Try with play money first</a><section class="side-card"><b>Built on Base</b><p>A small purse for your AI agent, with one exact limit.</p><a href="explain.html#proof">View proof →</a></section></aside>
+<main>
+<p>Blue Pocket agent / Live on Base</p>
+<h1><img src="logo.png" alt="" style="width:72px;height:72px;border-radius:18px;vertical-align:middle"> Blue Pocket</h1>
+<p style="font-size:21px">Give your AI agent a small purse, not your whole wallet. Set one exact USDC limit on Base. The agent pays for small services inside it. Revoke anytime.</p>
+<p><a class="btn" href="agent.html">Set a limit</a><a class="btn btn2" href="explain.html">How it works</a></p>
 
-/* === Blue Pocket design tokens v1 — satu sistem 24des (CSS saja) === */
-:root{
- --bp-bg:#f6f8fc;--bp-card:#fff;--bp-ink:#0b1324;--bp-muted:#55637a;--bp-line:#dce3ef;
- --bp-blue:#0052ff;--bp-blue-dark:#0043d1;--bp-blue-soft:#eef4ff;
- --bp-ok:#15803d;--bp-ok-soft:#f0fdf4;--bp-warn:#92400e;--bp-warn-soft:#fffbeb;
- --bp-danger:#b91c1c;--bp-danger-soft:#fef2f2;
- --bp-radius:16px;--bp-radius-sm:12px;--bp-pill:999px;
- --bp-pad:24px;--bp-pad-sm:18px;--bp-gap:16px;
- --bp-font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
- --bp-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
- --bp-h1:clamp(32px,4.5vw,46px);--bp-h2:clamp(24px,3.2vw,32px);--bp-h3:19px;
- --bp-body:16px;--bp-small:14px;--bp-label:12px;
- --bp-shadow:0 1px 2px rgba(11,19,36,.04),0 10px 28px -20px rgba(11,19,36,.28);
-}
-body{font-family:var(--bp-font)!important;background:var(--bp-bg)!important;color:var(--bp-ink);font-size:var(--bp-body);line-height:1.55;overflow-x:clip}
-h1{font-size:var(--bp-h1)!important;line-height:1.08!important;letter-spacing:-.025em!important;font-weight:850}
-h2{font-size:var(--bp-h2)!important;line-height:1.15!important;letter-spacing:-.02em!important;font-weight:800}
-h3{font-size:var(--bp-h3);letter-spacing:-.01em}
-.eyebrow{font-family:var(--bp-font)!important;font-size:var(--bp-label)!important;letter-spacing:.14em!important;text-transform:uppercase;font-weight:800;color:var(--bp-blue)!important}
-.lead,p.lead{font-size:17px!important;line-height:1.6!important}
-.muted,.disc{color:var(--bp-muted)}
-.mono,.bp-mono{font-family:var(--bp-mono)!important;font-variant-numeric:tabular-nums}
-/* header + menu satu gaya */
-header,header.site{background:rgba(255,255,255,.97)!important;color:var(--bp-ink)!important;border-bottom:1px solid var(--bp-line)}
-.hbar{max-width:1080px;margin:0 auto;padding:10px 16px!important}
-.brand{font-family:var(--bp-font)!important;font-weight:800;color:var(--bp-ink)!important;letter-spacing:-.02em}
-.hbar img{border-radius:50%!important;aspect-ratio:1/1;object-fit:cover}
-nav a,nav.menu a{color:var(--bp-muted)!important;font-weight:700;font-size:14px!important;padding:9px 10px!important;border-radius:var(--bp-pill);min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
-nav a:hover,nav.menu a:hover{color:var(--bp-blue)!important;background:var(--bp-blue-soft)}
-nav a[aria-current="page"]{color:var(--bp-blue)!important;background:var(--bp-blue-soft)}
-/* hero terang seragam */
-.hero{background:linear-gradient(180deg,#fff,var(--bp-bg))!important;color:var(--bp-ink)!important;border-bottom:1px solid var(--bp-line);padding:40px 0!important;text-align:left}
-.hero p.lead,.hero p{color:var(--bp-muted)!important}
-h1 span,.hero h1 span{color:var(--bp-blue)!important}
-.hero .logo,.logo{border-radius:50%!important;aspect-ratio:1/1;object-fit:cover;box-shadow:0 18px 45px rgba(11,19,36,.14);border:1px solid var(--bp-line)}
-section{background:transparent}section.alt{background:#fff!important}
-/* kartu satu radius/border/padding */
-.card,.wiz,.step,.warn,.preview,.how-step,.word,.example,.flow,.figure,.today,.banner,.walletCard,details,.fake{
- border-radius:var(--bp-radius)!important;border:1px solid var(--bp-line)!important;box-shadow:var(--bp-shadow)}
-.card,.wiz,.step,.warn,.preview,.how-step,.word,.example{padding:var(--bp-pad)!important;background:var(--bp-card)}
-.wiz.active{border-color:var(--bp-blue)!important;box-shadow:0 0 0 3px rgba(0,82,255,.12)!important}
-.warn,.today,label.check{background:var(--bp-warn-soft)!important;border-color:#fde68a!important;color:var(--bp-warn)}
-.banner{background:var(--bp-ink)!important;color:#fff!important;border-color:var(--bp-ink)!important;padding:16px 20px!important}
-.banner.ok{background:var(--bp-ok)!important;border-color:var(--bp-ok)!important}
-.banner.bad{background:var(--bp-danger)!important;border-color:var(--bp-danger)!important}
-/* badge/pill satu gaya */
-.pill,.tag,.badge,.testbadge,.stepnum,.n{
- display:inline-flex;align-items:center;gap:6px;font-size:var(--bp-label)!important;font-weight:800;
- letter-spacing:.04em;padding:4px 11px!important;border-radius:var(--bp-pill)!important;
- background:var(--bp-blue-soft)!important;color:var(--bp-blue)!important;border:1px solid #bfdbfe!important;white-space:nowrap}
-.tag.sim{background:#f1f5f9!important;color:var(--bp-muted)!important;border-color:var(--bp-line)!important}
-.testbadge{background:var(--bp-warn-soft)!important;color:var(--bp-warn)!important;border-color:#fde68a!important}
-.wiz.done .badge{background:var(--bp-ok-soft)!important;color:var(--bp-ok)!important;border-color:#bbf7d0!important}
-/* tombol satu gaya */
-.btn,.big,.ghost,.connectWallet,button{
- border-radius:var(--bp-radius-sm)!important;font-family:var(--bp-font)!important;font-weight:800}
-.btn,.big{min-height:48px}
-.btn-lime,.btn.primary,.big.blue,.connectWallet{background:var(--bp-blue)!important;border-color:var(--bp-blue)!important;color:#fff!important;box-shadow:none!important}
-.btn-lime:hover,.btn.primary:hover,.big.blue:hover,.connectWallet:hover{background:var(--bp-blue-dark)!important}
-.btn-ghost,.ghost{background:#fff!important;color:var(--bp-ink)!important;border:1px solid var(--bp-line)!important;box-shadow:none!important}
-.connectWallet.connected{background:var(--bp-ok)!important;border-color:var(--bp-ok)!important}
-.connectWallet.wrong{background:var(--bp-danger)!important;border-color:var(--bp-danger)!important}
-.filters button,body .bplive button.bp-filter,body .bplive button.bp-refresh{
- border-radius:var(--bp-pill)!important;border:1px solid var(--bp-line)!important;background:#fff!important;
- color:var(--bp-ink)!important;min-height:44px;font-weight:800}
-.filters button[aria-pressed="true"],body .bplive button.bp-filter[aria-pressed="true"]{
- background:var(--bp-blue-soft)!important;border-color:var(--bp-blue)!important;color:var(--bp-blue)!important}
-/* live tx ikut token (style runtime live-tx.js dilawan specificity) */
-body .bplive{border:1px solid var(--bp-line)!important;border-radius:var(--bp-radius)!important;padding:var(--bp-pad)!important;background:var(--bp-card)!important;color:var(--bp-ink)!important;box-shadow:var(--bp-shadow)}
-body .bplive h3{font-size:var(--bp-h2)!important;text-transform:none!important;letter-spacing:-.02em!important;font-weight:800}
-body .bplive .bp-eyebrow{font-family:var(--bp-font)!important;font-size:var(--bp-label)!important;letter-spacing:.14em!important;color:var(--bp-blue)!important}
-body .bplive .bp-sub,body .bplive .bp-meta{color:var(--bp-muted)!important}
-body .bplive .bp-total{border:1px solid var(--bp-line)!important;border-radius:var(--bp-radius-sm)!important;padding:16px!important;background:var(--bp-bg)!important}
-body .bplive .bp-total b{font-size:32px!important;font-weight:850;color:var(--bp-blue)!important;font-variant-numeric:tabular-nums}
-body .bplive .bp-total span{color:var(--bp-muted)!important}
-body .bplive li{border-top:1px solid var(--bp-line)!important}
-body .bplive .bp-amt small{text-transform:none!important;letter-spacing:0!important;color:var(--bp-muted)!important;font-weight:700}
-body .bplive a.bp-hash{border:1px solid var(--bp-blue)!important;border-radius:var(--bp-pill)!important;color:var(--bp-blue)!important;white-space:nowrap}
-body .bplive a.bp-hash:hover{background:var(--bp-blue)!important;color:#fff!important}
-body .bplive .bp-err{background:var(--bp-warn-soft)!important;border:1px solid #fde68a!important;border-radius:var(--bp-radius-sm)!important;color:var(--bp-warn)!important}
-/* footer seragam */
-footer,footer.site{background:#fff!important;color:var(--bp-muted)!important;border-top:1px solid var(--bp-line)}
-footer h2{color:var(--bp-ink)!important}footer a{color:var(--bp-blue)!important}
-/* mobile 390 rapi, tanpa scroll menyamping */
-@media(max-width:640px){
- .wrap{padding-left:14px!important;padding-right:14px!important}
- .hbar{padding:8px 12px!important;gap:8px!important}
- nav,nav.menu{flex-wrap:wrap!important;overflow-x:visible!important;justify-content:center!important;gap:2px!important;width:100%}
- nav a,nav.menu a{padding:8px 7px!important;font-size:13.5px!important}
- .hero{padding:28px 0!important}
- .card,.wiz,.step,.warn,.preview,.how-step,.word,.example{padding:var(--bp-pad-sm) 16px!important}
- body .bplive{padding:var(--bp-pad-sm) 14px!important}
- body .bplive .bp-totals{grid-template-columns:1fr!important}
- body .bplive .bp-amt{min-width:0!important}
- body .bplive li{flex-direction:column;align-items:flex-start!important;gap:6px!important}
- .figures{grid-template-columns:1fr!important}
- .btn,.big{flex:1 1 auto}
- img{max-width:100%}
-}
+<section><p class="eyebrow">The problem</p><h2>Agents need to pay small. Wallets are all-or-nothing.</h2>
+<div class="cols">
+<div><h3>Waiting for you</h3><p>Data and APIs now cost cents per call. If every tiny payment needs your click, the agent stops and waits.</p></div>
+<div><h3>Or too much trust</h3><p>Handing an agent your whole wallet means one bug, one bad prompt, or one leaked key can reach everything in it.</p></div>
+<div><h3>Lunch money instead</h3><p>Blue Pocket is the middle path: one exact total the agent may spend — and nothing beyond it.</p></div>
+</div></section>
 
-.ca{color:var(--bp-muted)!important}main>p.lead{color:var(--bp-muted)!important}
-
-.preview{color:var(--bp-ink)!important}.preview .row2{color:var(--bp-ink)!important;border-color:var(--bp-line)!important}
-.preview .row2 span:first-child{color:var(--bp-muted)!important}
-.hero{padding-left:16px!important;padding-right:16px!important}
-body>main .btn{background:var(--bp-blue)!important;color:#fff!important;border-color:var(--bp-blue)!important}
-</style>
-</head>
-<body>
-<div class="notice"><b>Base Sepolia testnet demo</b> · play money only · mainnet is not live</div>
-<header class="site"><div class="hbar">
-<a class="brand" href="index.html"><img src="logo.png" alt="Blue Pocket logo" width="42" height="42">blue pocket</a>
-<span class="pill">exact limit · base</span>
-<nav class="menu" aria-label="Blue Pocket menu">
-<a href="spend.html" target="_blank" rel="noopener">try testnet</a>
-<a href="x402.html" target="_blank" rel="noopener">x402 demo</a>
-<a href="explain.html" target="_blank" rel="noopener">plain words</a>
-<a href="https://github.com/imzazeth/blue-pocket" target="_blank" rel="noopener">github ↗</a>
-</nav></div></header>
-
-<main class="wrap">
-<div class="grid">
-<section class="card">
-<img class="hero-logo" src="logo.png" alt="Blue Pocket purse" width="120" height="120">
-<h1>A small purse. A hard limit.</h1>
-<p class="lead">AI agents already pay tiny amounts, again and again. Blue Pocket is the limit: an exact allowance for micro-payments on Base, checked before any money moves, refusing anything over the line.</p>
-<p class="muted">Think lunch money: buy lunch, but never drain the family savings. The limit covers this pay path only — it does not lock your whole wallet, and there is no daily reset in this demo.</p>
-<div class="today">Today: manual testnet demo. You approve every payment. The autonomous agent is not live yet.</div>
-<div class="row"><a class="btn primary" href="spend.html">try testnet</a><a class="btn" href="#proof">see the proof</a><a class="btn" href="explain.html">plain words</a></div>
-</section>
-
-<section class="card" aria-label="Hard limit simulation">
-<h2>Watch the limit say no</h2>
-<p class="muted" style="margin-top:0">Browser simulation, no wallet, no money moves. Hard limit $0.10, each data call $0.02.</p>
-<div class="figures">
-<div class="figure"><span>Hard limit</span><b>$0.10</b></div>
-<div class="figure"><span>Spent</span><b id="spentValue">$0.00</b></div>
-<div class="figure left"><span>Left</span><b id="leftValue">$0.10</b></div>
-</div>
-<div class="meter" id="meter" aria-label="Allowance in five 2-cent units"></div>
-<div class="row" style="margin-top:4px">
-<button type="button" class="btn primary" data-cents="2">buy 1 call · $0.02</button>
-<button type="button" class="btn" data-cents="6">buy 3 calls · $0.06</button>
-<button type="button" class="btn danger" data-cents="50">attempt $0.50</button>
-<button type="button" class="btn" id="resetSim">reset</button>
-</div>
-<div class="status" id="simStatus">Ready. Try to spend past $0.10 — the limit refuses.</div>
-<div class="log" id="simLog" aria-live="polite"><div>[ready] hard limit $0.10 · spent $0.00 · left $0.10</div></div>
-</section>
-</div>
-
-<section class="block card">
-<h2>How it works</h2>
+<h2>How it works</h2><p>Three steps. You sign the limit. <a href="explain.html">Read the guide →</a></p>
 <div class="steps">
-<div><span class="stepnum">01 · set</span><h3>Owner sets an exact limit</h3><p class="muted">One exact allowance, signed by the owner. Never unlimited. The agent cannot raise it alone.</p></div>
-<div><span class="stepnum">02 · check</span><h3>Check what is left first</h3><p class="muted">Every small payment is checked against the remaining allowance before money moves.</p></div>
-<div><span class="stepnum">03 · refuse</span><h3>Over the line? Refused</h3><p class="muted">Anything above what is left is refused. The owner can revoke the limit back to zero.</p></div>
+<section><div class="num">1</div><h3>Set a limit</h3><p>Choose 0.10, 0.40, or 1.00 USDC. Sign once to approve that exact total — never unlimited.</p><code>approve(spender, 0.10 USDC) // exact total</code></section>
+<section><div class="num">2</div><h3>Agent pays</h3><p>The agent pays small services from your allowance, call by call, never above the total you set.</p><code>transferFrom(owner, service, 0.02 USDC)</code></section>
+<section><div class="num">3</div><h3>Revoke anytime</h3><p>One signed transaction sets the allowance back to 0. Future payments through it fail.</p><code>approve(spender, 0) // revoke</code></section>
 </div>
-<p class="muted" style="margin-bottom:0">x402 is how an agent pays per call. Blue Pocket is the limit that keeps those calls small and safe. In this testnet demo, payments go to the demo pocket address shown on the test pages, and you approve each one yourself.</p>
+
+<section><p class="eyebrow">Proof</p><h2>Shown, not promised. <span class="live">● Live on Base</span></h2>
+<div class="cols">
+<div>Paid inside the limit<div class="big">0.10 <small>test USDC</small></div><p>Exact-limit payment completed in the practice demo.</p></div>
+<div>Over the limit<div class="big">+0.01 <small>refused</small></div><p>The extra spend was rejected before sending — not sent onchain.</p></div>
+<div>Agent payment sample<div class="big">0.02 <small>of 0.40</small></div><p>One data call paid, 0.38 left. <a href="https://sepolia.basescan.org/tx/0x804ae3614b59e033495027c182fd25f4bf35212d32e4466c95aeb599b336f2c8">View transaction ↗</a></p></div>
+</div>
+<p class="warn">Honest label: those proof samples ran with play money on Base Sepolia. The agent itself is live on Base with a tiny cap you sign yourself. A fully autonomous agent and an official x402 server/facilitator are not claimed yet.</p>
+<p><a class="btn" href="agent.html">Set a limit</a><a class="btn btn2" href="explain.html#proof">Dated proof →</a><a class="btn btn2" href="https://basescan.org/address/0xc1bbc69f2867ceb2f8813ffc056dbb0bd63c2320">Agent on Basescan ↗</a></p>
 </section>
 
-<section class="block" aria-label="Live transactions"><div data-live-tx></div></section>
-
-<section class="block card" id="proof">
-<div class="proof-head">
-<div><h2 style="margin-bottom:2px">Public proof ledger</h2>
-<p class="muted" style="margin:0">Real Base Sepolia records with Basescan links, and local simulation labelled as simulation.</p></div>
-<div class="filters" role="group" aria-label="Filter proof">
-<button type="button" data-filter="all" aria-pressed="true">All</button>
-<button type="button" data-filter="sepolia" aria-pressed="false">Base Sepolia</button>
-<button type="button" data-filter="sim" aria-pressed="false">Local simulation</button>
-</div></div>
-<div id="proofList"></div>
-<p class="muted" style="margin-bottom:0">Before mainnet: recorded testnet proof, popular-wallet checks, and an independent security review come first. No launch date is promised.</p>
+<section><p class="eyebrow">Safety</p><h2>Worst case = the cap. Nothing more.</h2>
+<div class="cols">
+<div><h3>Exact total, onchain</h3><p>Base enforces the total amount you approved. The agent cannot raise its own limit.</p></div>
+<div><h3>Funds stay yours</h3><p>Money stays in your wallet until a payment is made. Blue Pocket never asks for your key or seed phrase.</p></div>
+<div><h3>Revoke to 0</h3><p>Revoke stops future payments through the allowance. It cannot undo a payment already made.</p></div>
+</div>
+<p class="warn">Stated plainly: destination filtering runs in the agent software — onchain, only the total cap is enforced. If the agent key leaked, the worst case is the remaining allowance. There is no daily reset: the cap ends when spent or revoked. Start with the smallest cap.</p>
+<p class="mono" style="background:#eef4ff;border-radius:12px;padding:16px">Agent spender on Base · 0xc1bbc69f2867ceb2f8813ffc056dbb0bd63c2320<br>USDC · 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913 · Base 8453</p>
 </section>
 
-<section class="block fake"><h2>Fake check</h2>
-<p>No official token or CA yet. Anything for sale claiming to be Blue Pocket right now is not us. Testnet first, proof first.</p></section>
-
-<section class="block card" style="text-align:center">
-<h2>Try the hard limit yourself</h2>
-<p class="muted">Testnet only, play money. Connect a wallet on the test pages, set an exact limit, and watch the extra payment get refused.</p>
-<div class="row" style="justify-content:center"><a class="btn primary" href="spend.html">try testnet</a><a class="btn" href="x402.html">x402 demo</a><a class="btn" href="explain.html">plain words</a></div>
+<section><p class="eyebrow">Agent payments</p><h2>Small calls, small prices.</h2>
+<p>Agents buy data and services a few cents at a time. Example: a data call at <b>0.02 USDC</b> fits five times inside a <b>0.10 USDC</b> purse. The sixth call would pass the limit, so it is refused.</p>
+<p><a class="btn btn2" href="x402.html">See agent payments →</a><a class="btn btn2" href="try.html">Try with play money first →</a></p>
 </section>
-</main>
 
-<footer class="site"><div class="fbar">
-<span><b style="color:var(--ink)">blue pocket</b> · small purse. hard limit.</span>
-<a href="https://x.com/GetBluePocket" target="_blank" rel="noopener">follow @GetBluePocket on X ↗</a>
-</div></footer>
+<section class="faq"><p class="eyebrow">FAQ</p><h2>Questions, answered plainly.</h2>
+<details><summary>Is Blue Pocket live?</summary><p>Yes — the agent is live on Base with a tiny cap (0.10, 0.40, or 1.00 USDC) that you sign yourself. Practice demos use play money on Base Sepolia and are labelled as such.</p></details>
+<details><summary>Can the agent spend more than my limit?</summary><p>No. Payments through the allowance may add up to the exact total you approved, never beyond it, and the agent cannot raise the cap.</p></details>
+<details><summary>Does the limit refill every day?</summary><p>No. There is no daily reset. The cap is a total that ends when it is spent or when you revoke it to 0.</p></details>
+<details><summary>What if the agent key leaks?</summary><p>The worst case is the remaining allowance — that is the point of a small purse. Destination filtering is in software; onchain only the total is enforced, so keep the cap tiny.</p></details>
+<details><summary>Do you hold my keys or funds?</summary><p>No. Funds stay in your wallet, and Blue Pocket never asks for a private key or seed phrase. Anyone who does is not us.</p></details>
+<details><summary>Is there a Blue Pocket token?</summary><p>No token has been launched and there is no official contract address. Anyone selling one today is fake.</p></details>
+</section>
 
-<script src="live-tx.js" defer></script>
-<script>
-(function(){
-"use strict";
-var CAP=10,spent=0;
-var spentEl=document.getElementById("spentValue"),leftEl=document.getElementById("leftValue");
-var meter=document.getElementById("meter"),status=document.getElementById("simStatus"),log=document.getElementById("simLog");
-function money(c){return "$"+(c/100).toFixed(2);}
-function render(){spentEl.textContent=money(spent);leftEl.textContent=money(CAP-spent);
-var used=Math.floor(spent/2),html="";
-for(var i=0;i<5;i++){html+='<div class="seg'+(i<used?" on":"")+'"></div>';}
-meter.innerHTML=html;}
-function addLog(t){var d=document.createElement("div");d.textContent=t;log.insertBefore(d,log.firstChild);}
-document.querySelectorAll("[data-cents]").forEach(function(btn){btn.addEventListener("click",function(){
-var cents=parseInt(btn.getAttribute("data-cents"),10),left=CAP-spent;
-if(cents>left){status.className="status err";status.textContent="Refused: "+money(cents)+" is over the "+money(left)+" left. Nothing moved.";
-addLog("[refused] "+money(cents)+" > "+money(left)+" left · hard limit said no");return;}
-spent+=cents;render();status.className="status ok";
-status.textContent="Approved in simulation: "+money(cents)+". Left: "+money(CAP-spent)+".";
-addLog("[ok] paid "+money(cents)+" · spent "+money(spent)+" · left "+money(CAP-spent));});});
-document.getElementById("resetSim").addEventListener("click",function(){spent=0;render();
-status.className="status";status.textContent="Reset. Hard limit $0.10, nothing spent.";
-addLog("[reset] hard limit $0.10 · spent $0.00 · left $0.10");});
-render();
-var proofs=[
-{tag:"sepolia",label:"Base Sepolia",when:"23 dec 2026",title:"x402 demo paid: 0.02 test USDC inside a 0.40 hard limit",
-body:"One sample data call, leaving 0.38 test USDC. Browser-run 402 challenge, sample data only, no server or facilitator yet.",
-links:[["approve 0xc8e5…78c2 ↗","https://sepolia.basescan.org/tx/0xc8e5110f9028e41a97cda5794ba25d2e3fcc35f02034c20160767f56c21d78c2"],["pay 0x804a…f2c8 ↗","https://sepolia.basescan.org/tx/0x804ae3614b59e033495027c182fd25f4bf35212d32e4466c95aeb599b336f2c8"]]},
-{tag:"sepolia",label:"Base Sepolia",when:"23 dec 2026",title:"Hard-limit test: exact 0.10 test USDC limit, 0.10 paid inside it",
-body:"The extra 0.01 was rejected in simulation before sending — not an onchain revert, so no hash exists for it.",
-links:[["approve 0x5abd…34eb ↗","https://sepolia.basescan.org/tx/0x5abd3e606ae21e8231cf53efeb992c21530a934532e32dbb7b9296eb4b6334eb"],["pay 0xbd13…7f61 ↗","https://sepolia.basescan.org/tx/0xbd13ec2bc03018c72734be0064eeec6498b220fa8be61578223359995ea07f61"]]},
-{tag:"sim",label:"Local simulation",when:"22 dec 2026",title:"x402-style simulation: 12 tests passed at $0.02 per call",
-body:"A local example shop; the simulated buyer stopped cleanly at its exact limit. Local simulation only, not onchain.",
-links:[["read it on GitHub ↗","https://github.com/imzazeth/blue-pocket/blob/main/examples/x402-shop/README.md"]]},
-{tag:"sepolia",label:"Base Sepolia",when:"21 dec 2026",title:"First Builder Code test transaction: 0.0001 test ETH, success",
-body:"The Base Dashboard counts mainnet only, so it does not count this testnet proof yet.",
-links:[["check on Sepolia Basescan ↗","https://sepolia.basescan.org/tx/0x63997c2b515ebc6a32a4295e2e77ea15607670588a9c3cf3187471a8c185329f"]]}
-];
-var list=document.getElementById("proofList");
-function renderProofs(filter){list.textContent="";
-proofs.filter(function(p){return filter==="all"||p.tag===filter;}).forEach(function(p){
-var item=document.createElement("div");item.className="proof-item";
-var main=document.createElement("div");
-var tag=document.createElement("span");tag.className="tag"+(p.tag==="sim"?" sim":"");tag.textContent=p.label;
-var title=document.createElement("h3");title.style.marginTop="8px";title.textContent=p.title;
-var body=document.createElement("p");body.textContent=p.body;
-var links=document.createElement("div");links.className="hashlinks";
-p.links.forEach(function(l){var a=document.createElement("a");a.href=l[1];a.target="_blank";a.rel="noopener";a.textContent=l[0];links.appendChild(a);});
-main.appendChild(tag);main.appendChild(title);main.appendChild(body);main.appendChild(links);
-var when=document.createElement("span");when.className="when";when.textContent=p.when;
-item.appendChild(main);item.appendChild(when);list.appendChild(item);});}
-document.querySelectorAll("[data-filter]").forEach(function(btn){btn.addEventListener("click",function(){
-document.querySelectorAll("[data-filter]").forEach(function(b){b.setAttribute("aria-pressed","false");});
-btn.setAttribute("aria-pressed","true");renderProofs(btn.getAttribute("data-filter"));});});
-renderProofs("all");
-})();
-</script>
-</body>
-</html>
+<section><h2>Built in public on Base.</h2><p>Code, proof, and roadmap are open. Read them before you trust a single cent to the purse.</p>
+<p><a class="btn" href="https://github.com/imzazeth/blue-pocket">GitHub ↗</a><a class="btn btn2" href="https://x.com/GetBluePocket">Follow @GetBluePocket ↗</a></p></section>
+
+<footer>© 2026 Blue Pocket agent — live on Base · Small purse. Hard limit. · <a href="agent.html">Next: Set a limit →</a></footer>
+</main></div><script src="header.js" defer></script></body></html>

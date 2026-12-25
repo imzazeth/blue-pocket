@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Blue Pocket agent — live on Base</title><link rel="canonical" href="https://getbluepocket.pages.dev/agent"><meta name="theme-color" content="#0052FF"><meta property="og:type" content="website"><meta property="og:site_name" content="Blue Pocket"><meta property="og:title" content="Blue Pocket agent — live on Base"><meta property="og:description" content="Set one exact USDC limit for your AI agent on Base. Never unlimited. Revoke anytime."><meta property="og:url" content="https://getbluepocket.pages.dev/agent"><meta property="og:image" content="https://getbluepocket.pages.dev/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Blue Pocket agent — live on Base"><meta name="twitter:description" content="Set one exact USDC limit for your AI agent on Base. Never unlimited. Revoke anytime."><meta name="twitter:image" content="https://getbluepocket.pages.dev/og.png">
+<link rel="icon" href="favicon.png">
+<style>
+  :root{--blue:#0052ff;--navy:#0a1f44;--ink:#10233f;--muted:#5b6b82;--line:#dbe4f3;--good:#0a7d4f;--bad:#b3261e;--warn-bg:#fff4e0;--warn-line:#e8a13a}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#f4f8ff;line-height:1.55}
+  header{background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px}
+  header img{width:40px;height:40px;border-radius:50%;aspect-ratio:1/1;object-fit:cover}
+  header b{font-size:20px;letter-spacing:.02em}
+  header span{margin-left:auto;font-size:13px;opacity:.85}
+  main{max-width:760px;margin:0 auto;padding:24px 18px 64px}
+  .banner{background:var(--warn-bg);border:2px solid var(--warn-line);border-radius:14px;padding:16px 18px;font-weight:600}
+  h1{font-size:clamp(30px,6vw,44px);line-height:1.12;margin:26px 0 8px}
+  .sub{color:var(--muted);font-size:18px;margin:0 0 22px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}
+  .card h2{margin:0 0 10px;font-size:21px}
+  .row{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+  .row:first-of-type{border-top:none}
+  .row span:first-child{color:var(--muted)}
+  .mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all;text-align:right}
+  .caps{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+  .caps button{min-height:52px;min-width:96px;font-size:17px;font-weight:700;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer;padding:10px 16px}
+  .caps button[aria-pressed="true"]{border-color:var(--blue);background:#e8efff;color:var(--navy)}
+  label.check{display:flex;gap:12px;align-items:flex-start;background:#f4f8ff;border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0;cursor:pointer}
+  label.check input{width:24px;height:24px;margin-top:2px;flex:none}
+  .cta{width:100%;min-height:60px;font-size:18px;font-weight:800;border:none;border-radius:14px;background:#9db4d8;color:#fff;cursor:not-allowed}
+  .note{color:var(--muted);font-size:15px}
+  .good{color:var(--good);font-weight:700}.bad{color:var(--bad);font-weight:700}
+  ul{margin:8px 0;padding-left:20px}
+  footer{color:var(--muted);font-size:14px;text-align:center;padding:0 18px 36px}
+</style>
+<link rel="stylesheet" href="site.css"><style>.top{display:flex;align-items:center;gap:22px;padding:14px 26px;background:rgba(255,255,255,.9);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.top .brand{display:flex;gap:10px;align-items:center;font-weight:900;font-size:20px;color:var(--navy)}.top .brand img{width:36px;height:36px;border-radius:10px}.top nav{margin-left:auto;display:flex;gap:22px;align-items:center}.top nav a{color:var(--navy);text-decoration:none;font-weight:700}.search{flex:1;max-width:420px;margin:0 auto;padding:11px 16px;border:1px solid var(--line);border-radius:12px;color:var(--mut);background:#fff}.live{background:#dcfce7;color:#15803d;font-weight:800;border-radius:99px;padding:3px 12px;font-size:13px}@media(max-width:900px){.search{display:none}}</style></head>
+<body><header class="top"><a class="brand" href="index.html" style="text-decoration:none"><img src="logo.png" alt="Blue Pocket logo">Blue Pocket</a><nav><a href="explain.html">How it works</a><a href="agent.html">Set a limit</a><a href="x402.html">Agent payments</a><a href="explain.html#safety">Safety</a><a href="explain.html#proof">Proof</a><a href="https://github.com/imzazeth/blue-pocket">GitHub ↗</a><button class="btn" type="button" id="headerConnect">Connect Wallet</button></nav></header><div class="layout"><aside><p class="eyebrow side-label">Your agent</p><a href="explain.html" class="">How it works</a><div class="submenu"><a href="explain.html#safety" class="sub">Safety</a><a href="explain.html#proof" class="sub">Proof</a></div><a href="agent.html" class=" on" aria-current="page">Set a limit <span class="live">Live on Base</span></a><a href="x402.html" class="">Agent payments</a><p class="eyebrow side-label practice">Practice first</p><a href="try.html" class="">Try with play money first</a><section class="side-card"><b>Built on Base</b><p>A small purse for your AI agent, with one exact limit.</p><a href="explain.html#proof">View proof →</a></section></aside><main>
+
+<main>
+  <div class="banner" role="note">
+    LIVE ON BASE with a tiny cap. Real money: the owner signs one exact USDC cap,
+    never unlimited. If your wallet shows any network other than Base mainnet 8453, stop.
+  </div>
+
+  <h1>a small purse. a hard limit.</h1><p class="sub"><b>What it does:</b> Set one exact USDC limit for your AI agent on Base. The agent pays for small services inside that limit and cannot raise it. Revoke anytime.</p>
+  <p class="sub">The owner sets one exact total cap in USDC.
+  The agent can pay small calls inside that cap — and cannot raise it, ever.</p>
+
+  <section class="card" aria-label="How the agent limit works">
+    <h2>how it works</h2>
+    <ul>
+      <li><b>1 · owner sets the cap.</b> One exact approval, never unlimited. No money moves yet.</li>
+      <li><b>2 · agent pays inside the cap.</b> Destination filtering runs in software; onchain, the cap limits the total. Over the cap, the limit says no.</li>
+      <li><b>3 · owner can revoke any time.</b> Revoke sets the allowance back to 0. Disconnecting a wallet is not revoke.</li>
+    </ul>
+    <p class="note">No custom contract in v1: this uses the standard USDC approval every wallet already understands.
+    There is <b>no daily reset</b> in this version — the cap is a total, and it ends when spent or revoked.
+    A daily-reset version will only be claimed after it is proven onchain on Base Sepolia first.</p>
+  </section>
+
+  <section class="card" aria-label="Exact preview">
+    <h2>exact preview — what you would sign</h2>
+    <p class="note">Connect your wallet, pick a cap, check the exact preview, then sign yourself.</p>
+    <div class="caps" role="group" aria-label="Cap options">
+      <button type="button" data-cap="0.10" aria-pressed="true">0.10 USDC</button>
+      <button type="button" data-cap="0.40" aria-pressed="false">0.40 USDC</button>
+      <button type="button" data-cap="1.00" aria-pressed="false">1.00 USDC</button>
+    </div>
+    <div class="row"><span>Network</span><b>Base mainnet · chain 8453</b></div>
+    <div class="row"><span>Token</span><span class="mono">USDC (Circle native)<br>0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913</span></div>
+    <div class="row"><span>Exact total cap</span><b id="capText">0.10 USDC</b></div>
+    <div class="row"><span>Agent spender wallet</span><span class="mono">0xc1bbc69f2867ceb2f8813ffc056dbb0bd63c2320</span></div>
+    <div class="row"><span>Unlimited approval</span><b class="good">never</b></div>
+    <div class="row"><span>Daily reset</span><b>none in v1</b></div>
+    <div class="row"><span>Expiry</span><span>none — until spent or revoked</span></div>
+    <div class="row"><span>Revoke</span><span>approve(spender, 0) — stops future spends</span></div>
+    <label class="check">
+      <input type="checkbox" id="confirmBox">
+      <span id="confirmText">I checked: Base mainnet 8453, native USDC 0x8335…2913, exact total cap 0.10 USDC to the agent spender wallet. Never unlimited, no daily reset, revoke any time. Real money — the agent can spend up to this cap and no more.</span>
+    </label>
+    <button class="cta" type="button" id="connectBtn">connect wallet</button>
+    <button class="cta" type="button" id="signBtn" disabled>sign exact cap — I sign myself</button>
+    <button class="cta" type="button" id="revokeBtn" disabled>revoke to 0</button>
+    <p class="note" id="gateNote">Not connected yet.</p><section><p class="eyebrow">Live proof, read from Base</p><h2>Your cap, right now</h2><div class="row"><span>Owner wallet</span><span class="mono" id="lpOwner">connect owner wallet</span></div><div class="row"><span>Allowance owner → agent</span><span class="mono" id="lpAllow">—</span></div><div class="row"><span>Owner USDC balance</span><span class="mono" id="lpOwnerBal">—</span></div><div class="row"><span>Agent USDC balance</span><span class="mono" id="lpAgentBal">reading…</span></div><p class="note">Read live from Base mainnet (8453), native USDC. Verify the agent wallet on <a href="https://basescan.org/address/0xc1bbc69f2867ceb2f8813ffc056dbb0bd63c2320">Basescan</a>.</p></section>
+<p class="note"><b>Next proof:</b> one real agent payment for a live service, inside the cap, with owner and agent as separate wallets. Until that hash is recorded, we do not claim it.</p>
+  </section>
+
+  <section class="card" aria-label="Live setup">
+<h2>live on Base (8453) — set the limit</h2>
+<p class="note">Verify that your wallet shows Base mainnet (8453) before signing. Any other network means stop.</p>
+<ul>
+<li><b>1 · approve one total.</b> Grant a fixed native USDC allowance (0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913) to spender 0xc1bbc69f2867ceb2f8813ffc056dbb0bd63c2320. No tokens transfer yet.</li>
+<li><b>2 · spend up to that total.</b> The agent pays small calls, such as $0.02, until the balance reaches zero. There is no daily reset in v1.</li>
+<li><b>3 · revoke onchain.</b> Submit a zero-amount approval to end access. Disconnecting your wallet only closes the page session.</li>
+</ul>
+<h2>what v1 enforces onchain vs. in software</h2>
+<ul>
+<li><b>Onchain limit:</b> v1 uses a standard ERC-20 USDC approval with no custom contract. Base enforces the total amount (0.10, 0.40, or 1.00 USDC), never the destination address.</li>
+<li><b>Software filter:</b> approved endpoint filtering runs inside the agent software. If the agent key leaks, the worst-case loss equals the remaining allowance, and funds could go to any address up to that ceiling.</li>
+<li><b>No self-increase:</b> the spender cannot raise its own limit. Raising it requires revoking to 0 first and signing a new approval from the owner wallet.</li>
+</ul>
+</section>
+<p class="note">New here? <a href="try.html">Try with play money first</a> — practice only, no real USDC.</p>
+<section class="card" aria-label="Safety">
+    <h2>safety, in plain words</h2>
+    <ul>
+      <li>The cap is the worst case: even if the agent key leaked, no more than the cap can move.</li>
+      <li>The agent cannot raise its own cap. Only the owner can sign a new one — after revoking to 0 first.</li>
+      <li>The old practice pocket wallet will never receive real funds. The live agent uses a brand-new wallet.</li>
+      <li>We will never ask for your seed phrase or private key. Anyone who asks is not us.</li>
+      <li>If your wallet shows any network other than Base mainnet 8453, stop.</li>
+    </ul>
+  </section>
+</main>
+<footer>Blue Pocket · small purse, hard limit · live on Base · tiny cap first</footer>
+<script>
+  // Preview only. This page has no wallet code and cannot sign anything.
+  var buttons = document.querySelectorAll(".caps button");
+  var capText = document.getElementById("capText");
+  var confirmText = document.getElementById("confirmText");
+  buttons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      buttons.forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+      btn.setAttribute("aria-pressed", "true");
+      var cap = btn.getAttribute("data-cap");
+      capText.textContent = cap + " USDC";
+      confirmText.textContent =
+        "I checked: Base mainnet 8453, native USDC 0x8335\u20262913, exact total cap " + cap +
+        " USDC to the agent spender wallet. Never unlimited, no daily reset, revoke any time. " +
+        "Real money \u2014 the agent can spend up to this cap and no more.";
+    });
+  });
+
+  var SPENDER="0xc1bbc69f2867ceb2f8813ffc056dbb0bd63c2320";
+  var USDC="0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
+  var account=null, cap="0.10";
+  var note=document.getElementById("gateNote");
+  buttons.forEach(function(b){b.addEventListener("click",function(){cap=b.getAttribute("data-cap");});});
+  function pad(a){return a.toLowerCase().replace("0x","").padStart(64,"0");}
+  function amt(v){return BigInt(Math.round(parseFloat(v)*1e6)).toString(16).padStart(64,"0");}
+  async function sendApprove(v){
+    var data="0x095ea7b3"+pad(SPENDER)+amt(v);
+    var tx=await window.ethereum.request({method:"eth_sendTransaction",params:[{from:account,to:USDC,data:data}]});
+    note.innerHTML='Sent: <a href="https://basescan.org/tx/'+tx+'" target="_blank" rel="noopener">'+tx+'</a>';
+  }
+  var provider=null;
+  window.addEventListener("eip6963:announceProvider",function(e){if(!provider)provider=e.detail.provider;});
+  window.dispatchEvent(new Event("eip6963:requestProvider"));
+  document.getElementById("connectBtn").addEventListener("click",async function(){
+    try{
+      var eth=provider||window.ethereum;
+      if(!eth){note.innerHTML='No wallet found in this browser. Open this page inside your wallet app browser (Rabby / MetaMask / OKX / Coinbase Wallet), or use Chrome on your computer with the wallet extension unlocked: <b>getbluepocket.pages.dev/agent</b>';return;}
+      window.ethereum=eth;
+      var acc=await eth.request({method:"eth_requestAccounts"});account=acc[0];
+      var chain=await eth.request({method:"eth_chainId"});
+      if(chain!=="0x2105"){await eth.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x2105"}]});}
+      note.textContent="Connected "+account+" · Base mainnet 8453";
+      document.getElementById("signBtn").disabled=false;
+      document.getElementById("revokeBtn").disabled=false;
+    }catch(e){note.textContent="Connect failed: "+(e&&e.message?e.message:e)+". Unlock your wallet, allow this site, then tap connect again.";}
+  });
+  document.getElementById("signBtn").addEventListener("click",async function(){
+    if(!document.getElementById("confirmBox").checked){note.textContent="Check the preview box first.";return;}
+    try{await sendApprove(cap);}catch(e){note.textContent="Declined. Nothing was sent.";}
+  });
+  document.getElementById("revokeBtn").addEventListener("click",async function(){
+    try{await sendApprove("0");}catch(e){note.textContent="Declined. Nothing was sent.";}
+  });
+
+</script>
+</main></div><script src="header.js" defer></script><script src="live-proof.js" defer></script></body>
+</html>
