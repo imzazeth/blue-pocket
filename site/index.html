@@ -1,80 +1,55 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Blue Pocket — a small purse. a hard limit.</title><link rel="canonical" href="https://getbluepocket.pages.dev/"><meta name="theme-color" content="#0052FF"><meta property="og:type" content="website"><meta property="og:site_name" content="Blue Pocket"><meta property="og:title" content="Blue Pocket — a small purse. a hard limit."><meta property="og:description" content="Give your AI agent a small purse, not your whole wallet. One exact USDC limit on Base. Revoke anytime."><meta property="og:url" content="https://getbluepocket.pages.dev/"><meta property="og:image" content="https://getbluepocket.pages.dev/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Blue Pocket — a small purse. a hard limit."><meta name="twitter:description" content="Give your AI agent a small purse, not your whole wallet. One exact USDC limit on Base. Revoke anytime."><meta name="twitter:image" content="https://getbluepocket.pages.dev/og.png">
-<meta name="description" content="Blue Pocket agent is live on Base: give your AI agent a small purse with one exact USDC limit. Never unlimited. Revoke anytime. No token exists.">
-<link rel="icon" href="favicon.png"><link rel="stylesheet" href="site.css">
-<style>
-.top{display:flex;align-items:center;gap:22px;padding:14px 26px;background:rgba(255,255,255,.85);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.top .brand{display:flex;gap:10px;align-items:center;font-weight:900;font-size:20px;color:var(--navy)}
+<title>Blue Pocket — a small purse. a hard limit.</title><link rel="canonical" href="https://getbluepocket.pages.dev/"><meta name="theme-color" content="#0052FF">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Blue Pocket"><meta property="og:title" content="Blue Pocket — a small purse. a hard limit.">
+<meta property="og:description" content="Give your AI agent a small purse, not your whole wallet. One exact USDC limit on Base. Revoke anytime."><meta property="og:url" content="https://getbluepocket.pages.dev/">
+<meta property="og:image" content="https://getbluepocket.pages.dev/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Give your AI agent a small purse, not your whole wallet. One exact USDC limit on Base. Revoke anytime."><link rel="icon" href="favicon.png"><link rel="stylesheet" href="site.css"><style>
+.top{display:flex;align-items:center;gap:22px;padding:14px 26px;background:rgba(255,255,255,.92);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top .brand{display:flex;gap:10px;align-items:center;font-weight:900;font-size:20px;color:var(--navy);text-decoration:none}
 .top .brand img{width:36px;height:36px;border-radius:10px}
 .top nav{margin-left:auto;display:flex;gap:22px;align-items:center}.top nav a{color:var(--navy);text-decoration:none;font-weight:700}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.num{width:44px;height:44px;border-radius:50%;background:linear-gradient(180deg,#38b6ff,#0052FF);color:#fff;font-weight:900;font-size:22px;display:grid;place-items:center;box-shadow:0 5px 0 #0039b3,0 10px 20px rgba(0,82,255,.4)}
-.big{font-size:44px;font-weight:900;color:var(--navy)} .live{background:#dcfce7;color:#15803d;font-weight:800;border-radius:99px;padding:3px 12px;font-size:13px}
-.cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px} code{display:block;background:#eef4ff;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px;overflow-wrap:anywhere}
-.faq details{border-top:1px solid var(--line);padding:14px 0}.faq summary{font-weight:800;cursor:pointer;color:var(--navy)}
-.warn{background:#fff7d6;border:1px solid #e5b800;border-radius:12px;padding:14px}
-@media(max-width:900px){.steps,.cols{grid-template-columns:1fr}}
-</style></head><body>
-<header class="top"><a class="brand" href="index.html" style="text-decoration:none"><img src="logo.png" alt="Blue Pocket logo">Blue Pocket</a>
+.hero{background:linear-gradient(135deg,#041a4d,#0052FF);color:#fff;border-radius:24px;padding:40px clamp(22px,5vw,48px);margin:18px 0}
+.hero h1{color:#fff!important;text-shadow:none}.hero p{max-width:640px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.row{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.warn{background:#fff7e0;border:1px solid #f0d48a;border-radius:14px;padding:16px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:10px 0}
+summary{font-weight:800;cursor:pointer;color:var(--navy)}
+input[type=range]{width:100%}
+</style></head>
+<body><header class="top"><a class="brand" href="index.html"><img src="logo.png" alt="Blue Pocket logo">Blue Pocket</a>
 <nav><a href="explain.html">How it works</a><a href="agent.html">Set a limit</a><a href="x402.html">Agent payments</a><a href="explain.html#safety">Safety</a><a href="explain.html#proof">Proof</a><a href="https://github.com/imzazeth/blue-pocket">GitHub ↗</a><button class="btn" type="button" id="headerConnect">Connect Wallet</button></nav></header>
-<div class="layout">
-<aside><p class="eyebrow side-label">Your agent</p><a href="explain.html" class="">How it works</a><div class="submenu"><a href="explain.html#safety" class="sub">Safety</a><a href="explain.html#proof" class="sub">Proof</a></div><a href="agent.html" class="">Set a limit <span class="live">Live on Base</span></a><a href="x402.html" class="">Agent payments</a><p class="eyebrow side-label practice">Practice first</p><a href="try.html" class="">Try with play money first</a><section class="side-card"><b>Built on Base</b><p>A small purse for your AI agent, with one exact limit.</p><a href="explain.html#proof">View proof →</a></section></aside>
-<main>
-<p>Blue Pocket agent / Live on Base</p>
-<h1><img src="logo.png" alt="" style="width:72px;height:72px;border-radius:18px;vertical-align:middle"> Blue Pocket</h1>
-<p style="font-size:21px">Give your AI agent a small purse, not your whole wallet. Set one exact USDC limit on Base. The agent pays for small services inside it. Revoke anytime.</p>
-<p><a class="btn" href="agent.html">Set a limit</a><a class="btn btn2" href="explain.html">How it works</a></p>
-
-<section><p class="eyebrow">The problem</p><h2>Agents need to pay small. Wallets are all-or-nothing.</h2>
-<div class="cols">
-<div><h3>Waiting for you</h3><p>Data and APIs now cost cents per call. If every tiny payment needs your click, the agent stops and waits.</p></div>
-<div><h3>Or too much trust</h3><p>Handing an agent your whole wallet means one bug, one bad prompt, or one leaked key can reach everything in it.</p></div>
-<div><h3>Lunch money instead</h3><p>Blue Pocket is the middle path: one exact total the agent may spend — and nothing beyond it.</p></div>
-</div></section>
-
-<h2>How it works</h2><p>Three steps. You sign the limit. <a href="explain.html">Read the guide →</a></p>
-<div class="steps">
-<section><div class="num">1</div><h3>Set a limit</h3><p>Choose 0.10, 0.40, or 1.00 USDC. Sign once to approve that exact total — never unlimited.</p><code>approve(spender, 0.10 USDC) // exact total</code></section>
-<section><div class="num">2</div><h3>Agent pays</h3><p>The agent pays small services from your allowance, call by call, never above the total you set.</p><code>transferFrom(owner, service, 0.02 USDC)</code></section>
-<section><div class="num">3</div><h3>Revoke anytime</h3><p>One signed transaction sets the allowance back to 0. Future payments through it fail.</p><code>approve(spender, 0) // revoke</code></section>
-</div>
-
-<section><p class="eyebrow">Proof</p><h2>Shown, not promised. <span class="live">● Live on Base</span></h2>
-<div class="cols">
-<div>Paid inside the limit<div class="big">0.10 <small>test USDC</small></div><p>Exact-limit payment completed in the practice demo.</p></div>
-<div>Over the limit<div class="big">+0.01 <small>refused</small></div><p>The extra spend was rejected before sending — not sent onchain.</p></div>
-<div>Agent payment sample<div class="big">0.02 <small>of 0.40</small></div><p>One data call paid, 0.38 left. <a href="https://sepolia.basescan.org/tx/0x804ae3614b59e033495027c182fd25f4bf35212d32e4466c95aeb599b336f2c8">View transaction ↗</a></p></div>
-</div>
-<p class="warn">Honest label: those proof samples ran with play money on Base Sepolia. The agent itself is live on Base with a tiny cap you sign yourself. A fully autonomous agent and an official x402 server/facilitator are not claimed yet.</p>
-<p><a class="btn" href="agent.html">Set a limit</a><a class="btn btn2" href="explain.html#proof">Dated proof →</a><a class="btn btn2" href="https://basescan.org/address/0xc1bbc69f2867ceb2f8813ffc056dbb0bd63c2320">Agent on Basescan ↗</a></p>
-</section>
-
-<section><p class="eyebrow">Safety</p><h2>Worst case = the cap. Nothing more.</h2>
-<div class="cols">
-<div><h3>Exact total, onchain</h3><p>Base enforces the total amount you approved. The agent cannot raise its own limit.</p></div>
-<div><h3>Funds stay yours</h3><p>Money stays in your wallet until a payment is made. Blue Pocket never asks for your key or seed phrase.</p></div>
-<div><h3>Revoke to 0</h3><p>Revoke stops future payments through the allowance. It cannot undo a payment already made.</p></div>
-</div>
-<p class="warn">Stated plainly: destination filtering runs in the agent software — onchain, only the total cap is enforced. If the agent key leaked, the worst case is the remaining allowance. There is no daily reset: the cap ends when spent or revoked. Start with the smallest cap.</p>
-<p class="mono" style="background:#eef4ff;border-radius:12px;padding:16px">Agent spender on Base · 0xc1bbc69f2867ceb2f8813ffc056dbb0bd63c2320<br>USDC · 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913 · Base 8453</p>
-</section>
-
-<section><p class="eyebrow">Agent payments</p><h2>Small calls, small prices.</h2>
-<p>Agents buy data and services a few cents at a time. Example: a data call at <b>0.02 USDC</b> fits five times inside a <b>0.10 USDC</b> purse. The sixth call would pass the limit, so it is refused.</p>
-<p><a class="btn btn2" href="x402.html">See agent payments →</a><a class="btn btn2" href="try.html">Try with play money first →</a></p>
-</section>
-
-<section class="faq"><p class="eyebrow">FAQ</p><h2>Questions, answered plainly.</h2>
-<details><summary>Is Blue Pocket live?</summary><p>Yes — the agent is live on Base with a tiny cap (0.10, 0.40, or 1.00 USDC) that you sign yourself. Practice demos use play money on Base Sepolia and are labelled as such.</p></details>
-<details><summary>Can the agent spend more than my limit?</summary><p>No. Payments through the allowance may add up to the exact total you approved, never beyond it, and the agent cannot raise the cap.</p></details>
-<details><summary>Does the limit refill every day?</summary><p>No. There is no daily reset. The cap is a total that ends when it is spent or when you revoke it to 0.</p></details>
-<details><summary>What if the agent key leaks?</summary><p>The worst case is the remaining allowance — that is the point of a small purse. Destination filtering is in software; onchain only the total is enforced, so keep the cap tiny.</p></details>
-<details><summary>Do you hold my keys or funds?</summary><p>No. Funds stay in your wallet, and Blue Pocket never asks for a private key or seed phrase. Anyone who does is not us.</p></details>
-<details><summary>Is there a Blue Pocket token?</summary><p>No token has been launched and there is no official contract address. Anyone selling one today is fake.</p></details>
-</section>
-
-<section><h2>Built in public on Base.</h2><p>Code, proof, and roadmap are open. Read them before you trust a single cent to the purse.</p>
-<p><a class="btn" href="https://github.com/imzazeth/blue-pocket">GitHub ↗</a><a class="btn btn2" href="https://x.com/GetBluePocket">Follow @GetBluePocket ↗</a></p></section>
-
-<footer>© 2026 Blue Pocket agent — live on Base · Small purse. Hard limit. · <a href="agent.html">Next: Set a limit →</a></footer>
-</main></div><script src="header.js" defer></script></body></html>
+<div class="layout"><aside><p class="eyebrow side-label">Your agent</p>
+<a href="explain.html">How it works</a>
+<div class="submenu"><a href="explain.html#safety" class="sub">Safety</a><a href="explain.html#proof" class="sub">Proof</a></div>
+<a href="agent.html">Set a limit <span class="live">Live on Base</span></a>
+<a href="x402.html">Agent payments</a>
+<p class="eyebrow side-label liveproof">Live proof</p>
+<a href="try.html">Simulator</a>
+<a href="spend.html">Payment history</a>
+<section class="side-card"><b>Built on Base</b><p>A small purse for your AI agent, with one exact limit.</p><a href="explain.html#proof">View proof →</a></section></aside><main><section class="hero"><p class="eyebrow">Live on Base</p><h1>Small purse. Hard limit.</h1>
+<p>Give your AI agent a small purse, not your whole wallet. One exact USDC limit on Base. The agent pays small service calls inside that limit and cannot pass it. Revoke anytime.</p>
+<p><a class="btn" href="agent.html">Set a limit →</a><a class="btn btn2" href="x402.html">See agent payments →</a></p></section>
+<section><p class="eyebrow">The problem</p><h2>Agents can pay now. Who sets the limit?</h2>
+<p>An agent with your main wallet can spend without a ceiling. Blue Pocket separates the purse from the wallet: the owner approves one exact total, and every payment is checked against what remains.</p></section>
+<section><p class="eyebrow">How it works</p><h2>Three steps</h2><div class="cols">
+<div><div class="big">1</div><p><b>Set the cap.</b> Choose exactly 0.10, 0.40, or 1.00 USDC. Never unlimited.</p></div>
+<div><div class="big">2</div><p><b>Agent pays inside it.</b> Small x402 service calls, price checked before paying.</p></div>
+<div><div class="big">3</div><p><b>Revoke anytime.</b> Approve 0 and the purse closes.</p></div></div></section>
+<section><p class="eyebrow">Live on Base · 8453</p><h2>Your cap, right now</h2>
+<p>Read live from Base mainnet. Connect the owner wallet to see its allowance.</p>
+<div class="row"><span>Owner wallet</span><span class="mono" id="lpOwner">connect owner wallet</span></div>
+<div class="row"><span>Allowance owner → agent</span><span class="mono" id="lpAllow">—</span></div>
+<div class="row"><span>Owner USDC balance</span><span class="mono" id="lpOwnerBal">—</span></div>
+<div class="row"><span>Agent USDC balance</span><span class="mono" id="lpAgentBal">reading…</span></div>
+<p>Agent wallet <span class="mono">0xc1bbc69f2867ceb2f8813ffc056dbb0bd63c2320</span> · Native USDC <span class="mono">0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913</span>. Never unlimited. No daily reset — the cap is a total until you revoke or approve again.</p></section><section id="pay-history"><p class="eyebrow">Payment history</p><h2>Every payment, on the record.</h2>
+<div class="row"><span>Cap approved — exactly 0.10 USDC, owner to agent</span><a href="https://basescan.org/tx/0x78dcf1c37a64d76a0478f460415225c8d70e1df4959ba5ff2f40ec8ba7c28bbc">View transaction ↗</a></div>
+<div class="row"><span>First real payment — 0.002 USDC, Weather forecast, 26 Dec 2026, via Coinbase Wallet MCP approval mode</span><a href="https://basescan.org/tx/0xd0ed9cf02809b0ac8be120e8a29fcc1c9bd681a87d150cad30109b84c81c00f6">View transaction ↗</a></div>
+<p class="mono">Payment hash: 0xd0ed9cf02809b0ac8be120e8a29fcc1c9bd681a87d150cad30109b84c81c00f6</p></section><section id="safety"><p class="eyebrow">Safety</p><h2>Honest limits</h2>
+<p>Onchain, Blue Pocket enforces one thing: the total native-USDC allowance you approve. It does not enforce destination or a daily reset. Endpoint filtering is agent software, so a leaked agent key can lose at most the remaining allowance. The agent cannot raise its own limit. Revoke means approving 0; it does not undo past payments.</p>
+<p class="warn">The agent is not autonomous yet. Today, payments run in approval mode: you approve each transaction yourself. No token exists.</p></section>
+<section><p class="eyebrow">FAQ</p><h2>Questions</h2>
+<details><summary>Is Blue Pocket live?</summary><p>Yes. An exact 0.10 USDC cap is live on Base, and the first real payment of 0.002 USDC is recorded above. The agent is not autonomous yet; payments run with your approval each time.</p></details>
+<details><summary>What is the worst case?</summary><p>The remaining allowance. Nothing beyond the exact total you approved can move through that approval.</p></details>
+<details><summary>Is there a token?</summary><p>No. No token exists.</p></details></section>
+<footer>Blue Pocket · Small purse. Hard limit. · Live on Base (8453) · No token exists.</footer></main></div><script src="header.js"></script><script src="live-proof.js"></script></body></html>

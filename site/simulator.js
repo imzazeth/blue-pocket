@@ -1,0 +1,3 @@
+(function(){var left=10,calls=0;function r(m){document.getElementById('simLeft').textContent=(left/100).toFixed(2)+' USDC';document.getElementById('simCalls').textContent=calls;document.getElementById('simBar').style.width=(left*10)+'%';if(m)document.getElementById('simMsg').textContent=m;}
+document.getElementById('simPay').addEventListener('click',function(){if(left>=2){left-=2;calls++;r('Paid 0.02 inside the cap.');}else{r('Rejected before sending: the hard limit is used up.');}});
+document.getElementById('simReset').addEventListener('click',function(){left=10;calls=0;r('Reset. Cap 0.10 USDC.');});r();})();
