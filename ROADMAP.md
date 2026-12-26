@@ -12,7 +12,15 @@ is **no daily reset** or automatic refill. When the approved total is
 used up or revoked, spending stops. More spending needs a new user
 approval.
 
-## Done
+## Done — Mainnet V2
+
+- **26 Dec 2026** — Website Mainnet V2 live on Base mainnet (8453),
+  exact 0.10 USDC cap, first real payment 0.002 USDC via Coinbase
+  Wallet MCP approval mode, hash recorded in `PROOF.md`.
+- **Next** — one payment spent inside the Blue Pocket cap itself,
+  then autonomous agent steps with proof at each step.
+
+## Earlier
 
 - **19 Dec 2026** — The agent woke up, checked Base live, and made its
   first test payment on Base Sepolia (testnet).
@@ -51,24 +59,19 @@ approval.
 
 ## Next, no promised dates
 
-1. **Recorded proof run** — repeat the exact-allowance test on Base
-   Sepolia and record everything: approve hash, pay hash, amounts,
-   public addresses, explorer links, the over-limit attempt and its
-   result, and the revoke hash. Checklist in `PROOF.md`.
-2. **Revoke old test allowances** — any earlier test allowance that is
-   no longer needed gets revoked by the owner in their own wallet.
-3. **Micropayment inside the allowance** — tiny testnet payments per
-   request (x402), always inside the one exact approved total.
+1. **Payment inside the cap** — one real service payment spent from
+   the exact 0.10 USDC allowance itself, hash recorded in `PROOF.md`.
+2. **Revoke proof on mainnet** — revoke to 0, verify allowance = 0,
+   record the hash.
+3. **Autonomous steps** — agent pays without per-call approval,
+   inside the same hard limit, proof at each step.
 4. **First real users** — honest numbers, even the zeros.
 5. **Builder Grant readiness** — proof first, application when the
    proof is strong enough.
-6. **Mainnet decision last** — mainnet is not live and is not claimed
-   ready. It needs a separate security review and an explicit owner
-   decision. No token, no contract address, and no launch date today.
 
 ## Safety rules that never change
 
-- Testnet before mainnet. Play money before real money.
+- Tiny exact cap first. Real money only inside the cap.
 - No private keys or seed phrases in code, chat, or this repo.
 - Every approval is made by the user in their own wallet, for an
   exact amount, with an exact preview first.

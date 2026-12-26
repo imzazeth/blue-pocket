@@ -1,4 +1,4 @@
-<p align="center"><img src="logo.png" alt="Blue Pocket logo" width="240"></p>
+<p align="center"><img src="site/logo.png" alt="Blue Pocket logo" width="240"></p>
 
 # Blue Pocket
 
@@ -8,45 +8,45 @@ Blue Pocket gives an AI agent a small purse on Base with an exact,
 owner-approved allowance, so the agent can pay for tiny things without
 risking the whole wallet.
 
+## Status — Mainnet V2 live
+
+- Live on Base mainnet (8453): https://getbluepocket.pages.dev
+- Exact cap live: **0.10 USDC total**, owner
+  `0xeb0b24f85675204b8F33cF022EF2664f0DF5A519` → agent
+  `0xc1bbc69f2867ceb2f8813ffc056dbb0bd63c2320`. Never unlimited.
+- First real payment: **0.002 USDC** for a Weather forecast,
+  26 Dec 2026, via Coinbase Wallet MCP approval mode.
+  Hash: [0xd0ed9cf02809b0ac8be120e8a29fcc1c9bd681a87d150cad30109b84c81c00f6](https://basescan.org/tx/0xd0ed9cf02809b0ac8be120e8a29fcc1c9bd681a87d150cad30109b84c81c00f6)
+- Honest limits: that payment was approved by the owner and was not
+  spent inside the Blue Pocket cap. A fully autonomous agent and an
+  official x402 server/facilitator are not claimed yet.
+- X: https://x.com/GetBluePocket
+- **No token launched.** No official contract address. Anyone selling
+  a Blue Pocket token is not Blue Pocket.
+- Earlier practice history is recorded in [`PROOF.md`](PROOF.md).
+
 ## What "hard limit" means here — honestly
 
 - The owner approves **one exact total allowance** in their own wallet
-  in the browser demo (for example, 0.10 test USDC in total).
+  (0.10, 0.40, or 1.00 USDC).
 - That allowance is a **total cap, not a daily limit**. There is **no
   daily reset** and no automatic refill. When the approved total is
   used up, spending stops.
 - A new allowance needs a **new approval by the user** in their own
   wallet. Blue Pocket never approves on the user's behalf.
 - The owner can revoke the allowance; after revocation, spending stops.
+- Onchain enforces the total allowance, not the destination.
+  Endpoint filtering is agent software, so a leaked agent key can lose
+  at most the remaining allowance.
 
-## Status
+## Repository structure
 
-Live on Base with a tiny cap. Proof in public. A fully autonomous
-agent and an official x402 server/facilitator are not claimed yet.
-
-- Website: https://getbluepocket.pages.dev
-- X: https://x.com/GetBluePocket
-- Public repository: https://github.com/imzazeth/blue-pocket
-- Builder Code test transaction verified on Base Sepolia — see
-  [`PROOF.md`](PROOF.md).
-- Browser demo (testnet): the user connects their own wallet and
-  approves the exact allowance themselves. Nothing is signed for them.
-  On 23 Dec 2026 a 0.10 test USDC exact allowance was approved, a
-  payment inside it succeeded, and an extra 0.01 attempt in
-  simulation was rejected. The pay hash is recorded in
-  [`PROOF.md`](PROOF.md); the approve hash was not recorded.
-- Website (24 Dec 2026): light one-system design, one uniform menu
-  (try testnet, x402 demo, plain words, GitHub), and a live proof
-  panel on Base Sepolia with filters. `site/` in this repository
-  mirrors the deployed site files exactly (14 files, including
-  `live-tx.js`), including the exact-allowance demo and the
-  x402-style browser demo, where the user approves every payment —
-  an autonomous agent paying on its own is not live. A tiny exact cap is live on Base mainnet (see below); the next
-  proof is one real agent payment inside the cap with owner and
-  agent as separate wallets.
-- Agent + x402 server (testnet): see `agent-x402/` in this repository.
-- **No token launched.** No official contract address. Anyone selling a
-  Blue Pocket token is not Blue Pocket.
+- `site/` — the deployed website, Mainnet V2, 21 files.
+- `docs/` — how it works and safety, in plain words.
+- `examples/x402-shop/` — local x402 example shop.
+- `agent-x402/` — local agent + x402 server work.
+- `PROOF.md` — every recorded hash, oldest to newest.
+- `ROADMAP.md` — what is done and what is next.
 
 ## Why x402
 
@@ -54,12 +54,6 @@ x402 lets a service answer "payment required" (HTTP 402) and lets an
 agent pay a tiny amount per call. Agents paying tiny amounts again and
 again need a purse that cannot be emptied by a bug, a loop, or a bad
 prompt. Blue Pocket is that small purse with a hard limit.
-
-Our local example in `examples/x402-shop/` sells example data for
-$0.02 per call. The buyer agent pays call by call, warns as its purse
-runs low, and the call that would pass its exact hard limit is refused
-before paying. Local simulation, clearly labeled — not onchain, no
-real money.
 
 ## How it works
 
@@ -73,7 +67,7 @@ real money.
 
 ## Safety
 
-- Testnet before mainnet. Play money before real money.
+- Tiny exact cap first. Real money only inside the cap.
 - No private keys or seed phrases in this repo, ever.
 - Simulations in this repo are labeled as simulations. They are not
   onchain payments and not investment advice.
@@ -86,7 +80,7 @@ real money.
 - [`docs/safety.md`](docs/safety.md) — safety rules
 - [`PROOF.md`](PROOF.md) — dated proof, with honest gaps
 - [`ROADMAP.md`](ROADMAP.md) — dated roadmap
-- `agent-x402/` — agent + x402-style server (Base Sepolia testnet)
+- `agent-x402/` — local agent + x402-style server work
 - `examples/x402-shop/` — local x402 example shop and buyer agent
   (simulation)
 - `site/` — the deployed website files, mirrored exactly
@@ -123,20 +117,17 @@ a leaked agent key can lose at most the remaining allowance.
 4. The service verifies payment and returns the data. The
    transaction hash is recorded as proof.
 
-Current status: the browser sample and local server demonstrate this
-flow with play money on Base Sepolia (chain ID 84532, test USDC
-`0x036CbD53842c5426634e7929541eC2318f3dCF7e`). The official
-Coinbase x402 facilitator is not wired up yet, and no autonomous
-agent payment on mainnet is claimed until its hash is recorded.
+Current status: first real payment recorded on Base mainnet
+(0.002 USDC, approval mode, hash above). The official Coinbase
+x402 facilitator is not wired up yet, and no autonomous agent
+payment is claimed until its hash is recorded. Practice history
+is in `PROOF.md`.
 
 ## Verify a recorded hash on Basescan
 
-1. Open the hash link, for example the recorded x402 sample payment
-   on Base Sepolia:
-   https://sepolia.basescan.org/tx/0x804ae3614b59e033495027c182fd25f4bf35212d32e4466c95aeb599b336f2c8
-2. Check **Status: Success** and the network matches the claim
-   (Base mainnet 8453 for live claims, Base Sepolia 84532 for
-   practice samples — never mix them).
+1. Open the hash link, for example the first real payment:
+   https://basescan.org/tx/0xd0ed9cf02809b0ac8be120e8a29fcc1c9bd681a87d150cad30109b84c81c00f6
+2. Check **Status: Success** and the network is Base mainnet 8453.
 3. Check the token contract is the native USDC address above
    (mainnet) and the amount is inside the stated cap.
 4. Check the sender/recipient addresses match the wallets named
@@ -164,17 +155,16 @@ Secrets never belong in this repository or in frontend variables:
 
 ## Network config
 
-| Setting | Live | Practice |
-| --- | --- | --- |
-| Network | Base mainnet | Base Sepolia |
-| Chain ID | 8453 | 84532 |
-| Token | native USDC `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` | test USDC `0x036CbD53842c5426634e7929541eC2318f3dCF7e` |
-| Explorer | https://basescan.org | https://sepolia.basescan.org |
-| Money | real, tiny cap first | play money only |
+| Setting | Live |
+| --- | --- |
+| Network | Base mainnet |
+| Chain ID | 8453 |
+| Token | native USDC `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` |
+| Explorer | https://basescan.org |
+| Money | real, tiny cap first |
 
-If a wallet shows any network other than the one on the page, stop
-and switch networks before signing. Live and practice values must
-never be mixed.
+If a wallet shows any network other than Base, stop and switch
+before signing.
 
 ## Security notes
 
@@ -193,10 +183,3 @@ never be mixed.
 - Verify every recorded hash on Basescan before trusting a claim:
   status, network, token contract, amount, and both addresses.
 
-## Mainnet V2 — 27 Dec 2026
-
-Site: https://getbluepocket.pages.dev/ — Mainnet V2 live, no testnet wording anywhere.
-
-- Exact cap live on Base (8453): 0.10 USDC, owner `0xeb0b24f85675204b8F33cF022EF2664f0DF5A519` → agent `0xc1bbc69f2867ceb2f8813ffc056dbb0bd63c2320`.
-- First real payment: 0.002 USDC for a Weather forecast, 26 Dec 2026, via Coinbase Wallet MCP approval mode. Hash: [0xd0ed9cf02809b0ac8be120e8a29fcc1c9bd681a87d150cad30109b84c81c00f6](https://basescan.org/tx/0xd0ed9cf02809b0ac8be120e8a29fcc1c9bd681a87d150cad30109b84c81c00f6)
-- Honest limits: that payment was not inside the Blue Pocket cap; the agent is not autonomous yet; the Wallet MCP daily limit is not set (approval mode). Hard limit only, never unlimited.
