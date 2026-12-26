@@ -1,28 +1,21 @@
 # Safety rules
 
-- **Testnet before mainnet, always.** Mainnet is not live and is not
-  claimed ready. It needs a separate security review and an explicit
-  owner decision first.
-- **Exact allowance, approved by the user.** In the browser demo the
-  user connects their own wallet and approves one exact total amount
-  themselves. Blue Pocket never signs, approves, or spends from the
-  user's wallet on their behalf.
+- **Live on Base mainnet, tiny cap first.** Exact 0.10 USDC cap is
+  live; bigger caps need a new owner approval.
+- **Exact allowance, approved by the user.** The owner connects
+  their own wallet and approves one exact total amount themselves.
+  Blue Pocket never signs, approves, or spends on their behalf.
+  Never unlimited.
 - **No daily reset.** The allowance is the approved total, not a
-  per-day amount. There is no automatic refill. More spending needs a
-  new user approval.
-- **Revoke stops spending.** The owner can revoke the allowance at
-  any time. Old test allowances that are no longer needed should be
-  revoked by the owner in their own wallet.
-- Never put a private key or seed phrase in code, chat, or this repo.
-  Secrets live in environment variables or a secrets manager, never
-  in git. A testnet agent wallet must never hold mainnet funds.
-- Every approval gets an exact preview first: network, token, exact
-  amount, and who the spender is. If the preview does not match, do
-  not sign.
-- Simulations are labeled as simulations. A simulation is not proof
-  of an onchain payment, and observed-but-unrecorded test results are
-  labeled as such in `PROOF.md` — never upgraded into "verified"
-  claims without transaction hashes.
-- **No token.** No Blue Pocket token has been launched and there is no
-  official contract address. Anyone selling one is not Blue Pocket.
-- Nothing here is investment advice.
+  per-day amount. No automatic refill.
+- **Revoke stops spending.** `approve(spender, 0)`, verified by
+  reading allowance = 0.
+- **Honest worst case.** Onchain enforces the total, not the
+  destination. Endpoint filtering is agent software, so a leaked
+  agent key can lose at most the remaining allowance.
+- **No secrets in this repo.** No private keys or seed phrases,
+  ever. Anyone asking for them is not Blue Pocket.
+- **No token.** No official contract address.
+- **Verify proof yourself.** Every hash in [`../PROOF.md`](../PROOF.md)
+  can be checked on Basescan: status, network 8453, token, amount,
+  both addresses.
