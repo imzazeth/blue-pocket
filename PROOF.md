@@ -7,96 +7,73 @@ anyone can check. Where evidence is missing, it says so plainly.
 Nothing here is upgraded into a stronger claim than the evidence
 supports.
 
-Everything below is **Base Sepolia testnet** unless stated otherwise.
-No token has been launched. Mainnet is not live.
+No token has been launched. There is no official contract address.
 
-## 1. Builder Code test transaction — 21 Dec 2026 ✅ verifiable
+## 1. Live on Base — exact 0.10 USDC cap ✅ allowance recorded
 
-- Network: Base Sepolia (testnet)
+- Network: Base mainnet, chain ID 8453
+- Token: native USDC `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`
+- Owner wallet: `0xeb0b24f85675204b8f33cf022ef2664f0df5a519`
+- Agent spender wallet: `0xc1bbc69f2867ceb2f8813ffc056dbb0bd63c2320`
+- Owner and agent are separate wallets.
+- Approval transaction (block 75157615):
+  [`0x78dcf1c37a64d76a0478f460415225c8d70e1df4959ba5ff2f40ec8ba7c28bbc`](https://basescan.org/tx/0x78dcf1c37a64d76a0478f460415225c8d70e1df4959ba5ff2f40ec8ba7c28bbc)
+- Allowance read back on 26 Dec 2026: exactly **0.10 USDC** total.
+  This is a total cap, not a daily limit. There is no daily reset.
+- Honest status: no paid service call inside this mainnet cap has
+  been recorded yet, and no revoke has been recorded yet. The next
+  proof is one real payment inside the cap, with its hash recorded
+  here, followed by the remaining allowance read back from chain.
+- Onchain enforces only the total USDC allowance, not the
+  destination. Endpoint filtering runs in agent software, so a leaked
+  agent key can lose at most the remaining allowance. The spender
+  cannot raise its own limit. Revoke is `approve(spender, 0)`.
+
+## 2. Practice proof on Base Sepolia — 23 Dec 2026 ✅ hashes recorded
+
+Play money only. These samples are not mainnet proof.
+
+- Test USDC: `0x036CbD53842c5426634e7929541eC2318f3dCF7e`
+- Approve exact 0.10 test USDC:
+  [`0x5abd3e606ae21e8231cf53efeb992c21530a934532e32dbb7b9296eb4b6334eb`](https://sepolia.basescan.org/tx/0x5abd3e606ae21e8231cf53efeb992c21530a934532e32dbb7b9296eb4b6334eb)
+- Pay 0.10 test USDC inside that limit:
+  [`0xbd13ec2bc03018c72734be0064eeec6498b220fa8be61578223359995ea07f61`](https://sepolia.basescan.org/tx/0xbd13ec2bc03018c72734be0064eeec6498b220fa8be61578223359995ea07f61)
+- Extra 0.01 attempt: rejected in simulation before sending. It was
+  not an onchain over-limit transaction, and no hash exists for it.
+
+### x402 browser sample — 0.02 inside 0.40
+
+- Approve exact 0.40 test USDC:
+  [`0xc8e5110f9028e41a97cda5794ba25d2e3fcc35f02034c20160767f56c21d78c2`](https://sepolia.basescan.org/tx/0xc8e5110f9028e41a97cda5794ba25d2e3fcc35f02034c20160767f56c21d78c2)
+- Pay 0.02 test USDC, 0.38 left:
+  [`0x804ae3614b59e033495027c182fd25f4bf35212d32e4466c95aeb599b336f2c8`](https://sepolia.basescan.org/tx/0x804ae3614b59e033495027c182fd25f4bf35212d32e4466c95aeb599b336f2c8)
+- Honest label: browser-run HTTP 402 challenge with sample data, no
+  public server/facilitator yet, not autonomous-agent proof.
+
+## 3. Builder Code test transaction — 21 Dec 2026 ✅ verifiable
+
+- Network: Base Sepolia
 - Transaction:
   [`0x63997c2b515ebc6a32a4295e2e77ea15607670588a9c3cf3187471a8c185329f`](https://sepolia.basescan.org/tx/0x63997c2b515ebc6a32a4295e2e77ea15607670588a9c3cf3187471a8c185329f)
-- Explorer: https://sepolia.basescan.org/tx/0x63997c2b515ebc6a32a4295e2e77ea15607670588a9c3cf3187471a8c185329f
-- What it proves: a real testnet transaction was sent and succeeded
-  with the project's Builder Code attribution.
 
-## 2. Exact-allowance browser demo test — 23 Dec 2026 ✅ pay hash recorded
+## 4. Local simulations ✅ labeled simulation
 
-What was done, honestly:
-
-- The user approved an **exact allowance of 0.10 test USDC** in their
-  own wallet in the browser demo. This is a total cap — **not a daily
-  limit, and there is no daily reset**.
-- A payment **inside** that allowance succeeded.
-- An **extra 0.01 attempt in simulation was rejected** — the limit
-  check refused to go past the approved total. Note: this extra
-  attempt was a simulation check, **not** an onchain over-limit
-  transaction, and it is not claimed as one.
-- Pay transaction:
-  [`0xbd13ec2bc03018c72734be0064eeec6498b220fa8be61578223359995ea07f61`](https://sepolia.basescan.org/tx/0xbd13ec2bc03018c72734be0064eeec6498b220fa8be61578223359995ea07f61)
-- ⚠️ **The approve transaction hash was not recorded.** It is not
-  listed here because inventing or guessing it would be dishonest.
-- x402-style browser demo (24 Dec 2026): 0.02 test USDC paid inside
-  a 0.40 limit, 0.38 left. Pay transaction:
-  [`0x804ae3614b59e033495027c182fd25f4bf35212d32e4466c95aeb599b336f2c8`](https://sepolia.basescan.org/tx/0x804ae3614b59e033495027c182fd25f4bf35212d32e4466c95aeb599b336f2c8)
-  Honest label: browser-run HTTP 402 challenge with sample data, no
-  public server/facilitator yet, not autonomous-agent proof. Its
-  approve hash was not recorded either.
-
-## 3. Website state — 24 Dec 2026 ✅ checkable in this repo
-
-- Light one-system design and one uniform menu (try testnet,
-  x402 demo, plain words, GitHub) — see `site/`, which mirrors the
-  deployed site files exactly (14 files), including the
-  exact-allowance demo (`site/spend.html`, `site/try.html`), the
-  x402-style browser demo (`site/x402.html`), and the live proof
-  panel (`site/live-tx.js`, read-only public Base Sepolia data).
-- In those demos the user approves every payment in their own
-  wallet. An autonomous agent paying on its own is **not live**, and
-  the pages say so. No mainnet claim, no token, no contract address.
-
-## 4. Local x402 simulation ✅ labeled simulation
-
-- `examples/x402-shop/` — example shop ($0.02 per call) and buyer
-  agent with an exact $0.10 hard limit. Paid calls succeed until the
-  limit is exactly used; the next call is refused **before** paying;
-  replayed payment proofs are rejected. Automated tests included.
-- This is a **local simulation**: no wallet, no real money, not
-  onchain. It proves the limit logic, not an onchain payment.
+- `examples/x402-shop/` — example shop and buyer agent with an exact
+  hard limit. Paid calls succeed until the limit is exactly used; the
+  next call is refused before paying; replayed payment proofs are
+  rejected. Local simulation only: no wallet, no real money, not
+  onchain.
+- Agent decision-engine dry run (25 Dec 2026): exact 0.10 cap, 0.02
+  tasks, five payments inside the cap, the sixth stops itself, and
+  revoke keeps it stopped. 11/11 tests passed. No network, key,
+  signature, or transaction was used. This proves the decision logic,
+  not an autonomous agent live onchain.
 
 ## Not proven yet
 
-- A fully recorded onchain run: approve → pay inside the allowance →
-  over-limit attempt → revoke, with every hash published.
-- Onchain rejection of an over-limit spend (so far only the
-  simulation check above).
-- Anything on mainnet. Mainnet is not live and is not claimed ready.
-- Any token. No token has been launched; there is no official
-  contract address.
-
-## Checklist for the next recorded run
-
-Do this on Base Sepolia, and record **every** item before claiming
-proof:
-
-- [ ] Date and time of the run, and the exact allowance amount
-      approved (total cap, no daily reset).
-- [ ] Public owner address and public spender/agent address
-      (addresses only — never keys or seed phrases).
-- [ ] Approve transaction hash + Base Sepolia explorer link.
-- [ ] Pay transaction hash + explorer link, with the exact amount
-      paid inside the allowance.
-- [ ] Over-limit attempt: exact amount attempted, how it was
-      attempted (onchain or simulation — label it correctly), and
-      the result (rejected / reverted), with hash or screenshot if
-      onchain. (23 Dec pattern: pay inside the allowance, then an
-      extra 0.01 simulation attempt rejected.)
-- [ ] Remaining allowance after the payment, read back from chain or
-      wallet, showing it equals allowance minus paid.
-- [ ] Revoke transaction hash + Base Sepolia explorer link.
-- [ ] After revoke: one more spend attempt in simulation, showing
-      it is rejected now that the allowance is gone. Label it as a
-      simulation check, not an onchain transaction.
-- [ ] Screenshots of the browser demo steps (no seed phrase, no
-      private key, no personal data visible).
-- [ ] Update this file, `README.md`, and `ROADMAP.md` with the
-      recorded hashes — only what the explorer actually shows.
+- One real service payment inside the live mainnet cap, with hash and
+  remaining allowance recorded.
+- Revoke to 0 on mainnet, verified by reading allowance = 0.
+- Official x402 server/facilitator settlement.
+- A fully autonomous agent. Not claimed.
+- Any token. No token has been launched.
