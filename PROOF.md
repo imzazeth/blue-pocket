@@ -77,3 +77,11 @@ Play money only. These samples are not mainnet proof.
 - Official x402 server/facilitator settlement.
 - A fully autonomous agent. Not claimed.
 - Any token. No token has been launched.
+
+## Mainnet V2 — 27 Dec 2026
+
+Site: https://getbluepocket.pages.dev/ — Mainnet V2 live, no testnet wording anywhere.
+
+- Exact cap live on Base (8453): 0.10 USDC, owner `0xeb0b24f85675204b8F33cF022EF2664f0DF5A519` → agent `0xc1bbc69f2867ceb2f8813ffc056dbb0bd63c2320`.
+- First real payment: 0.002 USDC for a Weather forecast, 26 Dec 2026, via Coinbase Wallet MCP approval mode. Hash: [0xd0ed9cf02809b0ac8be120e8a29fcc1c9bd681a87d150cad30109b84c81c00f6](https://basescan.org/tx/0xd0ed9cf02809b0ac8be120e8a29fcc1c9bd681a87d150cad30109b84c81c00f6)
+- Honest limits: that payment was not inside the Blue Pocket cap; the agent is not autonomous yet; the Wallet MCP daily limit is not set (approval mode). Hard limit only, never unlimited.
