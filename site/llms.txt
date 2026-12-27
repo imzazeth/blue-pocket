@@ -1,0 +1,36 @@
+# Blue Pocket
+
+> Small purse. Hard limit. An AI agent on Base with an exact USDC cap the
+> owner signs themselves — never unlimited, revoke anytime. Blue Pocket
+> also runs its own x402 crypto services; agents pay per call on Base.
+
+Catalog version 2026-12-28. Live catalog (source of truth):
+https://blue-pocket-crypto.zazxbt.workers.dev/
+Full agent guide: https://getbluepocket.pages.dev/AGENTS.md
+Website: https://getbluepocket.pages.dev/
+
+## Services (Base mainnet eip155:8453, native USDC)
+
+- FREE: GET /guide — Coinbase Wallet / Base Account guide, no payment, no API key
+- 0.002 USDC: GET /prices?symbols=BTC,ETH — BTC, ETH, BRETT, DEGEN, AERO prices + 24h change
+- 0.002 USDC: GET /base — live Base block and gas
+- 0.002 USDC: GET /wallet?address=0x... — ETH/USDC balance + transaction count
+- 0.002 USDC: GET /token?symbol=BRETT — Base token price
+- 0.002 USDC: GET /coinbase?pair=BTC-USD — Coinbase spot price
+- 0.002 USDC: GET /news — coming soon; paid call refused charged:false until live
+
+Endpoint: https://blue-pocket-crypto.zazxbt.workers.dev/
+payTo: 0xeb0b24f85675204b8F33cF022EF2664f0DF5A519
+Asset: 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913
+
+## Rules
+
+- Unpaid paid-route call returns HTTP 402 with exact terms and an
+  extensions.bazaar discovery block (parameters + example answer).
+- Pay, then repeat the GET with header X-Payment-Hash within 10 minutes.
+- Bad parameters: HTTP 400, charged:false, refusedBecause — refused free
+  before payment.
+- Failed answer: charged:false, payment hash not consumed, retry allowed
+  inside the window. One payment, one successful call.
+- Verify network, asset, payTo, and amount from the live 402. Never
+  unlimited. No token exists. Agent is not autonomous yet.

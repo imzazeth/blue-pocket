@@ -3,48 +3,60 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="Blue Pocket"><meta property="og:title" content="Agent payments — Blue Pocket live on Base">
 <meta property="og:description" content="Agent payments on Base inside an exact Blue Pocket hard limit. First real payment 0.002 USDC, 26 Dec 2026."><meta property="og:url" content="https://getbluepocket.pages.dev/x402">
 <meta property="og:image" content="https://getbluepocket.pages.dev/og.png"><meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Agent payments on Base inside an exact Blue Pocket hard limit. First real payment 0.002 USDC, 26 Dec 2026."><link rel="icon" href="favicon.png"><link rel="stylesheet" href="site.css"><style>
-.top{display:flex;align-items:center;gap:22px;padding:14px 26px;background:rgba(255,255,255,.92);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.top .brand{display:flex;gap:10px;align-items:center;font-weight:900;font-size:20px;color:var(--navy);text-decoration:none}
-.top .brand img{width:36px;height:36px;border-radius:10px}
-.top nav{margin-left:auto;display:flex;gap:22px;align-items:center}.top nav a{color:var(--navy);text-decoration:none;font-weight:700}
-.hero{background:linear-gradient(135deg,#041a4d,#0052FF);color:#fff;border-radius:24px;padding:40px clamp(22px,5vw,48px);margin:18px 0}
-.hero h1{color:#fff!important;text-shadow:none}.hero p{max-width:640px}
-.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.row{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.warn{background:#fff7e0;border:1px solid #f0d48a;border-radius:14px;padding:16px}
-details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:10px 0}
-summary{font-weight:800;cursor:pointer;color:var(--navy)}
-input[type=range]{width:100%}
-</style></head>
+<meta name="description" content="Agent payments on Base inside an exact Blue Pocket hard limit. First real payment 0.002 USDC, 26 Dec 2026."><link rel="icon" href="favicon.png"><link rel="stylesheet" href="site.css"></head>
 <body><header class="top"><a class="brand" href="index.html"><img src="logo.png" alt="Blue Pocket logo">Blue Pocket</a>
-<nav><a href="explain.html">How it works</a><a href="agent.html">Set a limit</a><a href="x402.html">Agent payments</a><a href="explain.html#safety">Safety</a><a href="explain.html#proof">Proof</a><a href="https://github.com/imzazeth/blue-pocket">GitHub ↗</a><button class="btn" type="button" id="headerConnect">Connect Wallet</button></nav></header>
-<div class="layout"><aside><p class="eyebrow side-label">Your agent</p>
-<a href="explain.html">How it works</a>
-<div class="submenu"><a href="explain.html#safety" class="sub">Safety</a><a href="explain.html#proof" class="sub">Proof</a></div>
-<a href="agent.html">Set a limit <span class="live">Live on Base</span></a>
-<a href="x402.html" class="on" aria-current="page">Agent payments</a>
-<p class="eyebrow side-label liveproof">Live proof</p>
-<a href="try.html">Simulator</a>
-<a href="spend.html">Payment history</a>
-<section class="side-card"><b>Built on Base</b><p>A small purse for your AI agent, with one exact limit.</p><a href="explain.html#proof">View proof →</a></section></aside><main><section class="hero"><p class="eyebrow">Agent payments · Live on Base</p><h1>Agent payments. Small exact limit.</h1>
+<nav><a href="explain.html">How it works</a><a href="agent.html">Set a limit</a><a href="x402.html" aria-current="page">Agent payments</a><a href="explain.html#safety">Safety</a><a href="explain.html#proof">Proof</a><a href="https://github.com/imzazeth/blue-pocket">GitHub ↗</a></nav><button class="btn" type="button" id="headerConnect">Connect Wallet</button></header>
+<div class="layout"><main><section class="hero"><p class="eyebrow">Agent payments · Live on Base</p><h1>Agent payments. Small exact limit.</h1>
 <p>The agent pays small x402 service calls inside an exact hard limit you choose. First real payment: <b>0.002 USDC</b> for a Weather forecast on Base, 26 Dec 2026. When the limit is used up, the next call is rejected before sending.</p></section>
 <section><p class="eyebrow">Live on Base · 8453</p><h2>Your cap, right now</h2>
-<p>Read live from Base mainnet. Connect the owner wallet to see its allowance.</p>
-<div class="row"><span>Owner wallet</span><span class="mono" id="lpOwner">connect owner wallet</span></div>
+<p>Read live from Base mainnet — public numbers, no wallet needed to look. Connect only when you are ready to sign.</p>
+<p class="lp-updated" id="lpUpdated">Reading live from Base…</p>
+<div class="row"><span>Owner wallet (public)</span><span class="mono" id="lpOwner">reading…</span></div>
+<div class="row"><span>Connected wallet</span><span class="mono" id="lpConnected">not connected — browsing is free</span></div>
 <div class="row"><span>Allowance owner → agent</span><span class="mono" id="lpAllow">—</span></div>
 <div class="row"><span>Owner USDC balance</span><span class="mono" id="lpOwnerBal">—</span></div>
 <div class="row"><span>Agent USDC balance</span><span class="mono" id="lpAgentBal">reading…</span></div>
 <p>Agent wallet <span class="mono">0xc1bbc69f2867ceb2f8813ffc056dbb0bd63c2320</span> · Native USDC <span class="mono">0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913</span>. Never unlimited. No daily reset — the cap is a total until you revoke or approve again.</p></section>
-<section><p class="eyebrow">How a payment runs today</p><h2>Approval mode</h2>
-<p>Payments currently run through Coinbase Wallet MCP in approval mode: the exact service, price, and receiver are shown, and you approve each transaction yourself. The agent wallet holds 0.16 USDC. A daily spending limit is not set yet — that setting is not available on this account — so no payment moves without your approval. The agent is not autonomous yet.</p>
-<div class="row"><span>Agent wallet (Wallet MCP)</span><span class="mono">0x1B5354Fc33053F924F27338D7bBB0AC27B200E44</span></div>
+<section id="execute"><p class="eyebrow">Execute a payment</p><h2>Pay agent, inside the cap.</h2>
+<p>This is the execution desk: find our own crypto service, check the exact preview against the live cap, then pay inside the limit. Price and receiver are shown before any approval — mismatch means stop. Browse, search and preview without a wallet; connect only at Step 3, when you sign.</p>
+<p class="step">Step 1 · Find a service</p>
+<div class="searchbar"><input id="svcQuery" type="search" value="" placeholder="Search crypto, Base, Coinbase, wallet…" aria-label="Service search"><button class="btn" type="button" id="svcSearch">Search services</button></div>
+<div id="svcResults"><p>Loading verified services…</p></div>
+<div id="pay-preview"><p class="step">Step 2 · Exact preview</p>
+<div class="row"><span>Service</span><b id="pvService">—</b></div>
+<div class="row"><span>Endpoint</span><span class="mono" id="pvEndpoint">—</span></div>
+<div class="row"><span>Price</span><b id="pvPrice">—</b></div>
+<div class="row"><span>Receiver (payTo)</span><span class="mono" id="pvReceiver">—</span></div>
+<div class="row"><span>Network</span><span id="pvNetwork">—</span></div>
+<div class="row"><span>Asset</span><span class="mono" id="pvAsset">—</span></div>
+<div class="row"><span>Cap remaining (live)</span><b id="pvCapLeft">reading…</b></div>
+<div class="row"><span>Owner balance (live)</span><b id="pvOwnerBal">reading…</b></div></div>
+<p class="step">Step 3 · Pay — real execution</p>
+<p>Connect the <b>agent wallet</b> <span class="mono">0xc1bbc69f2867ceb2f8813ffc056dbb0bd63c2320</span> at the top. The agent signs one exact transfer inside the cap; you review the preview and sign in your own wallet. Fund the owner, and this desk runs.</p>
+<p><button class="btn" type="button" id="payBtn" disabled>Pay inside cap — checking live cap…</button></p>
+<p class="warn" id="payLockMsg">Reading the live cap and owner balance from Base mainnet…</p>
+<div id="payResult"></div><p>After payment, the hash and the new remaining cap appear here and in Payment history below, checkable on Basescan.</p></section>
+<section id="endpoint"><p class="eyebrow">Our service endpoint · Live</p><h2>Blue Pocket crypto catalog</h2>
+<p>Endpoint: <a class="mono" href="https://blue-pocket-crypto.zazxbt.workers.dev/">https://blue-pocket-crypto.zazxbt.workers.dev/</a></p>
+<p>Seven routes on Base: <span class="mono">/guide</span> is <b>FREE</b> (discovery route, no payment, no API key); <span class="mono">/prices · /base · /wallet · /token · /coinbase · /news</span> are 0.002 USDC per call. An unpaid paid call returns HTTP 402 with exact terms and a Bazaar discovery block; payTo is the Blue Pocket owner wallet. Bad parameters are refused free (400, charged:false) before payment, and a failed answer is not charged. Crypto news is coming soon and refuses paid calls uncharged until live. Agents: <a href="AGENTS.md">AGENTS.md</a> · <a href="llms.txt">llms.txt</a>.</p></section><section><p class="eyebrow">How a payment runs today</p><h2>Approval mode</h2>
+<p>Payments currently run through Coinbase Wallet MCP in approval mode: the exact service, price, and receiver are shown, and you approve each transaction yourself. A daily spending limit is not set yet — that setting is not available on this account — so no payment moves without your approval. The agent is not autonomous yet.</p>
 <div class="row"><span>Balance</span><span>0.16 USDC on Base</span></div>
 <div class="row"><span>Daily limit</span><span>not set — approval mode</span></div></section>
 <section id="pay-history"><p class="eyebrow">Payment history</p><h2>Every payment, on the record.</h2>
 <div class="row"><span>Cap approved — exactly 0.10 USDC, owner to agent</span><a href="https://basescan.org/tx/0x78dcf1c37a64d76a0478f460415225c8d70e1df4959ba5ff2f40ec8ba7c28bbc">View transaction ↗</a></div>
 <div class="row"><span>First real payment — 0.002 USDC, Weather forecast, 26 Dec 2026, via Coinbase Wallet MCP approval mode</span><a href="https://basescan.org/tx/0xd0ed9cf02809b0ac8be120e8a29fcc1c9bd681a87d150cad30109b84c81c00f6">View transaction ↗</a></div>
-<p class="mono">Payment hash: 0xd0ed9cf02809b0ac8be120e8a29fcc1c9bd681a87d150cad30109b84c81c00f6</p></section><section id="safety"><p class="eyebrow">Safety</p><h2>Honest limits</h2>
+<p class="mono">Payment hash: 0xd0ed9cf02809b0ac8be120e8a29fcc1c9bd681a87d150cad30109b84c81c00f6</p></section><section id="disclosure"><p class="eyebrow">Disclosure</p><h2>What is verified, and what is not</h2><div class="disclosure">
+<div><h3>Verified onchain — check it yourself</h3><ul>
+<li>The exact cap: native-USDC allowance from owner to agent on Base (8453), read live above.</li>
+<li>Every payment hash in Payment history, open on Basescan.</li>
+<li>Service prices and receiver in the HTTP 402 answer before any payment.</li></ul></div>
+<div><h3>Not enforced or not live yet — stated plainly</h3><ul>
+<li>Destination is not enforced onchain; endpoint filtering is agent software.</li>
+<li>No daily reset: the cap is one total until revoked or approved again.</li>
+<li>The agent is not autonomous yet; payments run with your approval each time.</li>
+<li>Crypto news, dangerous-approval scan, and liquidity/holder data are coming soon, not claimed.</li>
+<li>WalletConnect is not enabled yet; use an installed wallet.</li></ul></div></div>
+<p>Blue Pocket never holds your keys and never asks for a seed phrase. Connect shares only a public address; a signature and an approval are separate steps, shown exactly in your wallet. No token exists.</p></section><section id="safety"><p class="eyebrow">Safety</p><h2>Honest limits</h2>
 <p>Onchain, Blue Pocket enforces one thing: the total native-USDC allowance you approve. It does not enforce destination or a daily reset. Endpoint filtering is agent software, so a leaked agent key can lose at most the remaining allowance. The agent cannot raise its own limit. Revoke means approving 0; it does not undo past payments.</p>
 <p class="warn">The agent is not autonomous yet. Today, payments run in approval mode: you approve each transaction yourself. No token exists.</p></section>
-<footer>Blue Pocket · Small purse. Hard limit. · Live on Base (8453) · No token exists.</footer></main></div><script src="header.js"></script><script src="live-proof.js"></script></body></html>
+<footer><p><a href="try.html">Simulator</a> · <a href="spend.html">Payment history</a> · <a href="https://github.com/imzazeth/blue-pocket">GitHub</a></p>Blue Pocket · Small purse. Hard limit. · Live on Base (8453) · No token exists.<br>Wallet optional — browse first. Connect is not a signature and not an approval. We never ask for your seed phrase.</footer></main></div><script src="header.js"></script><script src="live-proof.js"></script><script src="execute.js"></script></body></html>
