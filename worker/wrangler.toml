@@ -1,0 +1,10 @@
+name = "blue-pocket-crypto"
+main = "worker.js"
+compatibility_date = "2026-12-27"
+workers_dev = true
+
+# Optional anti-replay storage. Create once, then uncomment and paste the id:
+#   npx wrangler kv namespace create USED_TX
+# [[kv_namespaces]]
+# binding = "USED_TX"
+# id = "PASTE_NAMESPACE_ID_HERE"
