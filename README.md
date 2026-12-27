@@ -183,3 +183,14 @@ before signing.
 - Verify every recorded hash on Basescan before trusting a claim:
   status, network, token contract, amount, and both addresses.
 
+
+## Update 28 Dec 2026
+
+- Website: dark catalog UI, moving original logo, one top menu, browse first / wallet last.
+- Live site: https://getbluepocket.pages.dev/
+- Agent docs: https://getbluepocket.pages.dev/AGENTS.md and https://getbluepocket.pages.dev/llms.txt
+- x402 Worker live: https://blue-pocket-crypto.zazxbt.workers.dev/
+- Catalog: seven services, Coinbase Wallet guide FREE, six services at 0.002 USDC per call on Base.
+- Honest rules: bad parameters refused free before payment; a failed answer is not charged.
+- Execute a payment desk is real: exact preview, live cap check, agent wallet signs transferFrom inside the cap.
+- No token exists. The agent is not autonomous yet.
